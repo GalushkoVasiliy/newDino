@@ -1,0 +1,14 @@
+
+export default class Types {
+
+  /** CLEAR DATA **/
+  static CLEAR_DATA_CONTACT = 'CLEAR_DATA_CONTACT';
+
+  /** CONTACT **/
+  static POST_CONTACT_FAILED  = 'POST_CONTACT_FAILED';
+  static POST_CONTACT_SUCCESS = 'POST_CONTACT_SUCCESS';
+
+  /** UPDATE STATE **/
+  static SET_CONTACT_STATE   = 'SET_CONTACT_STATE';
+  static SET_LOADING_CONTACT = 'SET_LOADING_CONTACT';
+};

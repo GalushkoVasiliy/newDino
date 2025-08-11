@@ -1,0 +1,11 @@
+
+export default class Types {
+
+  /** USER ACCESS TOKEN **/
+
+  /** SOPLADERA DATA **/
+  static GET_SOPALDERA_CHECK_FAILED      = 'GET_SOPALDERA_CHECK_FAILED';
+  static GET_SOPALDERA_CHECK_SUCCESS     = 'GET_SOPALDERA_CHECK_SUCCESS';
+  static SET_SOPLADERA_STATE             = 'SET_SOPLADERA_STATE';
+
+}

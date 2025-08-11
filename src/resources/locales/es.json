@@ -1,0 +1,1604 @@
+{
+  /************/
+  /** GLOBAL **/
+  /************/
+  /** App **/
+  "global": {
+    "appName": "HiperDino",
+    "appNameCanonical": "HiperDino",
+    "company": "Dinosol",
+    "messageBlockApp": "¡Hola! Estamos realizando tareas de mantenimiento. En breve podrás acceder de nuevo a todos los servicios y realizar tu compra online.\n\nPara más información, accede a nuestra web www.hiperdino.es \n\n Muchas gracias por tu paciencia.",
+    "messageUpdateApp": "Existe una nueva versión de la aplicación. Es necesario la actualización si deseas continuar usando la aplicación",
+    "messageUpdateForceApp": "El periodo de prueba de nuestra nueva aplicación ha finalizado. Es necesario borrar esta versión e instalar la nueva desde el App Store.",
+    "messageWithoutInternetApp": "En este momento no es posible acceder a la aplicación. No hemos podido conectar con el servidor",
+    "messageShowQRInShop": "Por favor enseña este QR para identificarte en caja."
+  },
+  /** app version **/
+  "appVersion": {
+    "applicationVersion": "Versión de la aplicación",
+    "os": "Sistema operativo",
+    "brand": "Marca",
+    "osVersion": "Versión del sistema operativo",
+    "device": "Dispositivo",
+    "model": "Modelo"
+  },
+  /** anniversary **/
+  "anniversary": {
+    "error": {
+      "acceptAnniversaryConditions": "Acepte las condiciones de aniversario 2020",
+      "ErrorAnniversaryRascaCode": "El código introducido no es válido"
+    },
+    "addScratch": "Código registrado con éxito",
+    "completeYourData": "Completa tus datos",
+    "haveAnotherScratch": "¿Tienes otro código?",
+    "haveScratch": "¿Tienes un código?",
+    "noActive": "Aniversario 2020 no está disponible actualmente",
+    "registerScratch": "Registrar un código",
+    "registerOtherScratch": "Registrar otro código",
+    "registeredTicket": "¡Código registrado!",
+    "ticketCode": "Código"
+  },
+  /** black Friday **/
+  "blackFriday": {
+    "buyToys": "Compra tus juguetes online, con los mejores descuentos, y recoge el pedido en una de las siguientes tiendas.",
+    "enterBlackFriday": "Entrar a Black Friday",
+    "exitBlackFriday": "Salir de Black Friday",
+    "hello": "¡Hola!",
+    "title": "Disfruta del nuevo Black Friday que hemos preparado para ti",
+    "selectShop": "Selecciona tu tienda:"
+  },
+  /** Buttons **/
+  "button": {
+    "accessTheDinoBPPlan": "Acceder al Plan DinoBP",
+    "accessPortalWork": "Accede a nuestro portal del empleo",
+    "accept": "Aceptar",
+    "add": "Añadir",
+    "addAllToCart": "Añadir todo a la cesta",
+    "addCard": "Añadir tarjeta",
+    "added": "Añadido",
+    "addDinoBpCard": "Añadir DinoBP a esta compra",
+    "addGiftCard": "Añadir tarjeta regalo",
+    "addToCart": "Añadir al carrito",
+    "addToList": "Añadir a mi lista",
+    "addToLists": "Añadir a listas",
+    "applyCardAmount": "Aplicar saldo a esta compra",
+    "applyCardBalance": "Aplicar saldo",
+    "applyCardDiscount": "Aplicar a esta compra",
+    "applyDiscount": "Aplicar descuento",
+    "areYouUser": "¿Ya eres usuario?",
+    "back": "Volver",
+    "backToMyLists": "Volver a Mis Listas",
+    "bookSchedules": "Reservar horario durante {{min}} min",
+    "bookNewSchedule": "Reservar horario",
+    "brand": "Marca",
+    "buy": "Pagar",
+    "buyFor": "Comprar para",
+    "buyingFor": "Comprando para",
+    "buyForThisStore": "Comprar para esta tienda",
+    "buyingForThisStore": "Comprando para esta tienda",
+    "categories": "Categorías",
+    "cancel": "Cancelar",
+    "cancelOrder": "Cancelar pedido",
+    "clearCart": "Vaciar",
+    "changeShop": "Cambiar tienda",
+    "close": "Cerrar",
+    "confirm": "Confirmar",
+    "connect": "Conectarme",
+    "connected": "Conectado",
+    "continue": "Continuar",
+    "continueShopping": "Seguir comprando",
+    "continueWithoutSavingCard": "Continuar sin guardar tarjeta",
+    "copyToClipboard": "Copiar clave e ir a ajustes",
+    "copyToMyList": "Copiar a mi lista",
+    "create": "Crear",
+    "createAccount": "Crear cuenta",
+    "createAccountDinoBP": "Regístrate en Plan DinoBP",
+    "createList": "Crear lista",
+    "cupon": "¿Tienes un cupón?",
+    "deliveryAtHome": "Entrega en domicilio",
+    "disconnect": "Desconectarme",
+    "download": "Descargar",
+    "edit": "Editar",
+    "emptyBasket": "Vaciar cesta",
+    "enter": "Entrar",
+    "fingerprint": "Huella dactilar o Face Id",
+    "faceId": "Face Id",
+    "filter": "Filtrar por",
+    "finish": "Finalizar",
+    "forgotPasswordLink": "¿Has olvidado la contraseña?",
+    "goToCart": "Ir a la cesta",
+    "goToLogin": "Ir a login",
+    "goToMyCards": "Abrir Mis Tarjetas HiperDino",
+    "goToStore": "Ir a {{store}}",
+    "hidden": "Ocultar",
+    "initCamera": "Iniciar cámara",
+    "iWantSave": "Quiero guardarla",
+    "iWantSaveNewCard": "Quiero guardar una nueva tarjeta",
+    "jump": "Saltar",
+    "listsHD": "Ver listas {{appName}}",
+    "login": "Login",
+    "logout": "Cerrar sesión",
+    "makePaymentWithAnotherCard": "Realizar pago con otra tarjeta",
+    "makeAnOrder": "Realizar Pedido",
+    "modifyAppliedBalance": "Modificar saldo aplicado",
+    "modify": "Modificar",
+    "newAddress": "Nueva dirección",
+    "next": "Siguiente",
+    "noAccept": "No acepto",
+    "noThanks": "No, gracias",
+    "ok": "OK",
+    "order": "Ordenar",
+    "orderBy": "Ordenar por",
+    "otherPostalCode": "Introduce otro código postal",
+    "payWithAnotherCard": "Pagar con otra tarjeta",
+    "pickedUpAtTheStore": "Recogida en tienda",
+    "purchaseRated": "Ver valoración",
+    "ratePurchase": "Valorar la compra",
+    "register": "Registrarme",
+    "rejection": "Rechazar",
+    "requestFastPass": "Solicitar Acceso Prioritario",
+    "remove": "Eliminar",
+    "removeArticle": "Eliminar artículo",
+    "removeDiscountCard": "Quitar de esta compra",
+    "removeList": "Eliminar lista",
+    "removeFilter": "Eliminar filtro",
+    "retry": "Reintentar",
+    "renew": "Renovar",
+    "renewNow": "Renovar ahora",
+    "restartApp": "Reiniciar app",
+    "requestSMSCode": "Solicitar código SMS",
+    "scannedRecently": "Escaneados recientemente",
+    "save": "Guardar",
+    "saveCard": "Guardar tarjeta",
+    "saveCardForNextPurchases": "Guardar tarjeta para siguientes compras",
+    "saveNewCardForNextPurchases": "Guardar nueva tarjeta para siguientes compras",
+    "selectGiftCards": "Seleccionar tarjeta regalo",
+    "seePaperTicket": "Ver ticket",
+    "saveThisNewAddressInMyAddressBook": "Guardar esta nueva dirección en mi libreta de direcciones.",
+    "search": "Buscar",
+    "see": "Ver",
+    "seeAllResults": "Ver todos los resultados",
+    "seeCard": "Ver {{cardName}}",
+    "seeDetail": "Ver detalle",
+    "seeMovements": "Ver movimientos realizados",
+    "seeOrder": "Ver pedido",
+    "send": "Enviar",
+    "setUp": "Configurar",
+    "setting": "Configurarción",
+    "saveSettings": "Guardar configuración",
+    "select": "Seleccionar",
+    "settings": "Ajustes",
+    "share": "Compartir",
+    "shareList": "Compartir lista",
+    "show": "Mostrar",
+    "signUp": "Regístrate",
+    "start": "Comenzar",
+    "startShopping": "Empezar a comprar",
+    "tryAgain": "Volver a intentar",
+    "tryCart": "Volver a comprar",
+    "update": "Actualizar",
+    "userWithAccount": "Ya tengo cuenta",
+    "validate": "Validar",
+    "wantDigitalTicket": "Quiero ticket digital"
+  },
+  /** Errors **/
+  "error": {
+    "form": {
+      "invalidDni": "DNI no válido",
+      "invalidAddress": "Dirección no válida",
+      "invalidCard": "Tarjeta no válida",
+      "invalidCity": "Población no válida",
+      "invalidEmailFormat": "Correo electrónico no válido",
+      "invalidFormat": "Formato no válido",
+      "invalidGiftCard": "Tarjeta regalo no válida",
+      "invalidName": "Nombre no válido",
+      "invalidPassword": "Contraseña no válida",
+      "invalidPin": "Pin no válido",
+      "invalidPhone": "Teléfono no válido",
+      "invalidCode": "Código no válido",
+      "invalidPostalCode": "Código postal no válido",
+      "noOptionSelected": "Seleccione una opción",
+      "noProvinceSelected": "Seleccione una provincia",
+      "invalidCodeFloor": "Piso no válido",
+      "invalidCodeDoor": "Puerta no válida",
+      "notEmpty": "Campo obligatorio",
+      "onlyAlphaNumeric": "Formato no válido",
+      "onlyTrue": "Debes pinchar en el checkbox",
+      "onlyLetter": "Solo letras permitidas, sin tíldes",
+      "onlyNumbers": "Solo números permitidos"
+    },
+    "noCallLogAvailable": {
+      "message": "No es posible acceder a la app de teléfono, mantén el texto presionado para poder copiarlo.",
+      "buttonCopy": "Copiar",
+      "buttonClose": "Cerrar"
+    },
+    "appCrash": "¡Oops!, algo no ha ido bien.\nPedimos disculpas por esto.\nPulsa el botón para reiniciar la aplicación.",
+    "networkError": "¡Oops! Parece que hay algún problema con la conexión a Internet. Revise la conexión e inténtelo nuevamente",
+    "networkErrorShort": "Oops! No hay conexión a Internet",
+    "server400": "¡Vaya! Algo no ha ido como esperábamos. Por favor, prueba de nuevo.",
+    "server500": "¡Vaya! Algo no ha ido como esperábamos. Por favor, prueba mas tarde."
+  },
+  /** Fast Pass **/
+  "fastPass": {
+    "alertView": "Tienes un acceso prioritario reservado",
+    "error": {
+      "nullReservation": "No ha seleccionado los campos requeridos"
+    },
+    "cantGeolocation": "No te hemos podido geolocalizar, revise que HiperDino tiene acceso a su geolocalización",
+    "chooseTheTime": "Elige la hora a la que quieres usar el Fast Pass",
+    "chooseThePeople": "Elige el número de personas para usar el Fast Pass",
+    "thereIs": "Hay",
+    "seeAffluenceAnotherStore": "Ver afluencia en otra tienda",
+    "realTime": "EN TIEMPO REAL",
+    "onePeople": "{{people}} persona",
+    "twoPeople": "{{people}} personas",
+    "peopleWaiting": "personas esperando\npara entrar",
+    "youCanAlsoSelect": "También puedes seleccionar:"
+  },
+  /** Label **/
+  "label": {
+    "acceptThe": "He leído y acepto la ",
+    "accumulated": "Acumulado: {{value}}",
+    "address": "Dirección",
+    "amount": "Importe: {{value}}",
+    "card": "Tarjeta {{cardNumber}}",
+    "cardsAccepted": "Tarjetas aceptadas",
+    "changePassword": "Cambiar contraseña",
+    "checkBoxNews": "No deseo recibir comunicaciones de {{company}}",
+    "checkBoxThirds": "No deseo recibir comunicaciones de terceras empresas",
+    "clickHere": "Pulsa aquí",
+    "consumed": "Consumido: {{value}}",
+    "code": "Código",
+    "date": "Fecha: {{date}}",
+    "description": "Descripción",
+    "deliveryDay": "Día de entrega:",
+    "dinitoGrs": "1 dinito x 100 g",
+    "discountBP": "En Gasolineras BP",
+    "discountHD": "En HiperDino",
+    "discount": "Descuento",
+    "discounts": "Descuentos",
+    "enterCode": "Introducir código",
+    "enableFingerprintAccess": "Habilitar acceso con huella",
+    "forgotPassword": "Si olvidaste tu contraseña,",
+    "kg": "Kg",
+    "networkName": "Nombre Red",
+    "noAccount": "Si no tienes cuenta",
+    "orderInStore": "Pedido en tienda",
+    "timeZone": "Franja horaria:",
+    "personalData": "Datos Personales",
+    "phone": "Tfn: ",
+    "preparation": "Preparación",
+    "privacyPolicy": "Política de Privacidad",
+    "privacyPolicyAndThe": "y las",
+    "products": "Productos",
+    "purchaseConditions": "Condiciones de Compra",
+    "purchaseInStore": "Compra en tienda",
+    "purchaseOnline": "Compra online",
+    "twoStepVerification": "Verificación en dos pasos",
+    "seeDiscounts": "Ver descuentos",
+    "shipping": "Envío",
+    "subtotal": "Subtotal",
+    "remember": "Recordarme",
+    "recordToDevice": "Recordarme en el dispositivo",
+    "total": "Total",
+    "number": "Número",
+    "floor": "Piso",
+    "door": "Puerta",
+    "deviceIdentifiersNotice": "Aviso de identificadores de dispositivos",
+    "unit": {
+      "one": "1 ud.",
+      "other": "{{qty}} uds."
+    }
+  },
+  /** Messages **/
+  "message": {
+    "noCameraPermissionGranted": "Para poder usar la aplicación es necesario poder acceder a su cámara",
+    "noContactsPermissionGranted": "Para poder usar la aplicación es necesario poder acceder a su lista de contactos",
+    "noPermissionWifi": "{{appName}} no tienes permisos para acceder a la wifi",
+    "noInternetConnection": "¡Parece que no tienes conexión a Internet!"
+  },
+  /** Permissions **/
+  "permission": {
+    "cameraTitle": "Permiso de Cámara",
+    "cameraMessage": "¿Permitir que {{appName}} tenga acceso a tú cámara?"
+  },
+  /** Placeholders **/
+  "placeholder": {
+    "addComments": "Añadir comentarios",
+    "addCommentsOptional": "Añadir comentarios (opcional)",
+    "addDeliveryObservation": "Añadir observaciones de entrega",
+    "address": "Dirección",
+    "address2": "Dirección 2",
+    "birthDate": "Fecha de nacimiento",
+    "card": "Tarjeta",
+    "cardGiftTitle": "Tarjeta regalo",
+    "cardBP": "Tarjeta BP",
+    "cardCVV": "Código CVV",
+    "cardExpireDate": "MM / AA",
+    "cardGift": "0000 0000 0000 0",
+    "cardHolder": "Titular de la tarjeta",
+    "cardNumber": "0000 0000 0000 0000",
+    "changePassword": "Cambiar contraseña",
+    "checkBoxAnalysis": "Acepto que analicen mis compras y mis listas de compra para ofrecerme ofertas en función de mis gustos y preferencias",
+    "checkBoxDefaultBilling": "Usar como mi dirección de facturación por defecto",
+    "checkBoxDefaultShipping": "Usar como mi dirección de envío por defecto",
+    "checkBoxNews": "Quiero recibir cupones descuento, ofertas, promociones y otras comunicaciones comerciales.",
+    "checkBoxPrivacy": "Soy mayor de edad y declaro que he leído y acepto la",
+    "chooseASubstitutionCriterion": "Elige un criterio de sustitución",
+    "city": "Población",
+    "comments": "Comentarios",
+    "deliveryZone": "Zona de reparto",
+    "dni": "DNI / NIE / CIF",
+    "discountCoupon": "Cupón descuento",
+    "discountCouponHD": "Cupón tarjeta HiperDino",
+    "discountDinoBP": "Descuento BP",
+    "email": "Correo electrónico",
+    "enterYourInformation": "Introduce tus datos",
+    "formError": "Por favor, revisa los campos no válidos e inténtalo de nuevo",
+    "name": "Nombre",
+    "nameAndSurnames": "Nombre y Apellidos",
+    "listName": "Nombre de la lista",
+    "message": "Mensaje",
+    "password": "Contraseña",
+    "passwordCurrent": "Contraseña actual",
+    "passwordNew": "Nueva contraseña",
+    "passwordNewRepeat": "Repetir nueva contraseña",
+    "phone": "Teléfono",
+    "mobile": "Móvil",
+    "pickupPoints": "Punto de recogida",
+    "postalCode": "Código Postal",
+    "province": "Provincia",
+    "selectTaquilla": "Seleccionar taquilla",
+    "reportIncidence": "Reportar una incidencia",
+    "selectAnOption": "Selecciona una opción",
+    "shop": "Tienda",
+    "surname": "Apellidos",
+    "username": "Usuario",
+    "notShowNoticeAgain": "No volver a mostrar este aviso",
+    "enterANewPassword": "Introducir una nueva contraseña",
+    "repeatNewPassword": "Repetir la nueva contraseña"
+  },
+  "placeholderTextSimple": {
+    "address": "Calle Luis Correa Medina",
+    "name": "Nombre",
+    "surname": "Apellidos",
+    "city": "Las Palmas de Gran Canaria",
+    "number": "09",
+    "floor": "00",
+    "door": "00",
+    "postalCode": "35013",
+    "phone": "600000000",
+    "phoneHouse": "900230230",
+    "email": "ejemplo@micorreo.com"
+  },
+  /** Titles **/
+  "title": {
+    "accessData": "Datos de acceso",
+    "account": "Cuenta",
+    "addAddress": "Añadir Dirección",
+    "addCard": "Añadir tarjeta",
+    "affluence": "Afluencia",
+    "anniversary": "Aniversario 2020",
+    "applyCardAmount": "Aplicar saldo a la compra",
+    "applyCardDiscount": "Aplicar tarjeta a esta compra",
+    "applyDinoBP": "Aplicar DinoBP a la compra",
+    "applyOnThisPurchase": "Aplicar a la compra",
+    "appVersion": "Sobre esta app",
+    "back": "Atrás",
+    "blackFriday": "Black Friday",
+    "billingAddress": "Dirección de Facturación",
+    "cardDetail": "Detalle tarjeta",
+    "cardRestrictions": "Restricciones de uso",
+    "cart": "Cesta",
+    "checkout": "Checkout",
+    "chooseShop": "Elige tienda",
+    "conditions": "Condiciones",
+    "contact": "Contacto",
+    "createHDAccount": "Crear una cuenta {{appName}}",
+    "createMyAccount": "Crear mi cuenta en\n{{appName}}",
+    "corporateInformation": "Información corporativa",
+    "customerService": "Servicio al cliente",
+    "customerSupport": "Atención al cliente",
+    "customerUpdated": "Cliente actualizado",
+    "deliveryZone": "Zona de reparto",
+    "dinoBPMovements": "Movimientos DinoBP",
+    "dinoBPPlan": "Plan DinoBP",
+    "dinitos": "Dinitos",
+    "deleteAccount": "Eliminar cuenta",
+    "fastPass": "Acceso Prioritario",
+    "foundationDinosol": "Fundación Dinosol",
+    "giftCard": "Tarjeta Regalo",
+    "giftCardAdd": "Añadir tarjeta regalo",
+    "giftCardMovements": "Movimientos tarjeta regalo",
+    "giftCards": "Tarjetas Regalo",
+    "help": "Ayuda",
+    "hidden": "Ocultar",
+    "home": "Inicio",
+    "identify": "Identifícate",
+    "introduceYourPassword": "Introducir contraseña",
+    "introduceYourPostalCode": "Introduce tu Código Postal",
+    "invoiceSent": "Factura solicitada",
+    "job": "Empleo",
+    "listSelect": "Selecciona una lista",
+    "listShare": "Escribe un email para compartir tu lista",
+    "lists": "Listas",
+    "listsHD": "Listas {{appName}}",
+    "login": "Iniciar Sesión",
+    "loginDinoBP": "Si ya estás registrado en Plan DinoBP introduce aquí tus datos:",
+    "iStayAsIwas": "Me quedo como estaba",
+    "menu": "Menú",
+    "more": "Más",
+    "myAccount": "Mi cuenta",
+    "myAddresses": "Mis direcciones",
+    "myAlerts": "Mis alertas",
+    "myCards": "Mis tarjetas",
+    "myCardsHiperDino": "Mis tarjetas HiperDino",
+    "myCoupons": "Mis cupones",
+    "myDinitos": "Mis dinitos",
+    "myShopping": "Mis compras",
+    "myLists": "Mis listas",
+    "myOrders": "Mis pedidos",
+    "myOrderDetail": "Detalle pedido",
+    "myPaymentData": "Mis datos de pago",
+    "needHelp": "¿Necesitas ayuda?",
+    "news": "Noticias",
+    "notifications": "Mis preferencias ",
+    "notices": "Avisos",
+    "onlinePurchaseInformation": "Información compra online",
+    "onlineShopping": "Compra online",
+    "options": "Opciones",
+    "orders": "Pedidos",
+    "ourShops": "Nuestras tiendas",
+    "products": "Productos",
+    "promotion": "Descuentos aplicados a tu pedido",
+    "purchaseDetail": "Detalle de compra",
+    "rateTheHomeService": "Valorar el servicio a domicilio",
+    "ratingFinished": "Valoración finalizada",
+    "ratingShop": "Valorar compra",
+    "recentlyScanned": "Escaneados recientemente",
+    "recipes": "Recetas",
+    "register": "Registro",
+    "registerDinoBP": "¿Aún no estás registrado en Plan DinoBP? Regístrate y empieza a ahorrar",
+    "relatedProducts": "Productos relacionados",
+    "rememberPassword": "Olvidé mi contraseña",
+    "removeList": "Eliminar lista",
+    "replacementCriteria": "Criterios de sustitución de artículos",
+    "scan": "Escáner",
+    "search": "Buscador",
+    "searchOfProduct": "Buscar productos",
+    "scheduleReservation": "Horarios disponibles",
+    "shippingAddress": "Dirección de Envío",
+    "shippingAddresses": "Direcciones de Envío",
+    "store": "Tienda",
+    "security": "Seguridad",
+    "storeSearch": "Búsqueda de tiendas",
+    "storeInformation": "Información de la tienda",
+    "sponsored": "Apadrina",
+    "sopladera": "Dino Delivery",
+    "sopladeraExit": "Salir de Dino Delivery",
+    "summary": "Resumen",
+    "sustainability": "Sostenibilidad",
+    "toBuy": "Comprar",
+    "transactions": "Movimientos",
+    "update": "Actualizar",
+    "warning": "Aviso",
+    "welcome": "¡Hola!",
+    "welcomeUser": "¡Hola, {{name}}!",
+    "welcomeUserLogin": "¡Hola, {{name}}!",
+    "myAnniversaryScratches": "Aniversario",
+    "registerCodeForRaffle": "Registro para sorteo",
+    "pendingScratches": "Participaciones pendientes",
+    "scratchesList": "Mis participaciones"
+  },
+  /***********/
+  /** VIEWS **/
+  /***********/
+  /** AccessData **/
+  "accessData": {
+    "dataUpdated": "Los datos fueron actualizados correctamente"
+  },
+  /** Addresses **/
+  "addresses": {
+    "defaultAddressBoth": "Dirección predeterminada para facturación y envío",
+    "defaultAddressBilling": "Dirección de facturación predeterminada",
+    "defaultAddressShipping": "Dirección de envío predeterminada",
+    "deleteTitle": "Eliminar dirección",
+    "deleteMessage": "¿Deseas eliminar esta dirección?",
+    "emptyList": "No hay direcciones"
+  },
+  /** Alerts **/
+  "alerts": {
+    "emptyList": "Ahora mismo no hay alertas disponibles.",
+    "daysAgo": "hace {{day}} días"
+  },
+  /** Brochure **/
+  "brochure": {
+    "offerInStores": "¡Consulta nuestras ofertas!",
+    "textDetail": "Con HiperDino disfruta de los mejores precios de Canarias",
+    "chooseAnIsland": "Elige una isla",
+    "downloadCatalog": "Ver folleto",
+    "infoSelectCatalog": "Catálogo para la tienda de la isla de {{island}}"
+  },
+  /** Camera **/
+  "camera": {
+    "error": {
+      "addingPhoto": "Error al añadir la foto",
+      "capturingPhoto": "Error al capturar la foto",
+      "undefined": "Cámara no definida"
+    }
+  },
+  /** Cart **/
+  "cart": {
+    "addedUn": {
+      "one": "Añadido 1 unidad\n{{product}}",
+      "other": "Añadidos {{count}} unidades\n{{product}}"
+    },
+    "addedKg": {
+      "kgs": "Añadido {{kgr}} Kgs {{grs}} Grs\n{{product}}",
+      "grs": "Añadido {{grs}} Grs\n{{product}}"
+    },
+    "addProductsFromCatalog": "O puedes hacerlo navegando por las categorías de nuestro catálogo",
+    "addProductsFromLists": "Si lo deseas, puedes hacerlo directamente desde TUS LISTAS",
+    "emptyCart": "Todavía no has añadido productos a tu carrito",
+    "emptyList": "No hay productos en la Cesta",
+    "grandTotal": "Total General",
+    "grs": "{{grs}}grs",
+    "kgs": {
+      "one": "{{count}}kg",
+      "other": "{{count}}kgs"
+    },
+    "messageEmptyCart": "¿Quieres eliminar todos los productos de tu cesta?",
+    "subtotal": "Total Parcial",
+    "titleEmptyCart": "Vaciar la cesta",
+    "shippingCostNotIncluded": "Gastos de envío no incluidos",
+    "pickupFree": "para recoger gratis",
+    "freeShipping": "para envío gratis",
+    "freeHomeDelivery": "Envio a domicilio gratis",
+    "freeStorePickup": "Recogida en tienda gratis",
+    "freePickupPoint": "Punto de recogida gratis",
+    "recalculateCart": "Estamos calculando\nel total de tu cesta...",
+    "unit": "{{qty}} ud.",
+    "rewards": {
+      "dinito": "{{qty}} dinito",
+      "dinitos": "{{qty}} dinitos",
+      "and": "y",
+      "or": "o",
+      "youHave": "Tienes"
+    }
+  },
+  /** Checkout **/
+  "checkout": {
+    "error": {
+      "payment": "Error en el pago",
+      "paymentDescription": "Ha habido un problema en el\nmomento de realizar el pago",
+      "invalidCardCVV": "Código CVV no válido",
+      "invalidCardExpirationDate": "Fecha no válida",
+      "invalidCardHolder": "Nombre del titular de la tarjeta no válido",
+      "invalidCardNumber": "Número de tarjeta no válido",
+      "restrictions": "No se ha podido realizar la operación",
+      "selectAddress": "Selecciona una dirección",
+      "selectCard": "Selecciona una tarjeta",
+      "selectShop": "Selecciona una tienda",
+      "selectTaquilla": "Selecciona una taquilla"
+    },
+    "accessDinoBP": "Accede al Plan Dino BP y empieza a ahorrar",
+    "addDeliveryObservation": "Añadir observacion de entrega",
+    "addGiftCards": "Añadir tarjeta regalo",
+    "changeOfShop": "Esta ventana se cerrará. Cambie de tienda y vuelva a intentarlo",
+    "dinoBPPlan": "Tu Plan DinoBP",
+    "doNotForget": "No te olvides de",
+    "enterYourAddresses": "{{index}}. Introduce tu dirección",
+    "emptyTimeslot": "No hay franjas disponibles en este momento. Estamos trabajando para ampliar el servicio online dentro de los próximos 7 días.",
+    "goToTpv": "Serás llevado al TPV virtual para completar el pago.",
+    "goToTpvMoreInfo1": "Si lo deseas, desde ",
+    "goToTpvMoreInfo2": "tu panel de usuario ",
+    "goToTpvMoreInfo3": "puedes añadir una tarjeta para completar tus compras más rápidamente.",
+    "headerText": "Seleccionado {{text}}",
+    "homeDelivery": "Envío a domicilio",
+    "infoDinoBPPlan": "Accede al Plan DinoBP para obtener un descuento esta compra y acumular descuentos para repostajes en Bp.",
+    "labelCardDiscount": "Saldo aplicado tarjetas",
+    "labelCardRestrictionsDescription": "Si mantienes estas tarjetas en tu compra, esta no podrá finalizarse. Abre Mis Tarjetas y mira cuáles estan restringidas en tu compra actual.",
+    "labelCardRestrictionsTitle": "Tienes tarjetas aplicadas con restricciones.",
+    "labelManageAndShipping": "Preparación y envío",
+    "labelNewCard": "Nueva tarjeta",
+    "labelNewAddress": "Nueva dirección",
+    "labelProductsCost": "Importe productos",
+    "labelTotal": "Total",
+    "letterO": "ó",
+    "messageAddNewCard": "Si seleccionas esta opción, esta tarjeta se guardará en tu cuenta. Puedes borrarla en cualquier momento.",
+    "notifyNoPaymentDone": "Te confirmamos que no se ha realizado ningún cargo",
+    "paymentSuccess": "Pago realizado correctamente",
+    "pickupData": "Datos para la recogida",
+    "pickUpTheOrder": "{{index}}. Recoger el pedido",
+    "products": {
+      "one": "{{count}} producto",
+      "other": "{{count}} productos"
+    },
+    "replacementCriteriaSuccess": "¡Gracias por ayudarnos a preparar tus compras más rápido!",
+    "replacementCriteriaSuccessInfo": "Puedes modificar estos datos en cualquier momento desde el área de mi cuenta en: ",
+    "saveThisCard": "Guardar esta tarjeta para próximas compras",
+    "seeMap": "Ver Mapa",
+    "selectAddress": "{{index}}. Escoge dirección",
+    "selectCard": "Selecciona tarjeta",
+    "selectDeliveryTime": "{{index}}. Selecciona día y horario de entrega",
+    "selectDeliveryTimeNoindex": "Selecciona día y horario de entrega",
+    "selectALocker": "Selecciona una taquilla",
+    "selectStore": "{{index}}. Selecciona tienda",
+    "selectPickupPoints": "1. Selecciona un punto de recogida",
+    "shippingNotAvailable": "No disponible",
+    "stepOrder": "Realizar pedido",
+    "stepPayment": "Pago",
+    "stepShipping": "Envío",
+    "storePickup": "Recoger en tienda",
+    "titleCardData": "Datos de la tarjeta",
+    "titleChooseShipping": "Elige la forma de envío",
+    "titleDeliveryAddress": "Dirección de entrega",
+    "totalAmountApplied": "Saldo aplicado de Mis Tarjetas",
+    "totalAmountToPay": "Total a pagar con tarjeta de crédito/débito",
+    "yourData": "{{index}}. Tus datos",
+    "rewards": {
+      "available": "Disponible: {{qty}}"
+    }
+  },
+  /** Checkout Gift Card  **/
+  "checkoutListGiftCard": {
+    "messageLower": "El número tiene que ser inferior al total.",
+    "messageEmpty": "El descuento no puede estar vacío.",
+    "placeholder": "Ejemplo 20",
+    "modalGiftCard": {
+      "message": "¿Cuántos euros quieres gastar en tu compra?",
+      "button": "Aceptar"
+    }
+  },
+  /** CMS **/
+  "cms": {
+    "emptyList": "Actualmente la página seleccionada\nno está disponible"
+  },
+  /** Contact **/
+  "contact": {
+    "error": {
+      "invalidMessage": "Mensaje no válido",
+      "noOptionSelected": "Seleccione una opción"
+    },
+    "customerService": "Atención gratuita al cliente",
+    "description": "Si quieres realizar cualquier consulta, reclamación o sugerencia, dirígete a nuestro teléfono gratuito de atención al cliente donde te atenderemos personalmente.",
+    "descriptionForm": "O, si lo prefieres, envíanos un mensaje a través del siguiente formulario.",
+    "labelStep1": "1. Tus datos",
+    "labelStep2": "2. Por favor, indique el motivo de su consulta",
+    "labelStep21": "¿Podría indicar el motivo principal de su consulta sobre compra online?",
+    "labelStep3": "3. Escribe tu mensaje",
+    "messageSuccess": "Tan pronto como resulte posible, nos pondremos en contacto contigo para ofrecerte una respuesta",
+    "timetable": "Lunes a viernes de 09:00h a 21:00h.\nSábados de 09:00h a 15:00h.",
+    "titleSuccess": "Tu mensaje se ha enviado correctamente",
+    "termsAndConditions": "Acepto el tratamiento de mis datos personales para las finalidades indicadas.",
+    "frequentQuestions": "Preguntas frecuentes"
+  },
+  /* Coupon */
+  "coupon": {
+    "addCoupon": "Añadir cupón",
+    "addNew": "Añadir nuevo cupón de descuento",
+    "addSuccess": "Cupón añadido correctamente",
+    "chooseTheBestWay": "Elige la forma que mejor se adapte a tus necesidades para añadir el cupón",
+    "cancel": "Cancelar",
+    "code": "Código",
+    "current": "Disponibles",
+    "consumed": "Canjeados",
+    "couponNumber": "Número de cupón",
+    "enterNumber": "Introducir número",
+    "emptyListEnable": "Ahora mismo no hay cupones disponibles.",
+    "emptyListDisable": "Ahora mismo no hay cupones canjeados.",
+    "emptyListApplied": "Ahora mismo no hay más cupones aplicados",
+    "emptyListNotApplied": "Ahora mismo no hay más cupones",
+    "appliedCouponsTitle": "Cupones aplicados en esta compra",
+    "notAppliedTitle": "Otros cupones",
+    "goToCoupons": "Ir a Mis cupones",
+    "noActiveCoupons": "No tienes ningún cupón aplicado en esta compra",
+    "noCoupons": "Actualmente no tienes\nningún cupón añadido ",
+    "moreInformation": "condiciones",
+    "oneCoupon": "Tienes 1 cupón activo en esta compra",
+    "redeemedOn": "Canjeado el {{date}}",
+    "phraseSummary": {
+      "youGot": "Tienes",
+      "oneCoupon": "1 cupón aplicado",
+      "variousCoupons": "{{qty}} cupones aplicados",
+      "inThisOrder": "en esta compra."
+    },
+    "scanDescription": "Escanea el código del cupón\nque quieres añadir",
+    "seeMyCoupons": "Ver Mis cupones",
+    "takeAPicture": "Sacar una foto",
+    "validUntil": "Vigente hasta {{date}}",
+    "availableFrom": "Disponible el {{date}}"
+  },
+  /** Days of week **/
+  "days": {
+    "friday": "Viernes",
+    "monday": "Lunes",
+    "thursday": "Jueves",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "tuesday": "Martes",
+    "saturday": "Sábado",
+    "selectDay": "Seleccione un día...",
+    "sunday": "Domingo",
+    "yesterday": "Ayer",
+    "wednesday": "Miércoles"
+  },
+  /** DeliveryZone **/
+  "deliveryZone": {
+    "instructions": "Introduce tu Código Postal y te mostraremos la mejor oferta de productos en tu zona",
+    "alert": {
+      "accept": "Cambiar el código postal",
+      "cancel": "Me quedo en mi dirección actual",
+      "title": "¿Quieres cambiar el Código Postal?",
+      "body": "Si cambias el código postal, es posible que se te redirija a otra tienda y pierdas las configuraciones actuales."
+    }
+  },
+  /* Digital Ticket */
+  "digitalTicket": {
+    "title": "Tus tickets de compra",
+    "buttonName": "Escanear ticket de papel",
+    "emptyList": "No hay tickets a mostrar",
+    "textTicketDigital": "Prescinde del ticket de papel y contribuye con una compra sostenible",
+    "modalInfoTicket": {
+      "message": "Añade tu ticket de papel escaneando el código QR verás en la zona inferior del recibo.",
+      "button": "Entendido, no mostrar más"
+    },
+    "myTickets": "Mis tickets"
+  },
+  /* Digital Ticket Detail */
+  "digitalTicketDetail": {
+    "date": "Fecha: {{value}}",
+    "emptyList": "No hay productos",
+    "titleView": "Detalle",
+    "title": "Detalle ticket",
+    "timeToDelivery": "Entrega aprox: {{time}} ver mapa de reparto",
+    "seeDeliveryMap": "Ver mapa de reparto",
+    "numberTicket": "Nº ticket: {{value}}",
+    "rateHomeService": "Valorar servicio a domicilio",
+    "requestInvoice": "Pedir factura",
+    "repurchase": "Comprar online",
+    "paymentMethod": "Método de pago: {{value}}"
+  },
+  /** DinoBP Plan **/
+  "dinoBP": {
+    "available": "Tienes disponibles",
+    "atBPServiceStations": "En estaciones\nde servicio BP",
+    "error": {
+      "invalidCardNumber": "Número de tarjeta no válido"
+    },
+    "cardDinoBP": "Tarjeta DinoBP",
+    "cardDescription": "16 dígitos parte trasera de tu tarjeta: 705690xxxxxxxxxx",
+    "cardHasNoBalance": "Esta tarjeta no dispone de saldo para gastar en HiperDino.",
+    "description": "Plan DinoBP.",
+    "descriptionAddCard": "Si tienes una tarjeta del Plan Dino BP, puedes agregarla con tan solo clickar en Añadir tarjeta",
+    "descriptionRegister": "Por favor, introduce tu información para crear una nueva cuenta.",
+    "emptyMovements": "No hay movimientos con esta tarjeta.",
+    "conditionsDinoBP": "Consulta condiciones en ",
+    "conditionsDinoBPURL": "www.plandinobp.es",
+    "contactServiceFinish": "y recupera tus datos.  No te preocupes, en compras sucesivas no tendrás que volver a introducir tus datos de registro del Plan DinoBP.",
+    "contactServiceMedium": " Haz clic aquí ",
+    "contactServiceStart": "¿No recuerdas tu contraseña?",
+    "informationService": "Con tu compra online podrás acumular euros de repostaje para canjear en estaciones de servicio BP. Y a partir del mes de Junio podrás canjear en todas las compras online los euros de descuentos obtenidos en BP. En compras sucesivas no será necesario volver a introducir la tarjeta DinoBP, automáticamente te aparecerá reflejada en el momento del pago.",
+    "useDinoBPPoints": "Usar saldo en esta compra",
+    "useDinoBPPointsWallet": "Quiero usar el saldo disponible de mi tarjeta DinoBP en esta compra.",
+    "userDinoBP": "Usuario DinoBP",
+    "numberDinoBP": "Nº {{value}}",
+    "movementsTitle": "MOVIMIENTOS. ",
+    "movementsMessage": "Ver extracto de movimientos realizados",
+    "inHiperdino": "En HiperDino",
+    "passwordDinoBP": "Contraseña DinoBP",
+    "titleNoLoginBo": "Introduce tu usuario y contraseña de DinoBP para poder ver los movimientos de esta tarjeta."
+  },
+  /* DinoTurn */
+  "dinoTurn": {
+    "askNextTurn": "Pedir número",
+    "askTurn": "Pide el {{next}}",
+    "attending": "Atendiendo",
+    "button": "Coger turno en todas las secciones",
+    "currentTurn": "TURNO\nACTUAL",
+    "emptyList": "No hay DinoTurnos habilitados",
+    "takeTurn": "Coger\nturno",
+    "notify": {
+      "zero": "Avisar cuando queden 0 turnos",
+      "one": "Avisar cuando quede {{count}} turno",
+      "other": "Avisar cuando queden {{count}} turnos"
+    },
+    "title": "DINOTURNO",
+    "yourTurn": "TU\nTURNO"
+  },
+  /** Drawer **/
+  "drawer": {
+    "brochure": "Folleto",
+    "contact": "Contacto",
+    "cookiesPolicy": "Política de cookies",
+    "deliveryConditions": "Condiciones de entrega",
+    "deliveryOptions": "Opciones de entrega",
+    "employ": "Empleo",
+    "facebook": "Facebook",
+    "freeDeliver": "Entrega gratuita",
+    "followUsOn": "Síguenos en",
+    "hdCard": "Tarjeta {{appName}}",
+    "hiperdinoProduct": "Producto HiperDino",
+    "howBuy": "¿Cómo comprar?",
+    "instagram": "Instagram",
+    "legalWarning": "Aviso legal",
+    "moreInfo": "Más info",
+    "news": "Noticias",
+    "notices": "Avisos",
+    "recipes": "Recetas",
+    "returns": "Devoluciones",
+    "secureConnection": "Conexión segura",
+    "twitter": "Twitter",
+    "payment": "Pago",
+    "pinterest": "Pinterest",
+    "privacyPolicy": "Política de privacidad",
+    "onlineShopping": "Compra online",
+    "youtube": "Youtube"
+  },
+  /** Filtering Options **/
+  "filteringOptions": {
+    "listClear": "Actualmente no tenemos filtros.\nInténtalo más tarde",
+    "order": {
+      "default": "Defecto",
+      "dinito": "Dinitos",
+      "dinitoByAscendin": "Dinitos (Mayor a Menor)",
+      "dinitoByFallin": "Dinitos (Menor a Mayor)",
+      "name": "Nombre",
+      "price": "Precio",
+      "priceFromHighestTolowest": "Precio (Mayor a Menor)",
+      "priceFromLowestToHighest": "Precio (Menor a Mayor)",
+      "SortByAscendingName": "Nombre (A-Z)",
+      "SortByFallingName": "Nombre (Z-A)"
+    },
+    "filter": {
+      "flutenFreeProducts": "Productos sin gluten",
+      "HiperdinoProducts": "Productos HiperDino",
+      "sales": "Productos en oferta",
+      "DinitosProducts": "Productos con Dinitos"
+    }
+  },
+  /** Gift Card **/
+  "giftCard": {
+    "descriptionAddGiftCard": "Si tienes una Tarjeta Regalo, puedes agregarla con tan solo clickar en Añadir tarjeta regalo",
+    "emptyList": "No hay tarjetas a mostrar",
+    "titleCard": "Introduce la numeración de tu tarjeta",
+    "totalBalance": "Saldo disponible"
+  },
+  /** Home **/
+  "home": {
+    "alertDinoTurn": "¡Quedan dos números\npara tu turno!",
+    "emptyList": "No hay categorías a mostrar",
+    "myCardHiperdino": "Mi ID HiperDino",
+    "shops": "Tiendas",
+    "timetable": "Horarios"
+  },
+  /* Home Delivery */
+  "homeDelivery": {
+    "title": "Pedido a domicilio"
+  },
+  /** Job **/
+  "job": {
+    "selectAnIsland": "Selecciona una isla",
+    "firstParagraphDescription": "Buscamos a profesionales como tú para unirse a nuestro proyecto en cualquiera de nuestas enseñas: HiperDino, SuperDino e HiperDino Express.",
+    "secondParagraphDescription": "Accede a nuestro portal del empleo, consulta las ofertas actuales e inscribete como candidato."
+  },
+  /** LightBox **/
+  "lightBox": {
+    "messageCustomerUpdated": "Los datos del cliente fueron actualizados correctamente",
+    "messageWarning": "Para recoger sus compras, es necesario seleccionar una tienda física, pero siempre puede ir a la opción de Tiendas y seleccionar su tienda predeterminada",
+    "messageUserPassword": "Para usar una tarjeta guardada es necesario que introduzcas nuevamente tu clave de usuario."
+  },
+  /** LightBox Delete Card  **/
+  "lightBoxDeleteCard": {
+    "areYouSure": "¿Estás seguro de querer quitar esta tarjeta?",
+    "deleteCard": "Eliminar tarjeta"
+  },
+  /** LightBox Schedule Reservation  **/
+  "lightboxSchedule": {
+    "messageExpire": "Tu reserva de horario entrega\nestá a punto de caducar",
+    "messageRenew": "Hemos renovado tu reserva\ndurante {{min}}minutos"
+  },
+  /** Lists **/
+  "lists": {
+    "error": {
+      "invalidListName": "Nombre de lista no válido",
+      "selectDay": "Seleccione un día",
+      "selectTheFrequency": "Seleccione la frecuencia"
+    },
+    "addedToCart": "Productos añadidos al carrito",
+    "addedToWishList": "Productos añadidos a la lista",
+    "cancelSubscription": "Cancelar suscripción {{name}}",
+    "createNewList": "... o crea una nueva lista",
+    "deletedFromList": "Productos eliminados de la lista",
+    "emptyList": "No hay listas a mostrar",
+    "emptyListOne": "Navega por nuestras categorías, haz click sobre el icono (",
+    "emptyListTwo": ") en el producto que quieras y crea tu lista de productos favoritos para añadirlos a tu carrito cuando desees, compartirlos, ...",
+    "listHD": "Consulta nuestras listas especiales con la mejor selección de productos.",
+    "listRecipes": "¿Quieres innovar en la cocina? Compartimos contigo nuestras mejores recetas.",
+    "nextNotification": "Próxima notificación:",
+    "messageRemoveList": "La lista será eliminada, ¿estás seguro?",
+    "putEmailToShare": "Pon un correo electrónico de la persona con la que desea compartir su lista",
+    "putNameToYourList": "Pon un nombre a tu nueva lista",
+    "selectAllProducts": "Seleccionar todos los productos",
+    "selectList": "Selecciona una lista a la que quieres añadir el producto",
+    "selectTheFrequency": "Seleccione la frecuencia...",
+    "sharedList": "Tu lista ha sido compartida",
+    "subscribe": "Suscribirse a {{name}}",
+    "subscribed": "Suscrito",
+    "subscriptionType": "Tipo de suscripción:"
+  },
+  /** Login **/
+  "login": {
+    "createNewAccount": "Crear una nueva cuenta",
+    "error": {
+      "invalidCredentials": "Las credenciales no son válidas",
+      "invalidEmailFormat": "Formato de email no válido",
+      "invalidPasswordLength": "La contraseña debe tener al menos 6 caracteres"
+    },
+    "changeUser1": "¿No eres {{value}}? ",
+    "changeUser2": "cambia de usuario,",
+    "description": "Introduce tu móvil o correo electrónico para iniciar sesión",
+    "descriptionPasswordEmail": "Introduce tu contraseña para entrar con tu correo electrónico",
+    "descriptionPasswordPhone": "Introduce tu contraseña para entrar con tu móvil",
+    "descriptionRegister": "Por favor, introduce tu información para crear una nueva cuenta.",
+    "dontHaveAccount": "Si todavía no tienes cuenta de Hiperdino ",
+    "dontHaveAccount2": "registrarte aqui",
+    "message": "Es necesario iniciar sesión para realizar esta operación. ¿Quieres iniciar sesión ahora?",
+    "sessionExpireTitle": "Sesión expirada",
+    "sessionExpireMessage": "Tu sesión ha expirado. Por favor, inicia sesión otra vez para continuar usando la aplicación",
+    "otherOption": "O usar otra opción",
+    "loginFromPostalCode": "O inicia sesión si ya tienes una cuenta de Hiperdino"
+  },
+  /** Logout **/
+  "logout": {
+    "message": "¿Está seguro que desea cerrar la sesión?",
+    "title": "Cerrar sesión"
+  },
+  /** Map **/
+  "map": {
+    "messageError": "Aún no ha comenzado el reparto de tu pedido. Cuando lo haga, desde aquí podrás hacerle el seguimiento en tiempo real."
+  },
+  /** MyAccount **/
+  "myAccount": {
+    "accessDataDesc": "Consulta y modifica tus datos de acceso (email y contraseña)",
+    "changePassword": "Para cambiar tu email es necesario que introduzcas nuevamente tu clave de usuario",
+    "changePasswordSecurity": "Para activar tu huella es necesario introducir tu contraseña.",
+    "dinoBPPlanDesc": "Gestiona tu tarjeta y consulta tus saldos en cualquier momento",
+    "myAccessData": "Tus datos de acceso",
+    "changePasswordTitle": "Cambiar de contraseña",
+    "myAddressesDesc": "Administra tus direcciones de envío y evita rellenarla cada vez que hagas un pedido",
+    "myListsDesc": "Haz tu compra más fácil creando listas de productos que añadir cuando necesites.\nConsulta las listas {{appName}} creadas para ti",
+    "myOrdersDesc": "Consulta la información y el estado de tus pedidos online",
+    "myPaymentDataDesc": "Si has guardado tus DATOS DE PAGO, desde aquí porás visualizar tus tarjetas, eliminarlas o escoger cuál es la principal para realizar tus próximas compras",
+    "notificationsDesc": "Gestiona tus suscripciones a comunicaciones comerciales",
+    "recommend": "Recomendar",
+    "replacementCriteriaDesc": "Decide como deseas que se sustituyan los artículos que estén fuera de stock de tus compras",
+    "valueApp": "Valorar app",
+    "myAnniversaryScratches": "Mis participaciones de aniversario",
+    "myDinitos": "Mis dinitos"
+  },
+  /** News **/
+  "news": {
+    "emptyList": "No hay noticias"
+  },
+  /** Notifications **/
+  "notifications": {
+    "acceptAnalysis": "Acepto que mis datos se utilicen para proposito de segmentación y ofrecer promociones personalizadas.",
+    "acceptBeacons": "Acepto que mis datos se utilicen con los beacons y ofrecer promociones personalizadas.",
+    "acceptLocation": "Acepto que mis datos se utilicen para geolocalizar y ofrecer promociones personalizadas.",
+    "acceptThirdParty": "Acepto ceder datos a terceros.",
+    "acceptWifi": "Acepto que mis datos se utilicen con la Wifi y ofrecer promociones personalizadas.",
+    "emptyList": "No tienes nuevas notificaciones",
+    "switchNewsletters": "Acepto recibir comunicaciones comerciales.",
+    "switchNotifications": "Deseo recibir notificaciones",
+    "switchOffers": "Deseo recibir ofertas"
+  },
+  /* OnBoarding */
+  "onBoarding": {
+    "title": "Ticket digital",
+    "state1": "Cuando te encuentres en caja, la app se abrirá\n para que puedad mostrar tu QR de\n identificación.",
+    "state2": "Guardarás tu ticket en la app y podrás\n revisarlo cuando quieras o comentarnos tu\n grado de satisfaccón.",
+    "state3": "Y si no tenías tu teléfono en el momento de la\n compra, siempre podrás añadirla escaneando\n un QR impreso en el ticket de papel.",
+    "textButton": "Comenzar"
+  },
+  /** Orders **/
+  "orders": {
+    "deliveryDay": "Día de la entrega:",
+    "emptyList": "No hay pedidos",
+    "emptyListProducts": "No hay productos",
+    "observations": "Observaciones: ",
+    "orderDataBilling": "Datos de facturación",
+    "orderDataShipping": "Datos de envío",
+    "orderDate": "Fecha:",
+    "orderDetails": "Detalles del pedido",
+    "orderDetail": "Detalle",
+    "orderNumber": "Nº Pedido: {{order}}",
+    "orderState": "Estado:",
+    "paymentMethod": "Método de pago:",
+    "reorderSuccess": "Los productos se añadieron a tu lista de la compra correctamente",
+    "shippingCosts": "Gasto de Envío/Preparación",
+    "shippingMethod": "Método de envío:",
+    "statusCanceled": "Cancelado",
+    "statusComplete": "Completo",
+    "statusPending": "Pendiente",
+    "statusProcessing": "Procesando",
+    "yourOrder": "Tu pedido"
+  },
+  /* paperTicket */
+  "paperTicket": {
+    "article": "Artículo",
+    "appliedPromotion": "Promociones aplicadas",
+    "amount": "Importe",
+    "center": "Centro",
+    "cif": "C.I.F.:",
+    "detailsPayment": "Detalle de pagos",
+    "date": "Fecha",
+    "discount": "Descuento:",
+    "document": "Documento",
+    "grandTotal": "Total compra:",
+    "hours": "Hora",
+    "phone": "Teléfono:",
+    "seller": "Vend",
+    "subtotal": "Subtotal Compra:",
+    "toReturn": "a devolver",
+    "totalDelivered": "Total entregado: ",
+    "totalQty": "Total Artículos:",
+    "totalPromotion": "Total promociones:",
+    "x": "X"
+  },
+  /** PaymentData **/
+  "paymentData": {
+    "add": "Tarjeta añadida con éxito",
+    "deleteTitle": "Eliminar tarjeta",
+    "deleteMessage": "¿Deseas eliminar esta tarjeta?",
+    "emptyList": "Actualmente no tienes\nninguna tarjeta añadida",
+    "notAdd": "¡Lo sentimos! no hemos podido guardar su tarjeta"
+  },
+  /** PostalCode **/
+  "postalCode": {
+    "error": {
+      "invalidPostalCode": "El Código Postal debe tener al menos 5 caracteres",
+      "noShopSelected": "Selecciona una tienda"
+    },
+    "noDeliveryZone": "No disponemos de entrega a domicilio en tu zona, pero puedes recoger tu pedido en cualquiera de estas tiendas:",
+    "noDeliveryZoneTitle": "Para el código postal:"
+  },
+  /** Product **/
+  "product": {
+    "byUnits": "Por unidades",
+    "byWeight": "Por peso",
+    "grs": " Grs",
+    "kgs": " Kgs",
+    "quantity": "Cantidad",
+    "moreInformation": "Más información:",
+    "selectCustomOption": "No olvides seleccionar la opción: {{label}}",
+    "selectTypeOfQuantity": "Seleccione el tipo de cantidad",
+    "selectAmount": "Selecciona la cantidad",
+    "selectWeight": "Selecciona el peso",
+    "offer": "Oferta"
+  },
+  /** ProductList **/
+  "productList": {
+    "error": {
+      "listClear": "No hay productos a mostrar",
+      "filterEmpty": "No se ha encontrado ningún producto"
+    }
+  },
+  /** Promotion **/
+  "promotion": {
+    "emptyList": "No hay promociones actualmente"
+  },
+  /** Rating **/
+  "rating": {
+    "emptyList": "No hay datos a mostrar",
+    "noData": "No hay valoraciones en este momento",
+    "option1": "1 (Muy bajo)",
+    "option2": "2 (Bajo)",
+    "option3": "3 (Normal)",
+    "option4": "4 (Alto)",
+    "option5": "5 (Excelente)",
+    "resultThanks": "Agradecemos enormemente que hayas dedicado parte de tu tiempo a valorar el servicio recibido en nuestro establecimiento. Nuestro objetivo es asegurar la mejor experiencia de compra. Tu valoración nos ayuda a mejorar cada día.\n\nGracias por confiar en HiperDino.\n¡Esperamos verte pronto!\n"
+  },
+  /** Recipes **/
+  "recipes": {
+    "difficulty": "Dificultad: {{quantity}}",
+    "information": "Información",
+    "min": "{{min}} min",
+    "people": "Para {{people}} personas",
+    "productsAddedToCart": "Los productos fueron añadidos al carrito"
+  },
+  /** Register **/
+  "register": {
+    "error": {
+      "invalidAddress": "Dirección no válida",
+      "invalidBirthDate": "Fecha de nacimiento no válida",
+      "invalidBirthDateAge": "Debes tener al menos 18 años para continuar con el registro",
+      "invalidCity": "Población no válida",
+      "invalidDni": "Dni no válido",
+      "invalidEmailFormat": "Correo electrónico no válido",
+      "invalidName": "Nombre no válido",
+      "invalidPasswordCoincidence": "Las constraseñas no coinciden",
+      "invalidPhone": "Teléfono no válido",
+      "invalidPostalCode": "Código postal no válido",
+      "invalidSurname": "Apellidos no válidos",
+      "invalidNumber": "Número no válido",
+      "noCheckBoxTermsChecked": "Debes aceptar la Política de Privacidad y las Condiciones de Compra",
+      "noProvinceSelected": "Seleccione una provincia"
+    },
+    "legalText": "Sus datos serán tratados por DINOSOL SUPERMERCADOS S.L., con el fin de gestionar su registro como usuario, gestionar sus compras online y enviarle comunicaciones comerciales. Sus datos son tratados en base al consentimiento prestado. Sus datos personales no serán cedidos o comunicados a terceros . Los usuarios cuyos datos sean objeto de tratamiento podrán ejercitar gratuitamente los derechos de acceso e información, rectificación, cancelación/supresión o, en su caso, oposición de sus datos, en los términos especificados en el Reglamento General de Protección de Datos de Carácter Personal, conforme al procedimiento legalmente establecido de acuerdo con la información ampliada en nuestra"
+  },
+  /** RememberPassword **/
+  "rememberPassword": {
+    "alertMessage": "Revisar el correo",
+    "error": {},
+    "instructions": "Escribe tu correo electrónico para recuperar la clave.",
+    "title": "Revisa el correo",
+    "message": "Te hemos enviado un correo a ",
+    "message2": ". Sigue las instrucciones para recuperar tu contraseña.",
+    "clickEmail": "Haz click en el botón del correo para iniciar sesión directamente",
+    "writeCode1": "O bien escribe el",
+    "writeCode2": " código ",
+    "writeCode3": "a continuación",
+    "receiveCode": "Si no has recibido el correo",
+    "receiveNewCode": "para recibir otro nuevo",
+    "passwordAlreadyRequested": "La contraseña ya fue solicitada. Debe esperar 24 horas para poder solicitarla otra vez. Gracias",
+    "successTitle": "Gracias",
+    "successMessage": "Le hemos enviado las instrucciones a seguir para recuperar su contraseña en el correo que nos ha proporcionado. ¡¡Gracias!!"
+  },
+  /** ReplacementCriteria **/
+  "replacementCriteria": {
+    "dataUpdated": "Criterios de reemplazo de productos actualizados correctamente",
+    "info": "Información adicional: En caso de que el producto a sustituir sea un producto de oferta, se respetará el precio de oferta. Si el producto a sustituir no está en oferta, el precio será el que tenga el producto sustituto en el día de la tramitación y facturación del pedido."
+  },
+  /* Request Invoice */
+  "requestInvoice": {
+    "result": "Hemos solicitado tu factura\n{{invoice}} para el email\n{{email}}",
+    "title": "Solicitar factura digital",
+    "textButtonSendInvoice": "PEDIR FACTURA"
+  },
+  /** Scan **/
+  "scan": {
+    "cameraNoAuthorized": "No tienes permisos para acceder a la cámara",
+    "description": "Escanea el código de barras del producto\nque quieras localizar",
+    "emptyList": "No hay productos escaneados recientemente",
+    "permissionMessage": "Necesitamos tu permiso para usar la cámara de tu móvil",
+    "permissionTitle": "Permiso para usar la cámara",
+    "descriptionTicket": "Escanea el código de barras del ticket\nque quieras añadir"
+  },
+  /** Schedule Reservation **/
+  "scheduleReservation": {
+    "error": {
+      "invalidReservation": "La reserva horaria seleccionada no está disponible",
+      "notLogged": "No estas logueado",
+      "noSelectDay": "Por favor, seleccione un día de entrega",
+      "noSelectHours": "Por favor, seleccione una franja horaria",
+      "nullReservation": "No ha seleccionado ninguna reserva horaria",
+      "nullData": "Ha ocurrido un error"
+    },
+    "available": "Disponible",
+    "daysAvailableFor": "Días disponibles para {{postalCode}}",
+    "deliveriesAvailable": "Horas de entregas disponibles para {{date}}",
+    "exhausted": "Agotado",
+    "infoReservation": "Ahora mismo ya tienes una reserva activa para el {{date}}, de {{timeStart}} a {{timeStop}}. Pero si quieres puedes elegir otra a continuación y cambiarla.",
+    "reservation": "Reserva",
+    "reservationExpire": "tu reserva expirará en",
+    "selectDayOfDelivery": "Selecciona el día y horario de entrega",
+    "selectDayOfPickup": "Selecciona el día y horario de recogida",
+    "timeZone": "Has reservado la siguiente\nfranja horaria:"
+  },
+  /** Search **/
+  "search": {
+    "bottom": "Ver todos los resultados de",
+    "deleteHistory": "Borrar historial",
+    "deleteHistoryMessage": "¿Deseas eliminar el historial de búsqueda?",
+    "emptyList": "No se han encontrado resultados\nde la búsqueda.\nInténtalo más tarde.",
+    "emptySearchHistory": "No hay búsquedas guardadas",
+    "errorMensaje": "La búsqueda tiene que tener dos caracteres como minimo para poder realizarla",
+    "infoResult": "{{index}} resultado con \"{{search}}\"",
+    "recentSearch": "Búsqueda reciente",
+    "searchRecommended": "{{index}} resultado con \"{{searchRecommended}}\" en lugar de "
+  },
+  /** Shop **/
+  "shop": {
+    "address": "Dirección: ",
+    "AddressOrPostalCode": "Dirección o Código postal",
+    "emptyList": "No se han encontrado resultados\nde la búsqueda.",
+    "findAnotherStore": "Buscar otra tienda",
+    "schedule": "Horario: ",
+    "selectALocation": "Seleccione una localidad",
+    "selectShop": "Seleccionar tienda",
+    "storeListing": "Listado de tiendas",
+    "seeMoreInformation": "Ver más información",
+    "shopOrPostalCode": "Tienda o código postal",
+    "specialServices": "Servicios especiales: ",
+    "teach": "Enseña: ",
+    "telephoneFax": "Telefono / Fax: ",
+    "otherServices": "Otros servicios: ",
+    "alert": {
+      "title": "¿Deseas cambiar la tienda?",
+      "body": "Si cambias de tienda es posible que pierdas las configuraciones actuales."
+    },
+    "error": {
+      "noIslandSelected": "Selecciona una isla",
+      "noLocation": "Selecciona una localidad ",
+      "noLocationOrPostalCodeSelected": "Selecciona una localidad o un codigo postal"
+    },
+    "nearYou": "Cerca de ti"
+  },
+  /* Shop Home */
+  "shopHome": {
+    "infoQr": "Muéstralo en caja",
+    "addWallet": "Añadir\n a wallet",
+    "cardsHiperdino": "TARJETAS HIPERDINO",
+    "capacityTitle": "AFLUENCIA",
+    "capacityMessage": "¿Cuándo hay menos gente en tu tienda?.",
+    "currentTurn": "TURNO\nACTUAL",
+    "coupon": "CUPONES",
+    "dinoTurnoTitle": "DINO\nTURNO",
+    "dinoTurnoMessage": "Consulta cómo están las colas en tu tienda y reserva tu turno.",
+    "digitalTicketTitle": "TICKET\nDIGITAL",
+    "digitalTicketMessage": "Visualiza tus tickets de compra y valora la atención recibida.",
+    "wifiTitle": "WIFI",
+    "wifiMessage": "Todas nuestras tiendas tienen WIFI. Añádenos a tus redes y conéctate.",
+    "noAddWallet": "No se puede añadir al wallet",
+    "addCorrectly": "Añadido correctamente",
+    "shopHomeTop": {
+      "shopPurchase": "Selecciona tu tienda",
+      "buying": "Comprando en",
+      "nearbyShop": "",
+      "changeButton": "Cambiar"
+    },
+    "yourTurn": "TU\nTURNO"
+  },
+  /* SustainabilityConsent */
+  "sustainabilityConsent": {
+    "chooseDigitalTicket": "Si eliges ticket digital, en tu próxima compra no recibirás el ticket en papel",
+    "dispenseThePaper": "Prescinde del ticket de papel y\ncontribuye con una compra sostenible",
+    "title": "Compromiso sostenibilidad"
+  },
+  /* TrackingDelivery */
+  "trackingDelivery": {
+    "deliveryApprox": "Entrega aprox en {{hours}} hr {{minute}} mín",
+    "deliveryFollows": "Su entrega es la siguiente",
+    "leftStop": "Quedan {{stops}} parada",
+    "leftStops": "Quedan {{stops}} paradas",
+    "address": "Dirección:",
+    "deadline:": "Fecha de entrega:",
+    "purchaseWasDelivered": "Su compra fue entregada el día {{date}} a las {{hours}}"
+  },
+  /* Sponsor */
+  "sponsored": {
+    "sponsorAFriend": "Apadrina un amigo y consigue un cupón de descuento",
+    "whoDoYouWantToSponsor": "¿A quién quieres apadrinar?"
+  },
+  /* TouchID */
+  "touchID": {
+    "authenticationRequired": "Autenticación requerida",
+    "LAErrorAuthenticationFailed": "¡Vaya! no hemos podido verificar tu acceso, intentalo otra vez",
+    "LAErrorUserCancel": "El usuario canceló la autenticación; por ejemplo, el usuario pulsó Cancelar en el cuadro de diálogo.",
+    "LAErrorUserFallback": "La autenticación se canceló porque el usuario presionó el botón de retroceso (Ingresar contraseña).",
+    "LAErrorSystemCancel": "El sistema canceló la autenticación, por ejemplo, si otra aplicación se puso en primer plano mientras el cuadro de diálogo de autenticación estaba activo.",
+    "LAErrorPasscodeNotSet": "La autenticación no se pudo iniciar porque el código de acceso no está configurado en el dispositivo.",
+    "LAErrorTouchIDNotAvailable": "La autenticación no se pudo iniciar porque Touch ID no está disponible en el dispositivo",
+    "LAErrorTouchIDNotEnrolled": "La autenticación no se pudo iniciar porque Touch ID no tiene dedos registrados",
+    "RCTTouchIDUnknownError": "No se pudo autenticar por un motivo desconocido.",
+    "RCTTouchIDNotSupported": "El dispositivo ha desactivado el Touch ID por motivos de seguridad.",
+    "touchSensor": "Toca el sensor",
+    "touchSensorError": "No hemos podido detectar tu huella"
+  },
+  /* Wallet */
+  "wallet": {
+    "addNew": "Añadir nueva tarjeta {{cardName}}",
+    "addSuccess": "Tarjeta añadida correctamente",
+    "amount": "Cantidad",
+    "amountApplied": "Saldo aplicado en esta compra",
+    "availableBalance": "Tienes saldo disponible en tus tarjetas",
+    "availableInYour": "disponibles en tu",
+    "availableInYourCard": "Disponibles en tu Tarjeta {{cardName}}",
+    "balance": "Saldo:",
+    "cancel": "Cancelar",
+    "card": "tarjeta",
+    "cardUp": "Tarjeta {{cardName}}",
+    "cardNumber": "Número de la tarjeta",
+    "cardPIN": "PIN Tarjeta",
+    "chooseTheBestWay": "Elige la forma que mejor se adapte a tus necesidades para añadir una de tus tarjetas",
+    "confirmDelete": "¿Estás seguro de eliminar esta tarjeta?",
+    "currentTotal": "El importe actual de la compra es de ",
+    "discountApplied": "Descuento en esta compra",
+    "enterCardNumber": "Introduce la numeración de la tarjeta",
+    "enterCardPIN": "Introduce el código PIN de la tarjeta",
+    "enterNumber": "Introducir número",
+    "error": {
+      "amount": "Introduce una cantidad correcta"
+    },
+    "dontHaveWallet": "Actualmente no tienes ninguna tarjeta añadida",
+    "indicateAmountUseOrder": "Indica el importe que quieres usar en el pedido",
+    "legalConditions": "Aceptación de condiciones legales",
+    "modifyAppliedBalance": "Modificar saldo aplicado",
+    "goToMyCards": "Ir a Mis tarjetas",
+    "noAvailableBalance": "Aún no puedes usar saldo en esta compra",
+    "noCards": "Actualmente no dispones de ninguna tarjeta de HiperDino, si quieres puedes añadir una haciendo click en el botón",
+    "noOneTypeCard": "No dispones de ninguna tarjeta de este tipo, si quieres puedes añadir una a continuación",
+    "removeCard": "Quitar tarjeta de esta compra",
+    "removeProducts": "Eliminar los artículos",
+    "restrictions": {
+      "first": "Esta tarjeta tiene restricciones de uso. Para poder pagar tu compra con esta tarjeta, deberás",
+      "second": "eliminar estos artículos",
+      "third": "de la cesta"
+    },
+    "scanDescriptionCard": "Escanea el código de barras de la tarjeta\nque quieras añadir",
+    "seeQR": "Ver QR de la tarjeta",
+    "seeRestrictions": "Ver restricciones",
+    "status": "Estado:",
+    "takeAPicture": "Sacar una foto",
+    "totalAmountApplied": "El saldo aplicado de Mis Tarjetas es ",
+    "usageRestrictions": "Restricciones de uso",
+    "walletRestrictions": "Esta tarjeta tiene restricciones de uso, ",
+    "walletRestrictionsSee": "ver restricciones",
+    "youHave": "Tienes"
+  },
+  /* Wifi */
+  "wifi": {
+    "error": {
+      "wifiAlreadyConnected": "Ya estas conectado a una red wifi",
+      "impossibleToConnect": "No se ha podido establecer la conexión WIFI en este momento. Por favor, vuelve a intentarlo",
+      "impossibleToConnectSSID": "No se ha podido conectar con la red WIFI llamada {{ssid}}"
+    },
+    "descriptionConnected": "Estás conectado a la WIFI de {{store}}",
+    "descriptionDisconnected": "Puedes conectarte a nuestro WIFI siempre que lo desees, sin ninguna restricción",
+    "descriptionNoCompatible": "La vesión de tu sistema operativo no permite realizar la conexión automática. Debes realizarlo manualmente desde el apartado Ajustes",
+    "settings": "Ajustes WIFI",
+    "title": "WIFI",
+    "titleDisabled": "WIFI deshabilitada",
+    "wifiDisabled": "Tu conexión WIFI está deshabilitada. Es necesario tener la conexión habilitada para usar esta funcionalidad. Vaya a Ajustes y habilite la conexión",
+    "wifiWithoutRestrictions": "Disfruta de conexión Wifi\nsin restricciones",
+    "wifiHelpTitle": "¡Sigue estos pasos para conectarte!",
+    "wifiHelpButton": "¿Como conectarse?"
+  },
+  "pinCode": {
+    "verifyYourIdentity": "Verifica tu identidad",
+    "sentCodePhone": "Te hemos enviado un código a tu teléfono ",
+    "smsCode": "Código SMS",
+    "enterReceivedCode": "Introduce el código recibido",
+    "receivedYourSmsCode": "Si no has recibido tu código SMS",
+    "receivedYourSmsCode2": "solicita uno nuevo aquí",
+    "receiveANewCode": "para recibir otro nuevo"
+  },
+  "anniversaryScratchesScreen": {
+    "title": "Aniversario",
+    "weeklyRaffleText": "sorteo semanal",
+    "finalRaffleText": "sorteo final",
+    "additionalOptions": {
+      "title": "O, selecciona una de las siguientes opciones",
+      "seeMyScratches": "Ver mis participaciones",
+      "havingAPhysicalScratch": "Y si tienes una participación en papel",
+      "registerCode": "Inscribirme en un sorteo"
+    },
+    "links": {
+      "howToParticipate": "Cómo participar",
+      "weeklyRaffles": "Sorteos semanales",
+      "directPrizes": "Premios directos",
+      "legalBases": "Bases legales"
+    },
+    "response": {
+      "onError": "Hubo un error cargando tus participaciones"
+    }
+  },
+  "paginator": {
+    "byIndex": "{{currentIndex}} de {{arrayLength}}"
+  },
+  "pendingScratchesCarousel": {
+    "title": "",
+    "indicator": "Participación",
+    "helper": "Desliza la pantalla a la izquierda o a la derecha para ver las participaciones",
+    "response": {
+      "onError": "Hubo un error cargando tus participaciones pendientes, intentalo más tarde...",
+      "onScratchError": {
+        "title": "Error rascando tu participación",
+        "content": "La participación que intentas rascar no existe en el sorteo actual o no existe en nuestra base de datos.",
+        "button": "Cerrar"
+      }
+    },
+    "scratchCard": {
+      "code": "Código",
+      "revealed": "",
+      "unrevealed": {
+        "title": "Prueba tu suerte",
+        "subtitle": "Presiona aquí y descubre si tienes premio."
+      }
+    },
+    "afterParticipation": {
+      "banner": {
+        "notWonPrize": "No tienes regalo directo, pero puedes participar en los sorteos",
+        "wonPrize": {
+          "title": "¡Enhorabuena!",
+          "subtitle": "Has ganado 1 {{prizeName}}"
+        }
+      },
+      "content": "Además, inscríbete con esta participación en el sorteo semanal. Esta semana sorteamos: ",
+      "afterRegister": "Tu código {{codeNumber}} ha sido registrado correctamente en el sorteo: ",
+      "button": "Confirmar participación en el sorteo",
+      "footer": {
+        "beforeAssociation": "Si lo prefieres, puedes inscribirte con esta participación en otro sorteo semanal. Solo tendrás que acceder a Mis participaciones y pulsar en Inscribirme en los sorteos la semana que elijas.",
+        "paragraph1": "Participando en el sorteo semanal, también participarás en el gran sorteo final de {{finalRaffle}}"
+      }
+    }
+  },
+  "pendingScratchesCard": {
+    "header": "Tienes",
+    "scratchesQuantity": "{{scratchesNumber}}\n{{scratch}}",
+    "noScratches": "No tienes participaciones pendientes",
+    "button": "Voy a probar mi suerte",
+    "scratch": "PARTICIPACIÓN PENDIENTE",
+    "scratches": "PARTICIPACIONES PENDIENTES",
+    "response": {
+      "onError": "Hubo un error cargando tus participaciones pendientes."
+    },
+    "notLoggedIn": "Inicia sesión para conocer cuántas participaciones tienes."
+  },
+  "registerCodeForRaffle": {
+    "emptyParticipations": "No tienes participaciones pendientes...",
+    "withoutCodeTitle": "Registrar código de participación",
+    "withCodeTitle": "Sorteo semanal",
+    "subtitle": "¿Tienes un código?",
+    "paragraph1": "Regístralo aquí e inscríbete en el sorteo semanal y en el gran sorteo final.\nEsta semana sorteamos:",
+    "withCodeParagraph1": "Puedes inscribirte con el código de esta participación ({{code}}) en el {{raffleType}}.\nEsta semana sorteamos:",
+    "successReegisterText": "Tu código ({{code}}) ha sido registrado correctamente y participas en el sorteo de",
+    "input": {
+      "label": "Código",
+      "placeholder": "Escribe tu código"
+    },
+    "buttonOptions": {
+      "registerCode": "Registrar la participación",
+      "confirmRegister": "Confirmar inscripción en el sorteo",
+      "whereIsScratch": "¿Dónde puedo encontrar el código de mi participación?",
+      "backToParticipations": "Volver a mis participaciones"
+    },
+    "alerts": {
+      "register": {
+        "closeButton": "Cerrar",
+        "onRequestFailed": {
+          "title": "Hubo un error registrando tu código",
+          "content": "No podemos registrar tu código ahora, intentalo más tarde."
+        },
+        "codeDoesNotExist": {
+          "title": "Tu código no es correcto",
+          "content": "No podemos registrar tu código porque no existe en el sorteo actual o no existe en nuestra base de datos."
+        },
+        "onSuccess": {
+          "title": "¡Tu código fue registrado con éxito!",
+          "content": "Ya estás participando de nuestro sorteo."
+        }
+      }
+    },
+    "winModal": {
+      "congratsTitle": "¡ENHORABUENA!",
+      "youWin": "Ganaste 1",
+      "footer": {
+        "paragraph1": "Recibirás tu cupón por correo electrónico. Ve a tu tienda más cercana para canjear tu premio.",
+        "paragraph2": "También tienes disponible tu cupón premiado en la cuponera de la aplicación. Logueate e identifícate en tu tienda más cercana para canjearlo."
+      }
+    },
+    "response": {
+      "onSuccess": {
+        "subtitleText": "Tu código {{codeNumber}} ha sido asociado con éxito y ahora estás participando en el sorteo* de:"
+      }
+    }
+  },
+  "rgpdForm": {
+    "title": "Inscripción en el sorteo",
+    "subtitle": "Para poder gestionar tu participación en los sorteos, debes indicarnos tus datos y aceptar los términos de participación.",
+    "inputs": {
+      "dni": {
+        "label": "DNI*",
+        "placeholder": "DNI"
+      },
+      "phone": {
+        "label": "Móvil*",
+        "placeholder": "600000000"
+      },
+      "island": {
+        "label": "Selecciona una isla",
+        "placeholder": "Islas"
+      },
+      "checkbox": {
+        "terms": "Tus datos serán tratados por DINOSOL SUPERMERCADOS, S.L., con el fin de gestionar tu participación en la promoción; gestionar el contacto en caso de ser premiado así como la entrega del premio, y cumplir con las obligaciones fiscales. Los usuarios cuyos datos sean objeto de tratamiento podrán ejercitar los derechos de acceso, rectificación y supresión, oposición, portabilidad y limitación de sus datos, conforme al procedimiento indicado en la Lorem ipsum dolor sit amet....."
+      }
+    },
+    "buttons": {
+      "sendForm": "Aceptar"
+    },
+    "response": {
+      "onSuccess": {
+        "title": "¡RGPD completado con éxito!",
+        "content": "Acabas de registrarte en nuestro rgpd. Intenta registrar tu código nuevamente!",
+        "button": "Cerrar"
+      },
+      "onError": {
+        "title": "Ups! Algo salió mal :(",
+        "content": "Tu formulario no se ha enviado correctamente, intentalo más tarde.",
+        "button": "Cerrar"
+      }
+    }
+  },
+  "whereIsScratchModal": {
+    "title": "Dónde encontrar tu código de participación",
+    "paragraph1": "Busca tu código de participación al final de tu ticket de compra. Tendrás tantos códigos como participaciones hayas obtenido.",
+    "acceptButton": "Aceptar"
+  },
+  "raffleFooter": {
+    "text": "Inscribiéndote en el {{raffleType}} también estarás inscrito en el gran sorteo final de "
+  },
+  "scratchesList": {
+    "title": "Mis participaciones",
+    "listTitle": "Participaciones acumuladas",
+    "emptyParticipations": "No tienes códigos registrados",
+    "emptyFilteredParticipations": "No hay participaciones asociadas a este filtro",
+    "selectLabel": "Filtrar",
+    "cardTexts": {
+      "main": {
+        "unredeemed": "Premio no canjeado",
+        "redeemed": "Premio canjeado",
+        "withoutPrize": "Participación sin premio"
+      },
+      "subtitle": {
+        "inRaffle": "Asociado a sorte",
+        "notInRaffle": "Sin asociar a sorteo"
+      },
+      "infoProps": {
+        "code": "Código",
+        "date": "Fecha de participación",
+        "monthlyRaffle": "Sorteo semanal",
+        "finalRaffle": "Sorteo final",
+        "inFinalRaffle": "Participando en el sorteo final"
+      },
+      "notInRaffleInfo": "Puedes participar en el sorteo semanal y en el gran sorteo final.",
+      "button": {
+        "associateToRafffle": "Asociar a sorteo"
+      }
+    },
+    "filters": {
+      "allParticipations": "Todas mis participaciones",
+      "redeemedPrize": "Participaciones con premio canjeado",
+      "unredeemedPrize": "Participaciones con premio sin canjear",
+      "inRaffle": "Participaciones inscritas en el sorteo",
+      "notInRaffle": "Participaciones no inscritas en el sorteo",
+      "withoutPrize": "Participaciones sin premio"
+    }
+  },
+  "dinitosAccumulation": {
+    "balance": "Saldo: {{qty}}",
+    "aboutToExpire": {
+      "youHave": "Tienes",
+      "oneDinito": "{{qty}} dinito",
+      "variousDinitos": "{{qty}} dinitos"
+    },
+    "filters": {
+      "buttons": {
+        "clearDates": "Limpiar fechas selecionadas",
+        "clearType": "Limpiar tipo de dinito",
+        "deleteDatesFilter": "Eliminar filtrado por fecha",
+        "delete": "Eliminar filtros",
+        "dateFilter": "Fecha",
+        "typeFilter": "Filtrar por"
+      },
+      "placeholders": {
+        "fromDate": "Desde",
+        "toDate": "Hasta",
+        "noDate": "Sin fecha"
+      },
+      "noDataFoundInFilter": "No hay resultados para tu búsqueda"
+    },
+    "historyTable": {
+      "headers": {
+        "concept": "Concepto",
+        "dinitos": "Dinitos"
+      }
+    }
+  },
+  "consentModal": {
+    "alwaysActive": "Siempre activas",
+    "settings": "Configuración",
+    "privacyText": "Declaro que he leído y acepto la #@Política de Privacidad@#  de la app de HiperDino."
+  }
+}

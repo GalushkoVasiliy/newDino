@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="53px" height="53px" viewBox="0 0 53 53" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>task_alt-24px</title>
+    <g id="desktop" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Pago-OK" transform="translate(-850.000000, -328.000000)">
+            <g id="task_alt-24px" transform="translate(850.000000, 328.000000)">
+                <rect id="Rectangle" x="0" y="0" width="53" height="53"></rect>
+                <path d="M49,11.996 L23.898,37.12 L14.57,27.792 L17.672,24.69 L23.898,30.916 L45.898,8.916 L49,11.996 Z M44.138,23.084 C44.424,24.338 44.6,25.658 44.6,27 C44.6,36.724 36.724,44.6 27,44.6 C17.276,44.6 9.4,36.724 9.4,27 C9.4,17.276 17.276,9.4 27,9.4 C30.476,9.4 33.688,10.412 36.416,12.15 L39.584,8.982 C36.02,6.474 31.686,5 27,5 C14.856,5 5,14.856 5,27 C5,39.144 14.856,49 27,49 C39.144,49 49,39.144 49,27 C49,24.382 48.516,21.874 47.68,19.542 L44.138,23.084 Z" id="Shape" fill="#77BD1E" fill-rule="nonzero"></path>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,14 @@
+
+export default class Types {
+
+  /** CLEAR DATA **/
+  static CLEAR_DATA_PIN_CODE  = 'CLEAR_DATA_PIN_CODE';
+
+  /** POST CODE RESEND **/
+  static POST_CODE_RESEND_FAILED  = 'POST_CODE_RESEND_FAILED';
+  static POST_CODE_RESEND_SUCCESS  = 'POST_CODE_RESEND_SUCCESS';
+
+  /** UPDATE STATE **/
+  static SET_DATA_PIN_CODE = 'SET_DATA_PIN_CODE';
+
+}

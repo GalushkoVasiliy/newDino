@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">newDino</string>
+    <string name="app_name">HiperDino Online</string>
+    <string name="GOOGLE_MAPS_API_KEY">AIzaSyDuUeg2MqG-XOuphHUyTGmYRGAz9NkVBjE</string>
+    <string name="GCM_SENDER_ID_APP">151980067427</string>
 </resources>

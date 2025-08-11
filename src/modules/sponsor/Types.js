@@ -1,0 +1,10 @@
+
+export default class Types {
+
+  /** CLEAR DATA **/
+  static CLEAR_DATA_SPONSORED  = 'CLEAR_DATA_SPONSORED';
+
+  /** UPDATE STATE **/
+  static SET_LOADING_SPONSORED = 'SET_LOADING_SPONSORED';
+  static SET_SPONSORED_STATE   = 'SET_SPONSORED_STATE';
+}

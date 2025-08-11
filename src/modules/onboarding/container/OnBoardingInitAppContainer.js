@@ -1,0 +1,107 @@
+import React, { Component } from 'react';
+import {connect} from 'react-redux';
+
+// Actions
+import {setOnboardingState} from 'modules/onboarding/OnboardingActions';
+
+// Components
+import {Screens} from 'modules/onboarding/components/Screens';
+import Swiper from 'modules/onboarding/components/Swiper';
+
+// Actions
+import {setDataApp} from 'services/app/AppActions';
+
+// Managers
+import OnboardingManager from 'modules/onboarding/managers/OnboardingManager';
+
+// Resources
+import {strings} from 'resources/locales/i18n';
+import Routing from 'Routing';
+
+
+class OnBoardingInitAppContainer extends Component {
+
+  render () {
+    const { dataInitAppOnboarding, imagesBaseHost, imagesPaths } = this.props;
+    
+    console.log('=== OnBoardingInitAppContainer DEBUG ===');
+    console.log('dataInitAppOnboarding:', dataInitAppOnboarding);
+    console.log('imagesBaseHost:', imagesBaseHost);
+    console.log('imagesPaths:', imagesPaths);
+    console.log('imagesPaths.onboarding:', imagesPaths ? imagesPaths.onboarding : 'undefined');
+    
+    // Add safety checks
+    if (!dataInitAppOnboarding || !Array.isArray(dataInitAppOnboarding) || dataInitAppOnboarding.length === 0) {
+      console.warn('OnBoardingInitAppContainer: dataInitAppOnboarding is not available');
+      return null;
+    }
+    
+    if (!imagesPaths || !imagesPaths.onboarding) {
+      console.warn('OnBoardingInitAppContainer: imagesPaths.onboarding is not available');
+      return null;
+    }
+    
+    const { onboarding } = imagesPaths;
+    const pages = [];
+
+    dataInitAppOnboarding.map((item, index) => {
+      pages.push(
+        <Screens
+          key={`onboarding-screen-${index}`}
+          imageBackground={OnboardingManager.getImage(imagesBaseHost, onboarding, item)}
+          icon={OnboardingManager.getIcon(imagesBaseHost, onboarding, item)}
+          title={OnboardingManager.getTitle(item)}
+          titleButton={OnboardingManager.getButtonText(item)}
+          description={OnboardingManager.getText(item)}
+          isTheLast={index === (dataInitAppOnboarding.length - 1)}
+          onPressFinish={() => this._onPressFinish()}
+          loading={false}
+        />
+      )
+    });
+
+    return (
+      <Swiper
+        buttonTextdDefault={strings('onBoarding.textButton')}
+        children={pages}
+        onPressFinish={() => this._onPressFinish()}
+      />
+    );
+  }
+
+  /** PRIVATE METHODS **/
+  _handleValueChange = (prop, value) => {
+    this.props.setDataApp({ prop, value });
+  };
+
+  _onPressFinish = async() => {
+    console.log('=== _onPressFinish DEBUG ===');
+    console.log('Button pressed! Calling _onPressFinish...');
+    console.log('this.props.onPress:', this.props.onPress);
+    
+    try {
+      console.log('Setting showInitialOnboarding to false...');
+      await this._handleValueChange('showInitialOnboarding', false);
+      console.log('showInitialOnboarding set to false successfully');
+      
+      console.log('Calling this.props.onPress...');
+      await this.props.onPress();
+      console.log('this.props.onPress completed successfully');
+    } catch (error) {
+      console.error('Error in _onPressFinish:', error);
+    }
+  }
+}
+
+const mapStateToProps = ({ AppReducer }) => {
+  const { dataInitAppOnboarding, imagesBaseHost, imagesPaths,  } = AppReducer;
+  return {
+    dataInitAppOnboarding, imagesBaseHost, imagesPaths
+  };
+};
+
+const mapStateToPropsAction = {
+  setDataApp
+};
+
+export default connect(mapStateToProps, mapStateToPropsAction)(OnBoardingInitAppContainer);

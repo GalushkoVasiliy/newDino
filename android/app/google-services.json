@@ -1,0 +1,98 @@
+{
+  "project_info": {
+    "project_number": "151980067427",
+    "firebase_url": "https://ecstatic-moon-654.firebaseio.com",
+    "project_id": "ecstatic-moon-654",
+    "storage_bucket": "ecstatic-moon-654.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:151980067427:android:5bf46a98c8e5fcad",
+        "android_client_info": {
+          "package_name": "com.hiperdino.compraonline"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "151980067427-7bnfdjfd0vdkslbj5cc8mdnsrrajb2ek.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuUeg2MqG-XOuphHUyTGmYRGAz9NkVBjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "151980067427-7bnfdjfd0vdkslbj5cc8mdnsrrajb2ek.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:151980067427:android:215f5a5746b9890b",
+        "android_client_info": {
+          "package_name": "com.singularfactory.hiperdino"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "151980067427-7bnfdjfd0vdkslbj5cc8mdnsrrajb2ek.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuUeg2MqG-XOuphHUyTGmYRGAz9NkVBjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "151980067427-7bnfdjfd0vdkslbj5cc8mdnsrrajb2ek.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:151980067427:android:cdf520cbdb6ddc30",
+        "android_client_info": {
+          "package_name": "com.singularfactory.hiperdino.staging"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "151980067427-7bnfdjfd0vdkslbj5cc8mdnsrrajb2ek.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuUeg2MqG-XOuphHUyTGmYRGAz9NkVBjE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "151980067427-7bnfdjfd0vdkslbj5cc8mdnsrrajb2ek.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

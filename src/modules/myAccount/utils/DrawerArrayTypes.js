@@ -1,0 +1,14 @@
+export const UserArrayTypes = {
+  SETTINGS: 0,
+  MY_DINITOS: 13,
+  ANNIVERSARY: 12,
+  MY_COUPONS: 7,
+  MY_ALERTS: 8,
+  MY_ADDRESSES: 1,
+  MY_SHOPPING: 2,
+  MY_PAYMENT_DAT: 3,
+  MY_WALLET: 5,
+  MY_NOTIFICATIONS: 4,
+  MY_DINO_BP: 6,
+  SECURITY: 11,
+};

@@ -1,0 +1,13 @@
+{
+    "Simulator Target Bundle": "com.singularfactory.entrerprise.hiperdino",
+    "action_type":"3",
+    "internal_link":"anniversaryContainer",
+    "purchase_type":1,
+    "entity_id":"1091",
+    "aps":{
+        "alert":"Go to anniversary",
+        "badge":0,
+        "sound":"default"
+    }
+}
+

@@ -1,0 +1,15 @@
+
+export default class Types {
+
+  /** GET SEARCH **/
+  static GET_SEARCH_FAILED = 'GET_SEARCH_FAILED';
+  static GET_SEARCH_START = 'GET_SEARCH_START';
+  static GET_SEARCH_SUCCESS = 'GET_SEARCH_SUCCESS';
+
+  /** UPDATE STATE **/
+  static SET_LOADING_SEARCH = 'SET_LOADING_SEARCH';
+
+  /** CLEAR DATA**/
+  static CLEAR_DATA_SEARCH = 'CLEAR_DATA_SEARCH'
+}
+
