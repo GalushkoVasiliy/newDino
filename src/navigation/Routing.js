@@ -317,8 +317,18 @@ export default class Routing {
   static appVersion = ROUTES.APP_VERSION;
   static customerModalAlerts = ROUTES.MODAL_ALERTS;
 
+  // Additional constants for NavBarMain
+  static listsGroup = 'ListsGroup';
+  static authScene = 'Login';
+  static navigationGroup = 'NavigationGroup';
+  static options = 'Options';
+
   // Navigation methods for compatibility with old react-native-router-flux
   static route = (routeName, params = {}) => {
+    navigate(routeName, params);
+  };
+
+  static navigate = (routeName, params = {}) => {
     navigate(routeName, params);
   };
 

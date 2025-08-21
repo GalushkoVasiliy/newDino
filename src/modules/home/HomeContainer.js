@@ -51,6 +51,7 @@ import { apiGetHome, setHomeDataState } from './HomeActions';
 
 // Components
 import { AsyncImage, NoData } from 'components';
+import NavBarMain from '../navigation/NavBarMain';
 
 // Managers
 
@@ -132,6 +133,21 @@ class HomeContainer extends Component {
       return;
     }
 
+    // Load assets first
+    try {
+      const assets = await getAsset();
+      this.setState({ assets });
+      console.log('Home assets loaded successfully:', Object.keys(assets));
+    } catch (error) {
+      console.error('Error loading home assets:', error);
+    }
+
+    // Добавляю логи для диагностики
+    console.log('=== HOME COMPONENT DEBUG ===');
+    console.log('storeCode:', this.props.storeCode);
+    console.log('accessToken:', this.props.accessToken);
+    console.log('postalCode:', this.props.postalCode);
+
     this._apiGetCustomerModalAlerts();
     this._checkAddPopupLogin();
     this._checkShowModalPolitics();
@@ -187,7 +203,6 @@ class HomeContainer extends Component {
       console.log("FALLO");
     });
 
-
     this.checkStatus();
     */
   }
@@ -195,6 +210,12 @@ class HomeContainer extends Component {
   render() {
     return (
       <View style={styles.container}>
+        <NavBarMain 
+          blackFridayStore={this.props.blackFridayStore}
+          sopladeraPostcode={this.props.sopladeraPostcode}
+          accessToken={this.props.accessToken}
+          postalCode={this.props.postalCode}
+        />
         <ModalAlertsHomeContainer />
         {this.renderFlatList()}
         {/*this.renderAlertDinoTurn()*/}
@@ -344,11 +365,25 @@ class HomeContainer extends Component {
   }
 
   renderFlatList() {
-    const { data, isLoading } = this.props;
+    const { data, categoriesData, isLoading } = this.props;
+    
+    // Добавляю логи для диагностики
+    console.log('=== RENDER FLAT LIST DEBUG ===');
+    console.log('data length:', data ? data.length : 'undefined');
+    console.log('categoriesData length:', categoriesData ? categoriesData.length : 'undefined');
+    console.log('isLoading:', isLoading);
+    console.log('data sample:', data ? data.slice(0, 2) : 'undefined');
+    console.log('categoriesData sample:', categoriesData ? categoriesData.slice(0, 2) : 'undefined');
+    
+    // Use categories data if home data is empty
+    const displayData = data && data.length > 0 ? data : categoriesData;
+    
+    console.log('displayData length:', displayData ? displayData.length : 'undefined');
+    
     return (
       <FlatList
         contentContainerStyle={{ paddingBottom: Style.PADDING_LESS5 }}
-        data={data}
+        data={displayData}
         refreshing={isLoading}
         //ListHeaderComponent={this.renderCodeQrAndWallet()}
         onRefresh={this._onFlatListRefresh}
@@ -362,6 +397,13 @@ class HomeContainer extends Component {
 
   /** PRIVATE METHODS **/
   _apiGetCategories = async () => {
+    console.log('=== API GET CATEGORIES DEBUG ===');
+    console.log('Calling apiGetCategories with props:', {
+      storeCode: this.props.storeCode,
+      accessToken: this.props.accessToken,
+      postalCode: this.props.postalCode
+    });
+    
     this.props.apiGetCategories(this.props);
   };
 
@@ -656,6 +698,23 @@ class HomeContainer extends Component {
   };
 
   _renderEmptyList = () => {
+    const { data, categoriesData, isLoading } = this.props;
+    
+    // If we're still loading, don't show empty state
+    if (isLoading) {
+      return null;
+    }
+    
+    // If we have categories but no home data, show categories message
+    if (categoriesData && categoriesData.length > 0) {
+      return (
+        <View style={styles.emptyContainer}>
+          <Text style={styles.emptyText}>Cargando categorías...</Text>
+        </View>
+      );
+    }
+    
+    // Default empty state
     return (
       <NoData textStyle={[Texts.textNormal, Texts.alignCenter]}>
         {strings('home.emptyList')}
@@ -664,6 +723,11 @@ class HomeContainer extends Component {
   };
 
   _renderItem = (item, index) => {
+    // If we're showing categories data, render them as category items
+    if (this.props.data && this.props.data.length === 0 && this.props.categoriesData && this.props.categoriesData.length > 0) {
+      return this._renderCategoryItem(item, index);
+    }
+    
     // Banner
     if (item.block_type === HomeType.BANNER) {
       return this._renderItemBanner(item, index);
@@ -691,6 +755,44 @@ class HomeContainer extends Component {
         />
       );
     }
+  };
+
+  _renderCategoryItem = (item, index) => {
+    const { imagesBaseHost } = this.props;
+    const { categories } = this.props.imagesPaths;
+    const imageUrl = item.image || item.banner;
+    
+    // Debug logs for image URL construction
+    console.log('=== RENDER CATEGORY ITEM DEBUG ===');
+    console.log('item:', item);
+    console.log('imagesBaseHost:', imagesBaseHost);
+    console.log('imagesPaths.categories:', categories);
+    console.log('imageUrl (image || banner):', imageUrl);
+    console.log('Final URL:', `${imagesBaseHost}${categories}${imageUrl}`);
+    
+    return (
+      <TouchableOpacity
+        style={styles.containerItem}
+        onPress={() => this._onPressCategory(item)}>
+        <AsyncImage
+          source={{ uri: `${imagesBaseHost}${categories}${imageUrl}` }}
+          resizeMode={'contain'}
+          style={styles.image}
+        />
+        <Text style={styles.categoryTitle}>{item.name}</Text>
+      </TouchableOpacity>
+    );
+  };
+
+  _onPressCategory = (category) => {
+    // Navigate to products list for this category
+    Routing.route(Routing.productsLists, { 
+      idCategory: category.category_id, 
+      banner: category.banner, 
+      image: category.image, 
+      title: category.name, 
+      previousScene: 'categories' 
+    });
   };
 
   _renderItemBanner = (item, index) => {
@@ -925,6 +1027,29 @@ const styles = StyleSheet.create({
     width: '80%',
     height: '80%',
   },
+  categoryTitle: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    color: 'white',
+    padding: 5,
+    fontSize: 14,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  emptyText: {
+    fontSize: 18,
+    color: '#888',
+    textAlign: 'center',
+  },
 });
 
 const mapStateToProps = ({
@@ -932,6 +1057,7 @@ const mapStateToProps = ({
   AccessDataReducer,
   CartReducer,
   HomeReducer,
+  CategoriesReducer,
   UserReducer,
   ScheduleReservationReducer,
   UserExtraInfoReducer,
@@ -947,9 +1073,12 @@ const mapStateToProps = ({
     popupConfig,
     x360Config,
     qrAccessToken,
+    blackFridayStore,
+    sopladeraPostcode,
   } = AppReducer;
   const { cart } = CartReducer;
   const { data, error, isLoading, loadApiHomes } = HomeReducer;
+  const { data: categoriesData } = CategoriesReducer;
   const { dateEndReservation, idInterval } = ScheduleReservationReducer;
   const { accessToken, storeCode, postalCode } = UserReducer;
   const { email } = AccessDataReducer;
@@ -967,6 +1096,7 @@ const mapStateToProps = ({
     x360Config,
     cart,
     data,
+    categoriesData,
     error,
     isLoading,
     loadApiHomes,
@@ -981,6 +1111,8 @@ const mapStateToProps = ({
     outOfAnniversaryMessage: anniversary2020.message_out_promotion,
     userShownModal,
     qrAccessToken,
+    blackFridayStore,
+    sopladeraPostcode,
   };
 };
 

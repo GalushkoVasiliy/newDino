@@ -31,6 +31,16 @@ class CategoriesContainer extends Component {
     assets: getAsset(),
   };
 
+  async componentDidMount() {
+    try {
+      const assets = await getAsset();
+      this.setState({ assets });
+      console.log('Categories assets loaded successfully:', Object.keys(assets));
+    } catch (error) {
+      console.error('Error loading categories assets:', error);
+    }
+  }
+
   render() {
     const { isLoading } = this.props;
 
@@ -121,6 +131,15 @@ const mapStateToProps = ({ CategoriesReducer, AppReducer, UserReducer }) => {
   const { data, dataParent, title, idCategorySelect, isLoading, secondLevelCategories, showCategories  } = CategoriesReducer;
   const { iconsBaseHost, enableRegister } = AppReducer;
   const { accessToken, postalCode } = UserReducer;
+  
+  // Debug logging for icons configuration
+  console.log('=== CategoriesContainer mapStateToProps DEBUG ===');
+  console.log('AppReducer:', AppReducer);
+  console.log('iconsBaseHost:', iconsBaseHost);
+  console.log('iconsBaseHost type:', typeof iconsBaseHost);
+  console.log('iconsBaseHost length:', iconsBaseHost ? iconsBaseHost.length : 'undefined');
+  console.log('CategoriesReducer:', CategoriesReducer);
+  
   return {
     data, dataParent, title, idCategorySelect, isLoading, secondLevelCategories, showCategories,
     iconsBaseHost, enableRegister,

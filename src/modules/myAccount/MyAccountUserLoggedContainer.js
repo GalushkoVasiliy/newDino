@@ -63,6 +63,16 @@ class MyAccountUserLoggedContainer extends Component {
     showSocialMedia: false,
   };
 
+  async componentDidMount() {
+    try {
+      const assets = await getAsset();
+      this.setState({ assets });
+      console.log('Assets loaded successfully:', Object.keys(assets));
+    } catch (error) {
+      console.error('Error loading assets:', error);
+    }
+  }
+
   render() {
     const {
       assets,
@@ -72,7 +82,7 @@ class MyAccountUserLoggedContainer extends Component {
       showCustomerService,
       showSocialMedia,
     } = this.state;
-
+ 
     const { footerSocialMedia, sectionEcoDino, deliveryTopbarConfig } =
       this.props;
 

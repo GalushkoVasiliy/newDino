@@ -135,6 +135,13 @@ export default (state = INITIAL_STATE, action) => {
       return { ...state, error: '' };
 
     case Types.GET_GLOBAL_CONFIG_SUCCESS:
+      console.log('=== AppReducer GET_GLOBAL_CONFIG_SUCCESS DEBUG ===');
+      console.log('Previous state:', state);
+      console.log('Action payload:', action.payload);
+      console.log('images_base_host:', action.payload?.images_base_host);
+      console.log('icons_base_host:', action.payload?.icons_base_host);
+      console.log('images_paths:', action.payload?.images_paths);
+      
       let salesData = [{ value: 0, label: strings('job.selectAnIsland') }];
 
       if (
@@ -419,6 +426,12 @@ export default (state = INITIAL_STATE, action) => {
       return { ...state, error: '' };
 
     case Types.GET_URL_SUCCESS:
+      console.log('=== AppReducer GET_URL_SUCCESS DEBUG ===');
+      console.log('Previous url:', state.url);
+      console.log('New url payload:', action.payload);
+      console.log('New url type:', typeof action.payload);
+      console.log('New url length:', action.payload ? action.payload.length : 'undefined');
+      
       return {
         ...state,
         url: action.payload,

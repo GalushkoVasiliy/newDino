@@ -42,6 +42,13 @@ export const apiGetUrl =
           }
           console.log('this ========== apiGetUrl ==========', response);
           const url = response[Config.APP_END_POINT];
+          
+          console.log('=== GET_URL_SUCCESS DEBUG ===');
+          console.log('response:', response);
+          console.log('Config.APP_END_POINT:', Config.APP_END_POINT);
+          console.log('extracted url:', url);
+          console.log('url type:', typeof url);
+          console.log('url length:', url ? url.length : 'undefined');
 
           dispatch({
             type: Types.GET_URL_SUCCESS,

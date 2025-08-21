@@ -42,7 +42,7 @@ class NavBarTitle extends Component {
           {/* Title */}
           <View style={styles.containerImage}>
             <Text style={ [Texts.title, Texts.textColorSecond, Texts.alignCenter] }>
-              {title}
+              {title} 1
             </Text>
           </View>
           {/* Right icon */}

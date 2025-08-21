@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -18,6 +18,7 @@ import MyAccountContainer from '../modules/myAccount/MyAccountContainer';
 import MyAccountUserLogged from '../modules/myAccount/MyAccountUserLoggedContainer';
 import DigitalTicketContainer from '../modules/digitalTicket/container/DigitalTicketContainer';
 import OrdersContainer from '../modules/myAccount/orders/containers/OrdersContainer';
+import ListsContainer from '../modules/myAccount/lists/containers/ListsContainer';
 import ShopContainer from '../modules/shop/container/ShopContainer';
 import CategoriesContainer from '../modules/categories/containers/CategoriesContainer';
 import ProductContainer from '../modules/product/containers/ProductContainer';
@@ -47,6 +48,46 @@ import BrochureContainer from '../modules/brochure/containers/BrochureContainer'
 import BrochureDetailsContainer from '../modules/brochure/containers/BrochureDetailsContainer';
 import AnniversaryContainer from '../modules/anniversary/containers/AnniversaryContainer';
 import AnniversaryTermsContainer from '../modules/anniversary/containers/AnniversaryTermsContainer';
+
+// MyAccount imports
+import CouponsContainer from '../modules/myAccount/coupones/containers/CouponsContainer.js';
+import ActiveCouponsContainer from '../modules/myAccount/coupones/containers/ActiveCouponsContainer';
+import AddCouponDataContainer from '../modules/myAccount/coupones/containers/CouponsAddCouponDataContainer';
+import AddCouponSelectContainer from '../modules/myAccount/coupones/containers/CouponsAddCouponSelectContainer';
+import AddCouponSuccessContainer from '../modules/myAccount/coupones/containers/CouponsAddCouponSuccessContainer';
+import DinoBPContainer from '../modules/myAccount/dinoBP/containers/DinoBPContainer';
+import MyDinitosContainer from '../modules/myAccount/dinitosAccumulation/container/MyDinitos';
+import DinoBPCardAddContainer from '../modules/myAccount/dinoBP/containers/DinoBPCardAddContainer';
+import DinoBPCardContainer from '../modules/myAccount/dinoBP/containers/DinoBPCardContainer';
+import DinoBPCardMovementsContainer from '../modules/myAccount/dinoBP/containers/DinoBPCardMovementsContainer';
+import DinoBPCardMovementsDetailContainer from '../modules/myAccount/dinoBP/containers/DinoBPCardMovementsDetailContainer';
+import DisableCouponsContainer from '../modules/myAccount/coupones/containers/DisableCouponsContainer';
+import DeleteAccountContainer from '../modules/myAccount/deleteAccount/DeleteAccountContainer';
+import GiftCardContainer from '../modules/myAccount/giftCard/containers/GiftCardContainer';
+import GiftCardAddContainer from '../modules/myAccount/giftCard/containers/GiftCardAddContainer';
+import GiftCardDetailContainer from '../modules/myAccount/giftCard/containers/GiftCardDetailContainer';
+import GiftCardMovementsContainer from '../modules/myAccount/giftCard/containers/GiftCardMovementsContainer';
+import GiftCardsContainer from '../modules/myAccount/giftCard/containers/GiftCardsContainer';
+import WalletCardListContainer from '../modules/myAccount/wallet/containers/WalletCardListContainer';
+import AddCardTypeContainer from '../modules/myAccount/wallet/containers/WalletAddCardTypeContainer.js';
+import AddCardSelectContainer from '../modules/myAccount/wallet/containers/WalletAddCardSelectContainer.js';
+import AddCardDataContainer from '../modules/myAccount/wallet/containers/WalletAddCardDataContainer.js';
+import AddCardSuccessContainer from '../modules/myAccount/wallet/containers/WalletAddCardSuccessContainer.js';
+// import AssignCardFormContainer from '../modules/myAccount/wallet/containers/WalletAssignCardFormContainer.js';
+import AssignCardListContainer from '../modules/myAccount/wallet/containers/WalletAssignCardListContainer.js';
+import CardQrDetailContainer from '../modules/myAccount/wallet/containers/WalletQrCardContainer';
+// import ItemRestrictionsContainer from '../modules/myAccount/wallet/containers/ItemRestrictionsContainer';
+// import MyCardListContainer from '../modules/myAccount/wallet/containers/MyCardListContainer';
+// import SecurityContainer from '../modules/myAccount/security/containers/SecurityContainer';
+// import AccessDataContainer from '../modules/myAccount/accessData/containers/AccessDataContainer';
+import AlertContainer from '../modules/myAccount/alerts/containers/AlertContainer';
+import ReplacementCriteriaContainer from '../modules/myAccount/replacementCriteria/ReplacementCriteriaContainer';
+import PaymentDataContainer from '../modules/myAccount/paymentData/containers/PaymentDataContainer';
+// import OptionsContainer from '../modules/myAccount/options/OptionsContainer';
+// import NoticesContainer from '../modules/myAccount/notices/NoticesContainer';
+import OnBoardingContainer from '../modules/onboarding/container/OnBoardingInitAppContainer.js';
+import AppliedCouponsContainer from '../modules/myAccount/coupones/containers/AppliedCouponsContainer';
+import OrderDetailContainer from '../modules/myAccount/orders/containers/OrdersDetailContainer.js';
 import BlackFridayContainer from '../modules/blackFriday/BlackFridayContainer';
 import BlackFridayListShopContainer from '../modules/blackFriday/BlackFridayListShopContainer';
 import CheckoutListGiftCard from '../modules/checkout/container/CheckoutListGiftCard';
@@ -83,7 +124,7 @@ import UniversalLinksContainer from '../services/universalLinks/UniversalLinksCo
 import AppVersionContainer from '../modules/myAccount/appVersion/containers/AppVersionContainer';
 import WinModal from '../components/WinModal';
 import ModalAlertsContainer from '../modules/modalAlerts/ModalAlertsContainer';
-import { Image, View } from 'react-native';
+import { Image, View, Text } from 'react-native';
 
 // Import navigation components
 import NavBarCart from '../modules/navigation/NavBarCart';
@@ -100,23 +141,34 @@ import { strings } from '../resources/locales/i18n';
 import Color from '../resources/values/Color';
 import { localAssets } from '../resources/assets/assets';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { getAsset } from '../resources/assets/assets';
+// import Icon from 'react-native-vector-icons/FontAwesome';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
+import Icon from 'react-native-vector-icons/SimpleLineIcons';
 
-// Tab Navigator
+const renderIconTabFromIcon = ({ iconName, focused }: { iconName: string; focused: boolean }) => {
+  return (
+    <Icon
+      style={{ color: focused ? Color.second : Color.primaryText }}
+      name={iconName}
+      size={25}
+    />
+  );
+};
+
 function TabNavigator() {
   return (
     <SafeAreaView style={{flex: 1, backgroundColor: 'white'}}>
     <Tab.Navigator
+      initialRouteName="Home"
       screenOptions={{
         tabBarActiveTintColor: Color.second,
         tabBarInactiveTintColor: Color.primaryText,
         headerShown: false,
         tabBarStyle: {
           backgroundColor: Color.white,
-          borderTopColor: Color.lightGrey,
-          borderTopWidth: 1,
           elevation: 0,
           shadowOpacity: 0,
           shadowRadius: 0,
@@ -127,8 +179,6 @@ function TabNavigator() {
           paddingHorizontal: 20,
         },
         tabBarItemStyle: {
-          paddingVertical: 5,
-          paddingHorizontal: 10,
         },
         tabBarLabelStyle: {
           fontSize: 12,
@@ -155,17 +205,8 @@ function TabNavigator() {
         options={{
           tabBarLabel: strings('title.toBuy'),
           tabBarIcon: ({ focused, color, size }) => (
-            <View style={{ justifyContent: 'center', alignItems: 'center', paddingHorizontal: 5 }}>
-              <Image
-                source={localAssets.icShop}
-                style={{
-                  width: 30,
-                  height: 30,
-                  tintColor: focused ? Color.second : Color.primaryText,
-                  marginTop: 5,
-                }}
-                resizeMode="contain"
-              />
+            <View style={{ justifyContent: 'center', alignItems: 'center', paddingHorizontal: 5, width: 50, height: 50 }}>
+              {renderIconTabFromIcon({ iconName: 'basket-loaded', focused })}
             </View>
           ),
         }}
@@ -195,11 +236,31 @@ function TabNavigator() {
         name="Home" 
         component={HomeContainer}
         options={{
-          tabBarLabel: strings('title.home'),
+          tabBarLabel: '',
           tabBarIcon: ({ focused, color, size }) => (
             <View style={{ justifyContent: 'center', alignItems: 'center', paddingHorizontal: 5 }}>
               <Image
-                source={localAssets.icDino}
+                source={localAssets.imgDinosaur}
+                style={{
+                  width: 45,
+                  height: 45,
+                  marginTop: 15,
+                }}
+                resizeMode="contain"
+              />
+            </View>
+          ),
+        }}
+      />
+      <Tab.Screen 
+        name="Store" 
+        component={ShopContainer}
+        options={{
+          tabBarLabel: strings('title.store'),
+          tabBarIcon: ({ focused, color, size }) => (
+            <View style={{ justifyContent: 'center', alignItems: 'center', paddingHorizontal: 5 }}>
+              <Image
+                source={localAssets.icShop}
                 style={{
                   width: 30,
                   height: 30,
@@ -241,6 +302,7 @@ function TabNavigator() {
 // Main Stack Navigator
 function AppNavigator() {
   return (
+    <SafeAreaView style={{ flex: 1 }}>
     <NavigationContainer ref={setNavigationRef}>
       <Stack.Navigator
         initialRouteName="App"
@@ -297,6 +359,17 @@ function AppNavigator() {
           }}
         />
 
+        {/* Auth Scene Group - для совместимости со старым Routing.js */}
+        <Stack.Screen 
+          name="authScene" 
+          component={LoginContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarCloseButton />,
+            title: strings('title.identify'),
+          }}
+        />
+
         {/* Main Tab Navigator */}
         <Stack.Screen name="MainTabs" component={TabNavigator} />
         <Stack.Screen name="Drawer" component={TabNavigator} />
@@ -335,6 +408,17 @@ function AppNavigator() {
         <Stack.Screen 
           name="MyAccountUserLogged" 
           component={MyAccountUserLogged}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.myAccount'),
+          }}
+        />
+
+        {/* Lists Group */}
+        <Stack.Screen 
+          name="ListsGroup" 
+          component={ListsContainer}
           options={{
             headerShown: true,
             header: () => <NavBarTitle />,
@@ -396,6 +480,7 @@ function AppNavigator() {
           options={{
             headerShown: true,
             header: () => <NavBarTitle />,
+            title: strings('title.search'),
           }}
         />
 
@@ -455,7 +540,7 @@ function AppNavigator() {
 
         {/* Recipes */}
         <Stack.Screen 
-          name="Recipes" 
+          name="recipes" 
           component={RecipesContainer}
           options={{
             headerShown: true,
@@ -463,7 +548,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="RecipesDetails" 
+          name="recipesDetails" 
           component={RecipesDetailsContainer}
           options={{
             headerShown: true,
@@ -473,7 +558,7 @@ function AppNavigator() {
 
         {/* Rating */}
         <Stack.Screen 
-          name="Rating" 
+          name="rating" 
           component={RatingContainer}
           options={{
             headerShown: true,
@@ -481,7 +566,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="RatingResult" 
+          name="ratingResult" 
           component={RatingResultContainer}
           options={{
             headerShown: true,
@@ -489,7 +574,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="RatingShowResult" 
+          name="ratingShowResult" 
           component={RatingShowResultContainer}
           options={{
             headerShown: true,
@@ -497,7 +582,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="RatingGallery" 
+          name="ratingGallery" 
           component={RatingGalleryContainer}
           options={{
             headerShown: true,
@@ -505,7 +590,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="RatingHomeService" 
+          name="ratingHomeService" 
           component={RatingHomeServiceContainer}
           options={{
             headerShown: true,
@@ -513,7 +598,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="RatingHomeServiceResult" 
+          name="ratingHomeServiceResult" 
           component={RatingResultHomeServiceContainer}
           options={{
             headerShown: true,
@@ -523,7 +608,7 @@ function AppNavigator() {
 
         {/* Fast Pass */}
         <Stack.Screen 
-          name="FastPassAffluence" 
+          name="fastPassAffluence" 
           component={FastPassAffluenceContainer}
           options={{
             headerShown: true,
@@ -532,7 +617,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="FastPassQR" 
+          name="fastPassQR" 
           component={FastPassQrContainer}
           options={{
             headerShown: true,
@@ -541,7 +626,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="FastPassReservation" 
+          name="fastPassReservation" 
           component={FastPassReservationContainer}
           options={{
             headerShown: true,
@@ -550,7 +635,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="FastPassShop" 
+          name="fastPassShop" 
           component={FastPassShopContainer}
           options={{
             headerShown: true,
@@ -561,7 +646,7 @@ function AppNavigator() {
 
         {/* Dino Turn */}
         <Stack.Screen 
-          name="DinoTurn" 
+          name="dinoTurn" 
           component={DinoTurnContainer}
           options={{
             headerShown: true,
@@ -569,7 +654,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="DinoTurnFullView" 
+          name="dinoTurnFullView" 
           component={DinoTurnFullViewContainer}
           options={{
             headerShown: true,
@@ -579,7 +664,7 @@ function AppNavigator() {
 
         {/* Digital Ticket */}
         <Stack.Screen 
-          name="DigitalTicketDetail" 
+          name="digitalTicketDetail" 
           component={DigitalTicketDetailContainer}
           options={{
             headerShown: true,
@@ -589,7 +674,7 @@ function AppNavigator() {
 
         {/* Brochure */}
         <Stack.Screen 
-          name="Brochure" 
+          name="brochure" 
           component={BrochureContainer}
           options={{
             headerShown: true,
@@ -597,7 +682,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="BrochureDetails" 
+          name="brochureDetails" 
           component={BrochureDetailsContainer}
           options={{
             headerShown: true,
@@ -607,7 +692,7 @@ function AppNavigator() {
 
         {/* Anniversary */}
         <Stack.Screen 
-          name="Anniversary" 
+          name="anniversary" 
           component={AnniversaryContainer}
           options={{
             headerShown: true,
@@ -616,7 +701,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="AnniversaryTerms" 
+          name="anniversaryTerms" 
           component={AnniversaryTermsContainer}
           options={{
             headerShown: true,
@@ -888,8 +973,764 @@ function AppNavigator() {
           }}
         />
 
+        {/* LightBox Screens - temporarily removed due to import issues */}
+
+        {/* Anniversary Container */}
+        <Stack.Screen 
+          name="anniversaryContainer" 
+          component={AnniversaryContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarCloseButton />,
+            title: strings('title.anniversary'),
+          }}
+        />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {/* LightBox screens temporarily removed due to import issues */}
+
+        {/* Other missing screens */}
+        <Stack.Screen 
+          name="digitalTicketGroup" 
+          component={DigitalTicketContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.digitalTicket'),
+          }}
+        />
+
+        {/* MyAccount screens temporarily removed due to import issues */}
+
+        <Stack.Screen 
+          name="myAccountGroup" 
+          component={MyAccountContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.myAccount'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="ratingGroup" 
+          component={RatingContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.rating'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="ratingGroupRatingHomeService" 
+          component={RatingHomeServiceContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.ratingHomeService'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="requestInvoiceGroup" 
+          component={RequestInvoiceContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.requestInvoice'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="navigationGroup" 
+          component={TabNavigator}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen 
+          name="homeGroup" 
+          component={HomeContainer}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen 
+          name="mainGroup" 
+          component={TabNavigator}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen 
+          name="brochureGroup" 
+          component={BrochureContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.brochure'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="shopHome" 
+          component={ShopHome}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.shopHome'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="shopMapDetail" 
+          component={ShopMapDetailsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.shopMapDetail'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountCoupons" 
+          component={CouponsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.coupons'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountActiveCoupons" 
+          component={ActiveCouponsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.activeCoupons'),
+          }}
+        />
+
+        {/* <Stack.Screen 
+          name="myAccountCouponsAddCouponData" 
+          component={AddCouponDataContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCouponData'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountCouponsAddCouponSelect" 
+          component={AddCouponSelectContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCouponSelect'),
+          }}
+        /> */}
+
+        {/* <Stack.Screen 
+          name="myAccountCouponsAddCouponSuccess" 
+          component={AddCouponSuccessContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCouponSuccess'),
+          }}
+        /> */}
+
+        <Stack.Screen 
+          name="myAccountDinoBP" 
+          component={DinoBPContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.dinoBP'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountMyDinitos" 
+          component={MyDinitosContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.myDinitos'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountDinoBPCardAdd" 
+          component={DinoBPCardAddContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.dinoBPCardAdd'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountDinoBPCard" 
+          component={DinoBPCardContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.dinoBPCard'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountDinoBPCardMovements" 
+          component={DinoBPCardMovementsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.dinoBPCardMovements'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountDinoBPCardMovementsDetail" 
+          component={DinoBPCardMovementsDetailContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.dinoBPCardMovementsDetail'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountDisableCoupons" 
+          component={DisableCouponsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.disableCoupons'),
+          }}
+        />
+
+        {/* <Stack.Screen 
+          name="myAccountDeleteAccount" 
+          component={DeleteAccountContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.deleteAccount'),
+          }}
+        /> */}
+
+        <Stack.Screen 
+          name="myAccountGiftCard" 
+          component={GiftCardContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.giftCard'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountGiftCardAdd" 
+          component={GiftCardAddContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.giftCardAdd'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountGiftCardDetail" 
+          component={GiftCardDetailContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.giftCardDetail'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountGiftCardMovements" 
+          component={GiftCardMovementsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.giftCardMovements'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountGiftCards" 
+          component={GiftCardsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.giftCards'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWallet" 
+          component={WalletCardListContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.wallet'),
+          }}
+        />
+
+        {/* <Stack.Screen 
+          name="myAccountWalletAddCardType" 
+          component={AddCardTypeContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCardType'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWalletAddCardSelect" 
+          component={AddCardSelectContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCardSelect'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWalletAddCardData" 
+          component={AddCardDataContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCardData'),
+          }}
+        /> */}
+
+        {/* <Stack.Screen 
+          name="myAccountWalletAddCardSuccess" 
+          component={AddCardSuccessContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addCardSuccess'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWalletAssignCardForm" 
+          component={AssignCardFormContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.assignCardForm'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWalletAssignCardList" 
+          component={AssignCardListContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.assignCardList'),
+          }}
+        /> */}
+
+        {/* <Stack.Screen 
+          name="myAccountWalletCardQrDetail" 
+          component={CardQrDetailContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.cardQrDetail'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWalletItemRestrictions" 
+          component={ItemRestrictionsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.itemRestrictions'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="myAccountWalletMyCardList" 
+          component={MyCardListContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.myCardList'),
+          }}
+        /> */}
+
+        {/* <Stack.Screen 
+          name="myAccountSecurity" 
+          component={SecurityContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.security'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="accessData" 
+          component={AccessDataContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.accessData'),
+          }}
+        /> */}
+
+        <Stack.Screen 
+          name="alert" 
+          component={AlertContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.alert'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="replacementCriteria" 
+          component={ReplacementCriteriaContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.replacementCriteria'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="paymentData" 
+          component={PaymentDataContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.paymentData'),
+          }}
+        />
+
+        {/* <Stack.Screen 
+          name="options" 
+          component={OptionsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.options'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="notices" 
+          component={NoticesContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.notices'),
+          }}
+        /> */}
+
+        <Stack.Screen 
+          name="cmsFullScreen" 
+          component={CmsContainer}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        {/* <Stack.Screen 
+          name="onBoarding" 
+          component={OnBoardingContainer}
+          options={{
+            headerShown: false,
+          }}
+        /> */}
+
+        <Stack.Screen 
+          name="listGifCar" 
+          component={CheckoutListGiftCard}
+          options={{
+            headerShown: true,
+            header: () => <NavBarCloseButton />,
+            title: strings('title.giftCard'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="anniversaryOtherRasca" 
+          component={AnniversaryContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.anniversary'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="disableCoupons" 
+          component={DisableCouponsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.disableCoupons'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="appliedCoupons" 
+          component={AppliedCouponsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.appliedCoupons'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="menuHome" 
+          component={HomeContainer}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen 
+          name="tabHome" 
+          component={HomeContainer}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen 
+          name="tabShop" 
+          component={ShopHome}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.shop'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="tabsDigitalTicket" 
+          component={DigitalTicketContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.digitalTicket'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="tabsOrders" 
+          component={OrdersContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.orders'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="main" 
+          component={TabNavigator}
+          options={{
+            headerShown: false,
+          }}
+        />
+
+        <Stack.Screen 
+          name="menuCategories" 
+          component={CategoriesContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.categories'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="productDetail" 
+          component={ProductContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+          }}
+        />
+
+        <Stack.Screen 
+          name="productsLists" 
+          component={ProductsListContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.productsList'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="productsFilters" 
+          component={ProductsFiltersContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.productsFilters'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="scanRecent" 
+          component={ScanRecentContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.scanRecent'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="newsDetails" 
+          component={NewsDetailsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.newsDetails'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="ordersDetail" 
+          component={OrderDetailContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.orderDetail'),
+          }}
+        /> 
+
+        <Stack.Screen 
+          name="orderTrackingDelivery" 
+          component={TrackingDeliveryContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.trackingDelivery'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="mapsTrackingDelivery" 
+          component={MapDeliveryContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.mapDelivery'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="requestInvoiceForm" 
+          component={RequestInvoiceDniContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.requestInvoiceForm'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="lightBoxTrackingDelivery" 
+          component={LightBoxTrackingDeliveryContainer}
+          options={{
+            headerShown: false,
+            presentation: 'modal',
+          }}
+        />
+
+        <Stack.Screen 
+          name="user" 
+          component={UserContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.user'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="notification" 
+          component={NotificationContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.notification'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="universalLinks" 
+          component={UniversalLinksContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.universalLinks'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="appVersion" 
+          component={AppVersionContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.appVersion'),
+          }}
+        />
+
+        <Stack.Screen 
+          name="customerModalAlerts" 
+          component={ModalAlertsContainer}
+          options={{
+            headerShown: false,
+            presentation: 'modal',
+          }}
+        />
+
+        {/* Basic missing screens to fix navigation errors */}
+
       </Stack.Navigator>
     </NavigationContainer>
+    </SafeAreaView>
   );
 }
 

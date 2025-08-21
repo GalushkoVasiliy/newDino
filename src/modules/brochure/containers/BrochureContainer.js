@@ -53,8 +53,16 @@ class BrochureContainer extends Component {
     const { idSelect, tiendeo, isPublitasEnabled, currentPublitasBrochure } =
       this.props;
     const enabled = BrochureManager.getEnabled(tiendeo);
+    
+    console.log('=== BrochureContainer renderContent DEBUG ===');
+    console.log('Props:', { idSelect, tiendeo, isPublitasEnabled, currentPublitasBrochure });
+    console.log('tiendeo enabled:', enabled);
+    console.log('Condition 1 (idSelect && enabled):', idSelect && enabled);
+    console.log('Condition 2 (currentPublitasBrochure?.view):', currentPublitasBrochure?.view);
+    console.log('Condition 3 (isPublitasEnabled):', isPublitasEnabled);
 
     if ((idSelect && enabled) || currentPublitasBrochure?.view) {
+      console.log('Rendering WebView mode');
       return (
         <View style={styles.container}>
           {this.renderNavBar()}
@@ -64,6 +72,7 @@ class BrochureContainer extends Component {
     }
 
     if (isPublitasEnabled) {
+      console.log('Rendering Publitas mode');
       return (
         <View style={styles.container}>
           <PublitasBrochureContainer />
@@ -71,6 +80,7 @@ class BrochureContainer extends Component {
       );
     }
 
+    console.log('Rendering default brochure list mode');
     return (
       <ScrollView style={styles.container}>
         {this.renderTitle()}
@@ -115,6 +125,16 @@ class BrochureContainer extends Component {
   renderPicker() {
     const { salesData, idSelect, tiendeo, tiendeoSalesData } = this.props;
     const enabled = BrochureManager.getEnabled(tiendeo);
+    
+    console.log('=== BrochureContainer renderPicker DEBUG ===');
+    console.log('salesData:', salesData);
+    console.log('tiendeoSalesData:', tiendeoSalesData);
+    console.log('idSelect:', idSelect);
+    console.log('tiendeo:', tiendeo);
+    console.log('enabled:', enabled);
+    console.log('Picker data source:', enabled ? tiendeoSalesData : salesData);
+    console.log('Data source type:', typeof (enabled ? tiendeoSalesData : salesData));
+    console.log('Data source length:', (enabled ? tiendeoSalesData : salesData) ? (enabled ? tiendeoSalesData : salesData).length : 'undefined');
 
     return (
       <View style={[styles.containerDetails, { paddingTop: 0 }]}>
@@ -130,17 +150,33 @@ class BrochureContainer extends Component {
 
   renderList() {
     const { salesData, idSelect, tiendeo } = this.props;
+    
+    console.log('=== BrochureContainer renderList DEBUG ===');
+    console.log('salesData:', salesData);
+    console.log('idSelect:', idSelect);
+    console.log('tiendeo:', tiendeo);
+    console.log('salesData type:', typeof salesData);
+    console.log('salesData length:', salesData ? salesData.length : 'undefined');
 
     if (!idSelect) {
+      console.log('No idSelect, returning empty view');
       return <View />;
     }
 
     const data = findBrochure(salesData, idSelect);
+    console.log('Found brochure data:', data);
+    console.log('Data type:', typeof data);
+    console.log('Data keys:', data ? Object.keys(data) : 'null');
 
     if (data) {
       const label = BrochureManager.getLabel(data);
       const key = BrochureManager.getKey(data);
       const offers = BrochureManager.getOffers(data);
+      
+      console.log('Brochure details:', { label, key, offers });
+      console.log('Offers type:', typeof offers);
+      console.log('Offers length:', offers ? offers.length : 'undefined');
+      
       return (
         <View>
           <View style={{ padding: Style.PADDING }}>
@@ -160,6 +196,8 @@ class BrochureContainer extends Component {
           />
         </View>
       );
+    } else {
+      console.log('No brochure data found for idSelect:', idSelect);
     }
   }
 
@@ -320,6 +358,10 @@ const styles = StyleSheet.create({
 });
 
 const mapStateToProps = ({ AppReducer, BrochureReducer }) => {
+  console.log('=== BrochureContainer mapStateToProps DEBUG ===');
+  console.log('AppReducer:', AppReducer);
+  console.log('BrochureReducer:', BrochureReducer);
+  
   const {
     salesData,
     salesPath,
@@ -328,7 +370,20 @@ const mapStateToProps = ({ AppReducer, BrochureReducer }) => {
     tiendeoSalesData,
     publitasConfig,
   } = AppReducer;
+  
   const { idSelect, currentPublitasBrochure } = BrochureReducer;
+  
+  console.log('Extracted values:', {
+    salesData,
+    salesPath,
+    imagesBaseHost,
+    tiendeo,
+    tiendeoSalesData,
+    publitasConfig,
+    idSelect,
+    currentPublitasBrochure,
+  });
+  
   return {
     salesData,
     salesPath,

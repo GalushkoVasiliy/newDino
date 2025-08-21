@@ -153,7 +153,7 @@ const localAssets = {
   imgMasterCard: require('./images/img_mastercard.png'),
   imgQR: require('./images/img_qr.png'),
   imgRecipesList: require('./images/img_recipes_list.png'),
-  imgPlaceholder: require('./images/placeholder.png'),
+  imgPlaceholder: require('./images/img_dino_head.png'),
   imgLetter: require('./images/img_letter_open.png'),
   imgTicket: require('./images/img_ticket.png'),
   imgVisa: require('./images/img_visa.png'),
@@ -166,20 +166,31 @@ const localAssets = {
 /** ********* **/
 /** SINGLETON **/
 /** ********* **/
-const getAsset = () => {
+const getAsset = async () => {
   if (!singleton || !Object.keys(singleton).length) {
-    console.log('No singleton - getAssets()');
-    singleton = getAssets();
+    console.log('No singleton - calling getAssets()');
+    singleton = await getAssets();
   }
 
   // console.log("Singleton: ", singleton);
   return singleton;
 };
 
-const getAssets = () => {
-  getIcons(fontAwesomeIcons, iconSize, Color.white, GlyphMaps.FONT_AWESOME);
-  getIcons(materialIcons, iconSize, Color.white, GlyphMaps.MATERIAL);
-  getIcons(simpleLineIcons, iconSize, Color.white, GlyphMaps.SIMPLE_LINE_ICONS);
+const getAssets = async () => {
+  try {
+    const fontAwesomePromise = getIcons(fontAwesomeIcons, iconSize, Color.white, GlyphMaps.FONT_AWESOME);
+    const materialPromise = getIcons(materialIcons, iconSize, Color.white, GlyphMaps.MATERIAL);
+    const simpleLinePromise = getIcons(simpleLineIcons, iconSize, Color.white, GlyphMaps.SIMPLE_LINE_ICONS);
+    
+    // Wait for all icon sets to load
+    await Promise.all([fontAwesomePromise, materialPromise, simpleLinePromise]);
+    
+    console.log('All icons loaded successfully. Singleton keys:', Object.keys(singleton));
+    return singleton;
+  } catch (error) {
+    console.error('Error loading icons:', error);
+    return singleton;
+  }
 };
 
 const getIcon = async (name, size, color, glyphMaps) => {
@@ -193,15 +204,25 @@ const getIcon = async (name, size, color, glyphMaps) => {
 const getIcons = async (assetsArray, size, color, glyphMaps) => {
   const icon = glyphMaps ? glyphMaps : GlyphMaps.SIMPLE_LINE_ICONS;
 
-  return await Promise.all(
-    assetsArray.map(async item => {
-      return { [item]: await getIcon(item, size, color, icon) };
-    }),
-  ).then(source => {
-    source.map(item => {
-      singleton = { ...singleton, ...item };
+  try {
+    const iconPromises = assetsArray.map(async item => {
+      const iconSource = await getIcon(item, size, color, icon);
+      return { [item]: iconSource };
     });
-  });
+    
+    const iconResults = await Promise.all(iconPromises);
+    
+    // Update singleton with all loaded icons
+    iconResults.forEach(iconItem => {
+      singleton = { ...singleton, ...iconItem };
+    });
+    
+    console.log(`Loaded ${iconResults.length} icons for ${glyphMaps?.name || 'unknown'} set`);
+    return iconResults;
+  } catch (error) {
+    console.error('Error loading icons:', error);
+    return [];
+  }
 };
 
 export { getAsset, getAssets, getIcon, localAssets };

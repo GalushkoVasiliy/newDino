@@ -1227,7 +1227,7 @@ export const getNewsDetails =
     const { storeCode } = getState().UserReducer;
     const { idSelectNews } = props;
     let store = getStoreCode(storeCode);
-    let url = `rest/${store}/app/V1/blog/post/${idSelectNews}?apiVersion=${Config.API_VERSION}`;
+            let url = `/rest/${store}/app/V1/blog/post/${idSelectNews}?apiVersion=${Config.API_VERSION}`;
     let config = {};
 
     return dispatch(
@@ -1468,7 +1468,7 @@ export const getRecipesDetails =
     const { storeCode } = getState().UserReducer;
     const { idSelectRecipes } = props;
     let store = getStoreCode(storeCode);
-    let url = `rest/${store}/app/V1/recipe/${idSelectRecipes}?apiVersion=${Config.API_VERSION}`;
+            let url = `/rest/${store}/app/V1/recipe/${idSelectRecipes}?apiVersion=${Config.API_VERSION}`;
     let config = {};
 
     return dispatch(
@@ -1678,7 +1678,7 @@ export const getSopladeraCheck =
 
 export const getUrl =
   (props, callbackError, callbackSuccess) => async dispatch => {
-    let url = 'rest/c9494/app/V1/cms/block/dinitos-block';
+    let url = '/rest/c9494/app/V1/cms/block/dinitos-block';
     console.log('config', Config.BASE_URL)
     let config = {};
 
@@ -3380,10 +3380,34 @@ export const postDinoBPLoginRemove =
   };
 
 export const postLoginCustomerCheck =
-  (props, callbackError, callbackSuccess) => async dispatch => {
+  (props, callbackError, callbackSuccess) => async (dispatch, getState) => {
+    console.log('=== postLoginCustomerCheck START ===');
+    console.log('Props received:', props);
+    console.log('Username:', props.username);
+    console.log('Phone:', props.phone);
+    console.log('StoreCode:', props.storeCode);
+    console.log('PhoneCode:', props.phoneCode);
+    
+    // Проверяем URL для авторизации
+    console.log('=== URL DEBUG for Authorization in API ===');
+    console.log('Config.BASE_URL:', Config.BASE_URL);
+    console.log('Config.APP_END_POINT:', Config.APP_END_POINT);
+    console.log('Config.APP_ACCESS_TOKEN_ANONIMOUS:', Config.APP_ACCESS_TOKEN_ANONIMOUS);
+    
+    // Получаем текущее состояние store для проверки baseUrl
+    const state = getState();
+    console.log('Current store state AppReducer:', state?.AppReducer);
+    console.log('Current baseUrl from store:', state?.AppReducer?.url);
+    console.log('Current imagesBaseHost from store:', state?.AppReducer?.imagesBaseHost);
+    console.log('Current iconsBaseHost from store:', state?.AppReducer?.iconsBaseHost);
+    
     const { username, phone, storeCode, phoneCode } = props;
     let store = getStoreCode(storeCode);
+    console.log('Store code resolved:', store);
+    
     let url = `/rest/${store}/app/V1/customer/check?apiVersion=${Config.API_VERSION}`;
+    console.log('Final URL:', url);
+    console.log('Config.API_VERSION:', Config.API_VERSION);
 
     let config = {};
     let params = {
@@ -3393,7 +3417,13 @@ export const postLoginCustomerCheck =
         phone: phone,
       },
     };
+    
+    console.log('Request config:', config);
+    console.log('Request params:', params);
+    console.log('CallbackError:', callbackError);
+    console.log('CallbackSuccess:', callbackSuccess);
 
+    console.log('=== Calling launchAsyncTask ===');
     return dispatch(
       launchAsyncTask(
         Tags.POST_LOGIN_CUSTOMER_CHECK,
@@ -4432,7 +4462,7 @@ export const postRgpdUserForm =
   (props, callbackError, callbackSuccess) => async (dispatch, getState) => {
     const { accessToken, storeCode } = getState().UserReducer;
     const store = getStoreCode(storeCode);
-    const url = `rest/${store}/app/V1/anniversary2020/customer/rgpd?apiVersion=${Config.API_VERSION}`;
+    const url = `/rest/${store}/app/V1/anniversary2020/customer/rgpd?apiVersion=${Config.API_VERSION}`;
 
     const { dni, phone, island } = props;
     const params = {
@@ -4465,7 +4495,7 @@ export const postScratchParticipation =
   async (dispatch, getState) => {
     const { accessToken, storeCode } = getState().UserReducer;
     const store = getStoreCode(storeCode);
-    const url = `rest/${store}/app/V1/anniversary2020/scratch?apiVersion=${Config.API_VERSION}`;
+    const url = `/rest/${store}/app/V1/anniversary2020/scratch?apiVersion=${Config.API_VERSION}`;
 
     const params = {
       rasca_code: participation_id,
@@ -4842,7 +4872,7 @@ export const putRenewScheduleReservation =
     const { scheduleReservation } = props;
     const { id } = scheduleReservation;
     let store = getStoreCode(storeCode);
-    let url = `rest/${store}/app/V1/timeslots/renew?booking_id=${id}&apiVersion=${Config.API_VERSION}`;
+            let url = `/rest/${store}/app/V1/timeslots/renew?booking_id=${id}&apiVersion=${Config.API_VERSION}`;
     let params = {};
     let config = {
       headers: {
@@ -4940,6 +4970,14 @@ export const launchAsyncTask =
       };
     }
 
+    // Дополнительное логирование для отладки
+    console.log('=== baseURL DEBUG ===');
+    console.log('tag:', tag);
+    console.log('baseUrl from store:', baseUrl);
+    console.log('Config.BASE_URL:', Config.BASE_URL);
+    console.log('baseUrl type:', typeof baseUrl);
+    console.log('baseUrl length:', baseUrl ? baseUrl.length : 'undefined');
+
     if (tag === Tags.GET_URL || tag === Tags.GET_API_VERSION || tag === Tags.GET_GLOBAL_CONFIG) {
       httpClient.defaults.baseURL = Config.BASE_URL;
       console.log('Setting baseURL for', tag, 'to:', Config.BASE_URL);
@@ -4948,8 +4986,11 @@ export const launchAsyncTask =
       httpClient.defaults.baseURL = url;
       console.log('httpClient.defaults.baseURL', httpClient.defaults.baseURL);
     } else {
-      httpClient.defaults.baseURL = baseUrl;
+      // Fallback на Config.BASE_URL если baseUrl из store пустой
+      const finalBaseUrl = baseUrl || Config.BASE_URL;
+      httpClient.defaults.baseURL = finalBaseUrl;
       console.log('Setting baseURL to store value:', baseUrl);
+      console.log('Using fallback baseURL:', finalBaseUrl);
     }
     
     console.log('=== launchAsyncTask baseURL set ===');
@@ -4993,14 +5034,27 @@ export const launchAsyncTask =
     }
 
     if (verb === POST) {
-      await httpClient
-        .post(url, params, config)
-        .then(result => {
-          response = result;
-        })
-        .catch(error => {
-          response = error.response;
-        });
+      console.log('=== POST request DEBUG ===');
+      console.log('Making POST request to:', httpClient.defaults.baseURL + url);
+      console.log('With config:', config);
+      console.log('With params:', params);
+      console.log('Tag:', tag);
+      console.log('URL:', url);
+      console.log('About to execute httpClient.post...');
+      
+      try {
+        console.log('Executing httpClient.post for tag:', tag);
+        const result = await httpClient.post(url, params, config);
+        console.log('POST request successful for tag:', tag, 'response:', result);
+        response = result;
+      } catch (error) {
+        console.log('POST request failed for tag:', tag, 'to', url, 'error:', error);
+        console.log('Error response:', error.response);
+        console.log('Error message:', error.message);
+        console.log('Error status:', error.response?.status);
+        console.log('Error data:', error.response?.data);
+        response = error.response;
+      }
     }
 
     if (verb === PUT) {
@@ -5035,32 +5089,41 @@ export const onResponse =
     console.log('callbackSuccess:', callbackSuccess);
 
     if (response === undefined || response === null) {
+      console.log('=== Response is null/undefined ===');
       if (
+        tag === Tags.POST_LOGIN_CUSTOMER_CHECK ||
         tag === Tags.GET_URL ||
         tag === Tags.GET_API_VERSION ||
         tag === Tags.GET_GLOBAL_CONFIG ||
         tag === Tags.GET_CUSTOMER_EXTRA_INFO
       ) {
+        console.log('=== Calling callbackError for null response ===');
         callbackError(tag, { status: '408', data: { code: -1 } });
       }
 
       return;
     }
 
+    console.log('=== Response received, status:', response.status);
+    console.log('=== Response data:', response.data);
+
     switch (response.status) {
       case 200:
+        console.log('=== Status 200 - calling callbackSuccess ===');
         callbackSuccess(tag, response.data);
         break;
 
       case 400:
+        console.log('=== Status 400 - calling callbackError ===');
         callbackError(tag, response.data);
         break;
 
       case 401:
-        console.log('Invalid credentials 401 - Logout');
+        console.log('=== Status 401 - Invalid credentials, logging out ===');
         // callbackError(tag, response);
 
         if (isShowingAlert) {
+          console.log('=== Alert already showing, returning ===');
           return;
         }
 
@@ -5068,6 +5131,7 @@ export const onResponse =
         // TODO: Replace with useRoute hook or navigation state
         const currentScene = null; // Temporary fix - needs proper navigation state
         if (!currentScene) {
+          console.log('=== No current scene, returning ===');
           return;
         }
 

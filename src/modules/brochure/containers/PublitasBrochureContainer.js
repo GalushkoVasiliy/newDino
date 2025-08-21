@@ -43,15 +43,24 @@ export const PublitasBrochureContainer = props => {
   } = props;
 
   React.useEffect(() => {
+    console.log('=== PublitasBrochureContainer useEffect DEBUG ===');
+    console.log('Calling getPublitasBrochuresApi...');
     props.getPublitasBrochuresApi();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  console.log('=== PublitasBrochureContainer render DEBUG ===');
+  console.log('isLoadingPublitasBrochures:', isLoadingPublitasBrochures);
+  console.log('error:', error);
+  console.log('publitasBrouchures:', publitasBrouchures);
+
   if (isLoadingPublitasBrochures) {
+    console.log('Showing loading...');
     return <Loading />;
   }
 
   if (error?.message) {
+    console.log('Showing error:', error.message);
     return (
       <View style={styles.errorContainer}>
         <DinoText center size="h4" color={Color.primary}>
@@ -61,12 +70,16 @@ export const PublitasBrochureContainer = props => {
     );
   }
 
+  console.log('publitasBrouchures.brochures length:', publitasBrouchures?.brochures?.length);
+  console.log('publitasBrouchures.brochures:', publitasBrouchures?.brochures);
+
   return publitasBrouchures?.brochures?.length ? (
     <View
       style={[
         styles.brochuresContainer,
         publitasBrouchures?.brochures?.length > 1 && styles.brochuresMargin,
       ]}>
+      {console.log('Rendering FlatList with brochures')}
       <FlatList
         contentContainerStyle={[
           styles.listContainer,
@@ -88,7 +101,9 @@ export const PublitasBrochureContainer = props => {
       />
     </View>
   ) : (
-    <View />
+    <View>
+      {console.log('No brochures found, rendering empty view')}
+    </View>
   );
 };
 

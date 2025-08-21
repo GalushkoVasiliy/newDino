@@ -81,6 +81,15 @@ class SearchContainer extends Component {
 
   renderResult() {
     const { dataProducts, imagesBaseHost, imagesPaths, isLoading } = this.props;
+    
+    // Debug logging
+    console.log('=== renderResult DEBUG ===');
+    console.log('dataProducts:', dataProducts);
+    console.log('dataProducts length:', dataProducts ? dataProducts.length : 'undefined');
+    console.log('imagesBaseHost:', imagesBaseHost);
+    console.log('imagesPaths:', imagesPaths);
+    console.log('isLoading:', isLoading);
+    
     //const mainImage = ProductManager.getMainImage(item);
 
     return(
@@ -154,11 +163,23 @@ class SearchContainer extends Component {
   /** PRIVATE METHODS **/
   _apiGetSearch = () => {
     const { search } = this.state;
+    
+    // Debug logging
+    console.log('=== _apiGetSearch DEBUG ===');
+    console.log('search term:', search);
+    console.log('props:', this.props);
+    
     this.props.apiGetSearch(this.props, search);
   };
 
   _emptyList = () => {
     const { searchPerformed } = this.props;
+    
+    // Debug logging
+    console.log('=== _emptyList DEBUG ===');
+    console.log('searchPerformed:', searchPerformed);
+    console.log('strings search.emptyList:', strings('search.emptyList'));
+    
     return (
       <NoData
         textStyle={ [Texts.textNormal, Texts.alignCenter] }

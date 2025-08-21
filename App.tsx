@@ -5,6 +5,7 @@ import {
   View,
   LogBox,
   Linking,
+  StatusBar,
 } from 'react-native';
 
 // Import ViewPropTypes polyfill to fix PropTypes errors
@@ -104,7 +105,9 @@ const App: React.FC = () => {
       //BluetoothSerial.on('bluetoothDisabled', () => stopRangingBeacons());
       
       await initTranslations();
+      console.log('Loading assets...');
       await getAssets();
+      console.log('Assets loaded successfully');
 
       // RNUxcam.setUserProperty('cart_subtotal', '0');
 
@@ -136,6 +139,7 @@ const App: React.FC = () => {
       <PersistGate persistor={persistor} onBeforeLift={onBeforeLift}>
         <View style={{ flex: 1 }}>
           <MenuProvider>
+            <StatusBar barStyle={'dark-content'}/>
             <AppCrash>
               {/* <Connectivity/> */}
               <GlobalLoader>
@@ -162,7 +166,6 @@ const styles = StyleSheet.create({
     width: 160,
     height: 60,
     marginBottom: 10,
-    backgroundColor: 'red',
   },
 });
 

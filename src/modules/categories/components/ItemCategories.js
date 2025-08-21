@@ -21,6 +21,17 @@ const ItemCategories = (props) => {
     showChildren, disabled, onPress, blackFridayStore
   } = props;
   const image = `${iconsBaseHost}${item.icon}`;
+  
+  // Debug logging for icon URL construction
+  console.log('=== ItemCategories DEBUG ===');
+  console.log('item:', item);
+  console.log('iconsBaseHost:', iconsBaseHost);
+  console.log('item.icon:', item.icon);
+  console.log('Final image URL:', image);
+  console.log('iconsBaseHost type:', typeof iconsBaseHost);
+  console.log('iconsBaseHost length:', iconsBaseHost ? iconsBaseHost.length : 'undefined');
+  console.log('item.icon type:', typeof item.icon);
+  console.log('item.icon length:', item.icon ? item.icon.length : 'undefined');
 
   return (
     <View
@@ -66,13 +77,29 @@ const ItemCategories = (props) => {
 };
 
 const renderChildren = (item, index, onPress, iconsBaseHost, arrowRight, idCategorySelect) => {
-
-  return(
+  const image = `${iconsBaseHost}${item.icon}`;
+  
+  // Debug logging for children icon URL construction
+  console.log('=== renderChildren DEBUG ===');
+  console.log('child item:', item);
+  console.log('iconsBaseHost:', iconsBaseHost);
+  console.log('child item.icon:', item.icon);
+  console.log('Final child image URL:', image);
+  
+  return (
     <TouchableOpacity
       style={styles.containerChildren}
-      onPress={() => onPress(item, index, true)}>
+      onPress={ () => onPress(item, index, true) }
+    >
+      <AsyncImage
+        style={styles.image}
+        source={{uri: image}}
+        resizeMode={'contain'}
+        placeholderColor={Color.white}
+        placeholderImage={defaultImage}
+      />
 
-      <Text style={[styles.textChildren, { color : item.category_id === idCategorySelect ? Color.primary : Color.primaryText }]}>
+      <Text style={styles.text}>
         {item.name}
       </Text>
 
@@ -82,13 +109,8 @@ const renderChildren = (item, index, onPress, iconsBaseHost, arrowRight, idCateg
         resizeMode={'center'}
       />
 
-      { /*
-        idCategorySelect === item.category_id
-          ?
-          : <View style={styles.iconNone}/>
-      */}
     </TouchableOpacity>
-  )
+  );
 };
 
 const itemHeight    = 40;

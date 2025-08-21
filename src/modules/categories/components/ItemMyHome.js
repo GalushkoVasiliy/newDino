@@ -10,6 +10,27 @@ const ItemMyHome = props => {
   const { title, onPress, image, isUrlImage = false, unreadAlerts } = props;
   const textBadge = unreadAlerts >= 100 ? '+99' : unreadAlerts;
 
+  // If image is not loaded yet, show a placeholder
+  if (!image && !isUrlImage) {
+    return (
+      <View style={styles.container}>
+        <TouchableOpacity style={styles.containerRow} onPress={onPress}>
+          <View style={[styles.image, styles.imagePlaceholder]}>
+            <Text style={styles.placeholderText}>?</Text>
+          </View>
+          {title === strings('title.myAlerts') && unreadAlerts !== 0 ? (
+            <View style={styles.containerBadge}>
+              <Text style={styles.textBadge}>{textBadge}</Text>
+            </View>
+          ) : (
+            <View />
+          )}
+          <Text style={styles.text}>{title}</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.containerRow} onPress={onPress}>
@@ -78,6 +99,16 @@ const styles = StyleSheet.create({
   textBadge: {
     color: Color.white,
     fontSize: 10,
+  },
+  imagePlaceholder: {
+    backgroundColor: Color.gray,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  placeholderText: {
+    color: Color.gray,
+    fontSize: 20,
+    fontWeight: 'bold',
   },
 });
 

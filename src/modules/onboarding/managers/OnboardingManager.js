@@ -22,8 +22,17 @@ export default class OnboardingManager {
   };
 
   static getImage= (imagesBaseHost, imagesPaths, data) => {
-    return data && data.image
+    const imageUrl = data && data.image
       ? `${imagesBaseHost}${imagesPaths}/${data.image}` : '';
+    
+    console.log('=== OnboardingManager.getImage DEBUG ===');
+    console.log('data:', data);
+    console.log('imagesBaseHost:', imagesBaseHost);
+    console.log('imagesPaths:', imagesPaths);
+    console.log('data.image:', data?.image);
+    console.log('Final imageUrl:', imageUrl);
+    
+    return imageUrl;
   };
 
 }

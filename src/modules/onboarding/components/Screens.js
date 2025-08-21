@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, Text, View, Image, ScrollView} from 'react-native';
+import {StyleSheet, Text, View, Image, ScrollView, TouchableOpacity} from 'react-native';
 import {Button} from 'react-native-elements';
 
 // Resources
@@ -62,15 +62,21 @@ const renderButton = (props) => {
 
   return (
     <View style={styles.containerButton}>
-      <Button
+      <TouchableOpacity
+        onPress={!loading ? onPressFinish : null}
+        style={[Buttons.buttonPrimary, styles.button]}
+      >
+        <Text style={[Buttons.buttonText, Texts.textColorWhite, Texts.alignCenter]}>{!loading ? title : ''}</Text>
+      </TouchableOpacity>
+      {/* <Button
         title={!loading ? title : ''}
-        containerViewStyle={ [Buttons.containerButtonAllWidth, styles.containerButton] }
-        buttonStyle={ [Buttons.buttonPrimary, styles.button, ] }
-        textStyle={ [Buttons.buttonText, Texts.textColorWhite, Texts.alignCenter, { width: '100%' }] }
+        containerViewStyle={ [Buttons.containerButtonAllWidth, styles.containerButton, {alignItems: 'center', backgroundColor: 'yellow'}] }
+        buttonStyle={ [Buttons.buttonPrimary, styles.button, {alignItems: 'center'}] }
+        textStyle={ [Buttons.buttonText, Texts.textColorWhite, Texts.alignCenter, { width: '100%', textAlign: 'center' }] }
         color={Color.white}
         loading={loading}
         onPress={!loading ? onPressFinish : null}
-      />
+      /> */}
     </View>
   );
 };
@@ -103,7 +109,8 @@ const styles = StyleSheet.create({
     backgroundColor: Color.third,
     marginTop: Style.PADDING_LESS5,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    width: 250,
   },
   container: {
     flex: 1,

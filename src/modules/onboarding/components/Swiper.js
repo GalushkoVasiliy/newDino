@@ -232,9 +232,9 @@ class Swiper extends Component {
     return (
       <Button
         title={!loading ? buttonText : ''}
-        containerViewStyle={ [Buttons.containerButtonAllWidth, styles.containerButton] }
+        containerViewStyle={ [Buttons.containerButtonAllWidth, styles.containerButton, {alignItems: 'center'}] }
         buttonStyle={ [Buttons.buttonPrimary, styles.button] }
-        textStyle={ [Buttons.buttonText, Texts.textColorWhite] }
+        textStyle={ [Buttons.buttonText, Texts.textColorWhite, {textAlign: 'center'}] }
         color={Color.white}
         loading={loading}
         onPress={!loading ? checkLast : null}

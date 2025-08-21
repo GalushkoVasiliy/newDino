@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, useEffect, useState } from 'react';
 import {
   Image,
   Platform,
@@ -23,35 +23,39 @@ import Color from '../../resources/values/Color';
 import Routing from '../../Routing';
 import {setHomeDataState} from '../home/HomeActions';
 import Analytics from '../../services/analytics/Analytics';
+import { useNavigation } from "@react-navigation/native";
 
+const NavBarMain = (props) => {
+  const navigation = useNavigation();
+  const [assets, setAssets] = useState(getAsset());
 
-class NavBarMain extends Component {
-
-  state = {
-    assets: getAsset()
-  };
-
-  render() {
-    return (
-      <SafeAreaView style={styles.container}>
-        { this.renderHeaderButtons() }
-      </SafeAreaView>
-    );
+  const getAssets = async () => {
+    try {
+      const assets = await getAsset();
+      setAssets(assets);
+      console.log('NavBar assets loaded successfully:', Object.keys(assets));
+    } catch (error) {
+      console.error('Error loading NavBar assets:', error);
+    }
   }
 
+  useEffect(() => {
+    getAssets();
+  }, [])
+
   renderHeaderButtons = () => {
-    const magnifierIcon = this.state.assets.magnifier;
-    const menuIcon      = this.state.assets.menu;
-    const listIcon      = this.state.assets.list;
-    const userIcon      = this.state.assets.user;
+    const magnifierIcon = assets.magnifier;
+    const menuIcon      = assets.menu;
+    const listIcon      = assets.list;
+    const userIcon      = assets.user;
 
     return(
       <View style={styles.containerHeader}>
-        { this.renderHeaderLogo() }
+        { renderHeaderLogo() }
         <View style={{ flex: 0.30}}/>
-        { this.renderHeaderIcon(magnifierIcon, this._onPressSearch, true) }
-        { this.renderHeaderIcon(listIcon, this._onPressList, true) }
-        { this.renderHeaderCart() }
+        { renderHeaderIcon(magnifierIcon, _onPressSearch, true) }
+        { renderHeaderIcon(listIcon, _onPressList, true) }
+        { renderHeaderCart() }
       </View>
     )
   };
@@ -59,13 +63,13 @@ class NavBarMain extends Component {
   renderHeaderCart = () => {
     return(
         <CartNavBar
-          onPress={this._onPressCart}
+          onPress={_onPressCart}
         />
     );
   };
 
   renderHeaderIcon = (icon, callback, changeColor) => {
-    const { blackFridayStore, sopladeraPostcode, postalCode } = this.props
+    const { blackFridayStore, sopladeraPostcode, postalCode } = props
 
     let color = Color.second
 
@@ -93,7 +97,7 @@ class NavBarMain extends Component {
   };
 
   renderHeaderLogo = () => {
-    const { blackFridayStore, sopladeraPostcode, postalCode } = this.props
+    const { blackFridayStore, sopladeraPostcode, postalCode } = props
 
     let image = localAssets.imgLogo
 
@@ -109,8 +113,14 @@ class NavBarMain extends Component {
       <TouchableOpacity
         style={styles.containerLogo}
         onPress={ () => {
-          this.props.setHomeDataState({prop: 'loadApiHomes', value: false});
-          Routing.route(Routing.home, {type: 'replace'});
+          // Debug logging
+          console.log('=== renderHeaderLogo onPress DEBUG ===');
+          console.log('Routing.home:', Routing.home);
+          console.log('Routing.HOME:', Routing.HOME);
+          
+          props.setHomeDataState({prop: 'loadApiHomes', value: false});
+          // Use navigate instead of replace for tab navigation
+          navigation.navigate('MainTabs', { screen: 'Home' });
         }}
       >
         <Image
@@ -124,7 +134,7 @@ class NavBarMain extends Component {
 
   renderHeaderNavRight = (icon) => {
     return(
-      <Menu onSelect={ (value) => this._onSelect(value) }>
+      <Menu onSelect={ (value) => _onSelect(value) }>
         <MenuTrigger customStyles={triggerStyle}>
           <Image
             style={styles.image}
@@ -152,90 +162,84 @@ class NavBarMain extends Component {
 
   /** CALLBACKS **/
   _onSelectDeliveryZoneEnd = () => {
-    Routing.pop();
+    navigation.pop();
   };
 
 
   /** PRIVATE METHODS **/
   _onPressCart = () => {
-    Routing.route(Routing.cart);
+    navigation.navigate('Cart');
   };
 
   _onPressDrawer = () => {
-
-    if(Routing.currentScene() === "DrawerOpen"){
-      // PROBLEMA CON LA NAVEGACION AL ENTRAR Y SALIR DE SOPLADERA, DESDE EL MENU LATERAL.
-      Routing.drawerClose();
-      return setTimeout(() => {Routing.drawerOpen()}, 1)
-    }
-    Routing.drawerOpen();
+    // Drawer functionality is not implemented in React Navigation
+    // For now, we'll just log a warning
+    console.warn('Drawer functionality not implemented in React Navigation');
   };
 
   _onPressList = () => {
-    const { accessToken } = this.props;
+    const { accessToken } = props;
 
     if (!accessToken) {
-      return this._onPressLogin();
+      return _onPressLogin();
     }
 
-    Routing.route(Routing.listsGroup);
+    navigation.navigate('ListsGroup');
   };
 
   _onPressLogin = () => {
-    Routing.route(Routing.authScene, { hideNavBar: true });
+    navigation.navigate('Login', { hideNavBar: true });
   };
 
   _onPressMyAccount = () => {
-    // Routing.route(Routing.myAccountGroup);
-    Routing.route(Routing.myAccount, { type: 'replace' });
+    navigation.navigate('MyAccount');
   };
 
   _onPressSearch = () => {
     const previousScene = Routing.search;
 
-    Routing.route(Routing.navigationGroup)
+    // Debug logging
+    console.log('=== _onPressSearch DEBUG ===');
+    console.log('Routing.search:', Routing.search);
+    console.log('Routing.SEARCH:', Routing.SEARCH);
+    console.log('previousScene:', previousScene);
 
-    if (Routing.currentScene() === Routing.productsLists){
-      return Routing.refresh({previousScene: previousScene, title: strings('title.search')});
-    }
-
-    if (Routing.currentScene() === Routing.scan || Routing.currentScene() === Routing.scanRecent){
-      return Routing.popTo(Routing.productsLists,{previousScene: previousScene, title: strings('title.search')});
-    }
-
-    if (Routing.productsLists in Actions.refs) {
-      Routing.pop();
-    }
-
-    Routing.route(Routing.productsLists, {previousScene: previousScene, title: strings('title.search'),});
+    // Navigate to search screen - use the exact name from AppNavigator
+    navigation.navigate('Search', { previousScene, title: 'Search' });
   };
 
   _onSelect = (value) => {
     switch (value) {
       case 1: // PostalCode
-        Routing.route(
-          Routing.postalCode,
+        navigation.navigate(
+          'PostalCode',
           {
-            onPressLogin: this._onPressLogin,
-            onSelectDeliveryZoneEnd: this._onSelectDeliveryZoneEnd,
+            onPressLogin: _onPressLogin,
+            onSelectDeliveryZoneEnd: _onSelectDeliveryZoneEnd,
             showLoginButton: false
           }
         );
         break;
 
       case 2: // Schedule
-        Routing.route(Routing.scheduleReservation);
+        navigation.navigate('ScheduleReservation');
         break;
 
       case 3: // Shops
-        Routing.route(Routing.shop);
+        navigation.navigate('Shop');
         break;
 
       case 4: // Options
-        Routing.route(Routing.options);
+        navigation.navigate('Options');
         break;
     }
   };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      { renderHeaderButtons() }
+    </SafeAreaView>
+  );
 }
 
 const size         = Style.NAV_BAR_HEIGHT;
@@ -348,3 +352,5 @@ const mapStateToPropsAction = {
 };
 
 export default connect(mapStateToProps, mapStateToPropsAction)(NavBarMain);
+
+

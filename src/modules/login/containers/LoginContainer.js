@@ -27,12 +27,18 @@ class LoginContainer extends Component {
   };
 
   async componentWillMount() {
+    console.log('=== LoginContainer componentWillMount START ===');
+    console.log('Props:', this.props);
+    
     const { logout } = this.props;
+    console.log('Logout prop:', logout);
 
     if (logout) {
+      console.log('=== Logout detected, calling setUserLogout ===');
       await this.props.setUserLogout();
     }
 
+    console.log('=== Clearing login data ===');
     this.props.clearDataLogin();
 
     const {
@@ -41,7 +47,16 @@ class LoginContainer extends Component {
       usernameRememberLogin,
       storeCode,
     } = this.props;
+    
+    console.log('Remembered data:', {
+      codePhoneRememberLogin,
+      phoneRememberLogin,
+      usernameRememberLogin,
+      storeCode,
+    });
+    
     if (phoneRememberLogin || usernameRememberLogin) {
+      console.log('=== Found remembered login data, calling apiPostLoginCustomerCheck ===');
       this.props.apiPostLoginCustomerCheck({
         phoneCode: codePhoneRememberLogin,
         username: usernameRememberLogin,
@@ -51,12 +66,19 @@ class LoginContainer extends Component {
       });
 
       if (usernameRememberLogin) {
+        console.log('=== Setting username from remembered data ===');
         this._handleValueChange('username', usernameRememberLogin);
       } else if (phoneRememberLogin) {
+        console.log('=== Setting phone from remembered data ===');
         this._handleValueChange('phone', phoneRememberLogin);
       }
+      
+      console.log('=== Redirecting to loginPassword ===');
+      console.log('Routing.loginPassword:', Routing.loginPassword);
       Routing.route(Routing.loginPassword, { type: 'replace' });
     }
+    
+    console.log('=== LoginContainer componentWillMount END ===');
   }
 
   componentDidMount() {
@@ -116,8 +138,17 @@ class LoginContainer extends Component {
   };
 
   _handleFormSubmit = async () => {
+    console.log('=== _handleFormSubmit START ===');
+    console.log('Form props:', this.props);
+    console.log('Username:', this.props.username);
+    console.log('Phone:', this.props.phone);
+    console.log('PhoneCode:', this.props.phoneCode);
+    console.log('StoreCode:', this.props.storeCode);
+    
     Keyboard.dismiss();
+    console.log('=== Calling apiPostLoginCustomerCheck ===');
     this.props.apiPostLoginCustomerCheck(this.props);
+    console.log('=== _handleFormSubmit END ===');
   };
 
   _handleRememberPassword = () => {

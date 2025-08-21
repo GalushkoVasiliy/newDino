@@ -1,4 +1,5 @@
 import Types from '../Types';
+import Config from 'react-native-config';
 
 // Actions
 import { addToCart, apiGetCart } from 'modules/cart/CartActions';
@@ -47,23 +48,57 @@ import { addPopupLogin } from '../../popupLogin/PopupLoginActions';
 import { setRememberPasswordState } from './RememberPasswordActions';
 
 export const apiPostLoginCustomerCheck = props => async dispatch => {
+  console.log('=== apiPostLoginCustomerCheck START ===');
+  console.log('Props received:', props);
+  console.log('Username:', props.username);
+  console.log('Phone:', props.phone);
+  console.log('PhoneCode:', props.phoneCode);
+  console.log('StoreCode:', props.storeCode);
+
   // --- 1. Validate form
+  console.log('=== Validating form ===');
   const error = await FormValidationManager.formLogin(props);
   if (error !== null) {
+    console.log('=== Form validation failed ===');
+    console.log('Validation error:', error);
     return dispatch({
       type: Types.LOGIN_FAILED,
       payload: error,
     });
   }
+  console.log('=== Form validation passed ===');
 
   // -- 2. Request
+  console.log('=== Starting login request ===');
   dispatch({ type: Types.LOGIN_START });
   dispatch(setLoadingState(true));
 
+  console.log('=== Calling postLoginCustomerCheck ===');
+  
+  // Проверяем URL для авторизации
+  console.log('=== URL DEBUG for Authorization ===');
+  console.log('Config.BASE_URL:', Config.BASE_URL);
+  console.log('Config.APP_END_POINT:', Config.APP_END_POINT);
+  console.log('Config.APP_ACCESS_TOKEN_ANONIMOUS:', Config.APP_ACCESS_TOKEN_ANONIMOUS);
+  
+  // Получаем текущее состояние store для проверки baseUrl
+  const state = dispatch.getState();
+  console.log('Current store state AppReducer:', state?.AppReducer);
+  console.log('Current baseUrl from store:', state?.AppReducer?.url);
+  console.log('Current imagesBaseHost from store:', state?.AppReducer?.imagesBaseHost);
+  console.log('Current iconsBaseHost from store:', state?.AppReducer?.iconsBaseHost);
+  
   await dispatch(
     postLoginCustomerCheck(
       props,
       (tag, response) => {
+        console.log('=== postLoginCustomerCheck ERROR callback ===');
+        console.log('Tag:', tag);
+        console.log('Error response:', response);
+        console.log('Error type:', typeof response);
+        console.log('Error status:', response?.status);
+        console.log('Error data:', response?.data);
+        
         if (__DEV__) {
           console.log('postLoginCustomerCheck - Error: ', response);
         }
@@ -71,21 +106,34 @@ export const apiPostLoginCustomerCheck = props => async dispatch => {
         dispatch(responseError(tag, response));
       },
       (tag, response) => {
+        console.log('=== postLoginCustomerCheck SUCCESS callback ===');
+        console.log('Tag:', tag);
+        console.log('Success response:', response);
+        console.log('Response type:', typeof response);
+        console.log('Response keys:', response ? Object.keys(response) : 'null');
+        
         if (__DEV__) {
           console.log('postLoginCustomerCheck - Success: ', response);
         }
         dispatch({ type: Types.LOGIN_SUCCESS_CHECK, payload: response });
 
         const { dontRedirect } = props;
+        console.log('dontRedirect:', dontRedirect);
 
         if (!dontRedirect) {
+          console.log('=== Redirecting to loginPassword ===');
+          console.log('Routing.loginPassword:', Routing.loginPassword);
           NavigationService.push(Routing.loginPassword);
+        } else {
+          console.log('=== No redirect (dontRedirect=true) ===');
         }
       },
     ),
   );
 
+  console.log('=== Request completed, setting loading to false ===');
   dispatch(setLoadingState(false));
+  console.log('=== apiPostLoginCustomerCheck END ===');
 };
 
 export const apiPostLogin = props => async dispatch => {
