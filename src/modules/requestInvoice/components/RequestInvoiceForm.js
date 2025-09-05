@@ -1,6 +1,7 @@
 import React from 'react';
 import { Keyboard, Platform, StyleSheet, Text, View } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 // Components
 import { TextInputLayoutItem } from 'components';
 
@@ -178,9 +179,16 @@ const RequestInvoiceForm = props => {
             { paddingTop: 10 },
           ]}
           buttonStyle={Buttons.buttonPrimary}
-          textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+          titleStyle={[Buttons.buttonText, Texts.textColorWhite, {
+            textAlign: 'center',
+            width: '100%',
+          }]}
           color={Color.white}
           loading={loading}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
           onPress={!loading ? onSubmit : null}
         />
       </View>

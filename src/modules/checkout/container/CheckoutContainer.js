@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 // import TouchID from 'react-native-touch-id';
 
@@ -148,6 +148,14 @@ class CheckoutContainer extends Component {
             styles.buttonText,
             blackFridayStore ? Color.textColorBlack : Texts.textColorWhite,
           ]}
+          titleStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
           buttonStyle={[buttonStyle, { marginTop: 0 }]}
           color={blackFridayStore ? Color.black : Color.white}
           loading={isLoading}

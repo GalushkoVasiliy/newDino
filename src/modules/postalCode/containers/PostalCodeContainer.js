@@ -9,7 +9,8 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 
 // Actions
 import {
@@ -189,6 +190,10 @@ class PostalCodeContainer extends Component {
                 Texts.textColorPrimary,
                 styles.textBold,
               ]}
+              loadingStyle={{
+                textAlign: 'center',
+                width: '100%',
+              }}
               color={Color.primary}
               onPress={this._onPressInitApp}
             />

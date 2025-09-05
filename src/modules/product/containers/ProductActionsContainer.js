@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 
 // Actions
 import { addToCart } from 'modules/cart/CartActions';
@@ -36,12 +37,16 @@ class ProductActionsContainer extends Component {
                 ? Buttons.buttonPrimaryBlackFriday
                 : Buttons.buttonPrimary
             }
-            textStyle={[
+            titleStyle={[
               Buttons.buttonText,
               blackFridayStore ? Texts.textColorBlack : Texts.textColorWhite,
             ]}
             color={Color.white}
             loading={isLoading}
+            loadingStyle={{
+              textAlign: 'center',
+              width: '100%',
+            }}
             onPress={!isLoading ? this._onPressAddToCart : null}
           />
           <TouchableOpacity

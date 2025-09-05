@@ -6,7 +6,8 @@ import {
 } from 'react-native';
 import { Buttons, Style, Texts} from '../../../resources/styles';
 import TitleAndDescription from './TitleAndDescription';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import {strings} from '../../../resources/locales/i18n';
 import Color from '../../../resources/values/Color';
 
@@ -39,7 +40,7 @@ const CustomCalloutCheckout = (props) => {
         <View style={styles.containerButton}>
           <Button
             title={title}
-            textStyle={ [Buttons.buttonText, Texts.textColorPrimary] }
+            titleStyle={ [Buttons.buttonText, Texts.textColorPrimary] }
             buttonStyle={ Buttons.buttonWhitePrimaryBorder }
             color={Color.black}
             onPress={() => onPressShowDetails()}

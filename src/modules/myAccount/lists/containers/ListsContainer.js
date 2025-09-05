@@ -9,8 +9,6 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
-// import Icon from 'react-native-vector-icons/SimpleLineIcons';
 import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 // Actions

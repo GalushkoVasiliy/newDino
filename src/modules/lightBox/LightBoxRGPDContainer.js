@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { verticalScale } from 'react-native-size-matters';
 import { connect } from 'react-redux';
 
@@ -139,7 +139,7 @@ class LightBoxRGPDContainer extends Component {
               title={strings('button.rejection')}
               containerViewStyle={styles.containerButtonLeft}
               buttonStyle={[Buttons.buttonWhitePrimaryBorder, styles.button]}
-              textStyle={[Buttons.buttonText, Texts.textColorPrimary]}
+              titleStyle={[Buttons.buttonText, Texts.textColorPrimary]}
               onPress={this._onPressCancel}
             />
           ) : (

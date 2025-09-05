@@ -20,6 +20,7 @@ import MyAccountUserLogged from '../modules/myAccount/MyAccountUserLoggedContain
 import DigitalTicketContainer from '../modules/digitalTicket/container/DigitalTicketContainer';
 import OrdersContainer from '../modules/myAccount/orders/containers/OrdersContainer';
 import ListsContainer from '../modules/myAccount/lists/containers/ListsContainer';
+import ListSelectContainer from '../modules/myAccount/lists/containers/ListSelectContainer';
 import ListsHDContainer from '../modules/myAccount/lists/containers/ListsHDContainer';
 import ShopContainerWithAuth from '../modules/shop/container/ShopContainerWithAuth';
 import CategoriesContainer from '../modules/categories/containers/CategoriesContainer';
@@ -54,6 +55,7 @@ import AnniversaryTermsContainer from '../modules/anniversary/containers/Anniver
 // LightBox imports
 import LightBoxSelectorContainer from '../modules/lightBox/LightBoxSelectorContainer';
 import LightBoxRGPDContainer from '../modules/lightBox/LightBoxRGPDContainer';
+import LightBoxConsentModeContainer from '../modules/lightBox/LightBoxConsentModeContainer';
 
 // MyAccount imports
 import CouponsContainer from '../modules/myAccount/coupones/containers/CouponsContainer.js';
@@ -143,13 +145,12 @@ import { strings } from '../resources/locales/i18n';
 import Color from '../resources/values/Color';
 import { localAssets } from '../resources/assets/assets';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getAsset } from '../resources/assets/assets';
-// import Icon from 'react-native-vector-icons/FontAwesome';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 import AddressesContainer from '../modules/myAccount/addresses/containers/AddressesContainer.js';
+import AddressContainer from '../modules/myAccount/addresses/containers/AddressContainer.js';
 
 const renderIconTabFromIcon = ({ iconName, focused }: { iconName: string; focused: boolean }) => {
   return (
@@ -159,7 +160,7 @@ const renderIconTabFromIcon = ({ iconName, focused }: { iconName: string; focuse
 
 function TabNavigator() {
   return (
-    <SafeAreaView edges={['top']} style={{flex: 1, backgroundColor: 'red'}}>
+    <SafeAreaView edges={['top']} style={{flex: 1}}>
     <Tab.Navigator
       initialRouteName="Home"
       screenOptions={{
@@ -169,12 +170,7 @@ function TabNavigator() {
         tabBarStyle: {
           backgroundColor: Color.white,
           elevation: 0,
-          shadowOpacity: 0,
-          shadowRadius: 0,
-          shadowOffset: { height: 0, width: 0 },
-          paddingTop: 10,
-          paddingBottom: 10,
-          height: 80,
+          height: 65,
           paddingHorizontal: 20,
         },
         tabBarItemStyle: {
@@ -182,15 +178,12 @@ function TabNavigator() {
         tabBarLabelStyle: {
           fontSize: 12,
           fontWeight: '500',
-          marginTop: 5,
           textAlign: 'center',
           justifyContent: 'center',
           alignItems: 'center',
           paddingHorizontal: 5,
         },
         tabBarIconStyle: {
-          marginTop: 5,
-          marginBottom: 5,
           paddingHorizontal: 5,
           justifyContent: 'center',
           alignItems: 'center',
@@ -236,14 +229,22 @@ function TabNavigator() {
         component={HomeContainer}
         options={{
           tabBarLabel: '',
-          tabBarIcon: ({ focused, color, size }) => (
-            <View style={{ justifyContent: 'center', alignItems: 'center', paddingHorizontal: 5 }}>
+          tabBarIcon: ({ focused }) => (
+            <View
+              style={{
+                marginTop: 15,
+                backgroundColor: focused ? Color.second : Color.primaryText,
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: 48,
+                width: 48,
+                borderRadius: 24
+              }}>
               <Image
                 source={localAssets.imgDinosaur}
                 style={{
                   width: 45,
                   height: 45,
-                  marginTop: 15,
                 }}
                 resizeMode="contain"
               />
@@ -445,6 +446,17 @@ function AppNavigator() {
           }}
         />
 
+        {/* Notifications */}
+        <Stack.Screen 
+          name="notifications" 
+          component={NotificationsContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.notifications'),
+          }}
+        />
+
         {/* Lists Group */}
         <Stack.Screen 
           name="listsGroup" 
@@ -453,6 +465,16 @@ function AppNavigator() {
             headerShown: true,
             header: () => <NavBarTitle />,
             title: strings('title.myAccount'),
+          }}
+        />
+
+        {/* List Select */}
+        <Stack.Screen 
+          name="listSelect" 
+          component={ListSelectContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle title={strings('title.listSelect')} />,
           }}
         />
 
@@ -553,7 +575,7 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="ContactSuccess" 
+          name="contactSuccess" 
           component={ContactSuccessContainer}
           options={{
             headerShown: true,
@@ -943,6 +965,24 @@ function AppNavigator() {
             title: strings('title.addresses'),
           }}
         />
+        <Stack.Screen 
+          name="Address" 
+          component={AddressContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.shippingAddress'),
+          }}
+        />
+        <Stack.Screen 
+          name="AddressRegister" 
+          component={AddressContainer}
+          options={{
+            headerShown: true,
+            header: () => <NavBarTitle />,
+            title: strings('title.addAddress'),
+          }}
+        />
         
         <Stack.Screen 
           name="OnBoardingCoupons" 
@@ -1025,14 +1065,6 @@ function AppNavigator() {
           }}
         />
         <Stack.Screen 
-          name="AppVersion" 
-          component={AppVersionContainer}
-          options={{
-            headerShown: true,
-            header: () => <NavBarTitle />,
-          }}
-        />
-        <Stack.Screen 
           name="WinModal" 
           component={WinModal}
           options={{
@@ -1061,6 +1093,14 @@ function AppNavigator() {
         <Stack.Screen 
           name="lightBoxRGPD" 
           component={LightBoxRGPDContainer}
+          options={{
+            headerShown: false,
+            presentation: 'modal',
+          }}
+        />
+        <Stack.Screen 
+          name="LightBoxConsentMode" 
+          component={LightBoxConsentModeContainer}
           options={{
             headerShown: false,
             presentation: 'modal',
@@ -1100,8 +1140,7 @@ function AppNavigator() {
           component={DigitalTicketContainer}
           options={{
             headerShown: true,
-            header: (props) => <NavBarTitle title={props?.route?.params?.title} />,
-            title: strings('title.digitalTicket'),
+            header: () => <NavBarTitle title={strings('title.digitalTicket')} />,
           }}
         />
 
@@ -1110,8 +1149,7 @@ function AppNavigator() {
           component={DigitalTicketContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.digitalTicket'),
+            header: () => <NavBarTitle title={strings('title.digitalTicket')} />,
           }}
         />
 
@@ -1122,8 +1160,7 @@ function AppNavigator() {
           component={MyAccountContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.myAccount'),
+            header: () => <NavBarTitle title={strings('title.myAccount')} />,
           }}
         />
 
@@ -1132,8 +1169,7 @@ function AppNavigator() {
           component={RatingContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.rating'),
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
 
@@ -1142,8 +1178,7 @@ function AppNavigator() {
           component={RatingHomeServiceContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.ratingHomeService'),
+            header: () => <NavBarTitle title={strings('title.ratingHomeService')} />,
           }}
         />
 
@@ -1152,8 +1187,7 @@ function AppNavigator() {
           component={RequestInvoiceContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.requestInvoice'),
+            header: () => <NavBarTitle title={strings('title.requestInvoice')} />,
           }}
         />
 
@@ -1186,8 +1220,7 @@ function AppNavigator() {
           component={BrochureContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.brochure'),
+            header: () => <NavBarTitle title={strings('title.brochure')} />,
           }}
         />
 
@@ -1196,8 +1229,7 @@ function AppNavigator() {
           component={ShopHome}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.shopHome'),
+            header: () => <NavBarTitle title={strings('title.shopHome')} />,
           }}
         />
 
@@ -1206,8 +1238,7 @@ function AppNavigator() {
           component={ShopMapDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.shopMapDetail'),
+            header: () => <NavBarTitle title={strings('title.shopMapDetail')} />,
           }}
         />
 
@@ -1216,8 +1247,7 @@ function AppNavigator() {
           component={CouponsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.coupons'),
+            header: () => <NavBarTitle title={strings('title.coupons')} />,
           }}
         />
 
@@ -1226,8 +1256,7 @@ function AppNavigator() {
           component={ActiveCouponsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.activeCoupons'),
+            header: () => <NavBarTitle title={strings('title.activeCoupons')} />,
           }}
         />
 
@@ -1236,8 +1265,7 @@ function AppNavigator() {
           component={AddCouponDataContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCouponData'),
+            header: () => <NavBarTitle title={strings('title.addCouponData')} />,
           }}
         />
 
@@ -1246,8 +1274,7 @@ function AppNavigator() {
           component={AddCouponSelectContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCouponSelect'),
+            header: () => <NavBarTitle title={strings('title.addCouponSelect')} />,
           }}
         />
 
@@ -1256,8 +1283,7 @@ function AppNavigator() {
           component={AddCouponSuccessContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCouponSuccess'),
+            header: () => <NavBarTitle title={strings('title.addCouponSuccess')} />,
           }}
         />
 
@@ -1266,8 +1292,7 @@ function AppNavigator() {
           component={DinoBPContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.dinoBP'),
+            header: () => <NavBarTitle title={strings('title.dinoBP')} />,
           }}
         />
 
@@ -1276,8 +1301,7 @@ function AppNavigator() {
           component={MyDinitosContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.myDinitos'),
+            header: () => <NavBarTitle title={strings('title.myDinitos')} />,
           }}
         />
 
@@ -1286,8 +1310,7 @@ function AppNavigator() {
           component={DinoBPCardAddContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.dinoBPCardAdd'),
+            header: () => <NavBarTitle title={strings('title.dinoBPCardAdd')} />,
           }}
         />
 
@@ -1296,8 +1319,7 @@ function AppNavigator() {
           component={DinoBPCardContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.dinoBPCard'),
+            header: () => <NavBarTitle title={strings('title.dinoBPCard')} />,
           }}
         />
 
@@ -1306,8 +1328,7 @@ function AppNavigator() {
           component={DinoBPCardMovementsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.dinoBPCardMovements'),
+            header: () => <NavBarTitle title={strings('title.dinoBPCardMovements')} />,
           }}
         />
 
@@ -1316,8 +1337,7 @@ function AppNavigator() {
           component={DinoBPCardMovementsDetailContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.dinoBPCardMovementsDetail'),
+            header: () => <NavBarTitle title={strings('title.dinoBPCardMovementsDetail')} />,
           }}
         />
 
@@ -1326,8 +1346,7 @@ function AppNavigator() {
           component={DisableCouponsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.disableCoupons'),
+            header: () => <NavBarTitle title={strings('title.disableCoupons')} />,
           }}
         />
 
@@ -1336,8 +1355,7 @@ function AppNavigator() {
           component={DeleteAccountContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.deleteAccount'),
+            header: () => <NavBarTitle title={strings('title.deleteAccount')} />,
           }}
         />
 
@@ -1346,8 +1364,7 @@ function AppNavigator() {
           component={GiftCardContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.giftCard'),
+            header: () => <NavBarTitle title={strings('title.giftCard')} />,
           }}
         />
 
@@ -1356,8 +1373,7 @@ function AppNavigator() {
           component={GiftCardAddContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.giftCardAdd'),
+            header: () => <NavBarTitle title={strings('title.giftCardAdd')} />,
           }}
         />
 
@@ -1366,8 +1382,7 @@ function AppNavigator() {
           component={GiftCardDetailContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.giftCardDetail'),
+            header: () => <NavBarTitle title={strings('title.giftCardDetail')} />,
           }}
         />
 
@@ -1376,8 +1391,7 @@ function AppNavigator() {
           component={GiftCardMovementsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.giftCardMovements'),
+            header: () => <NavBarTitle title={strings('title.giftCardMovements')} />,
           }}
         />
 
@@ -1386,8 +1400,7 @@ function AppNavigator() {
           component={GiftCardsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.giftCards'),
+            header: () => <NavBarTitle title={strings('title.giftCards')} />,
           }}
         />
 
@@ -1396,8 +1409,7 @@ function AppNavigator() {
           component={WalletCardListContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.wallet'),
+            header: () => <NavBarTitle title={strings('title.wallet')} />,
           }}
         />
 
@@ -1406,8 +1418,7 @@ function AppNavigator() {
           component={AddCardTypeContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCardType'),
+            header: () => <NavBarTitle title={strings('title.addCardType')} />,
           }}
         />
 
@@ -1416,8 +1427,7 @@ function AppNavigator() {
           component={AddCardSelectContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCardSelect'),
+            header: () => <NavBarTitle title={strings('title.addCardSelect')} />,
           }}
         />
 
@@ -1426,8 +1436,7 @@ function AppNavigator() {
           component={AddCardDataContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCardData'),
+            header: () => <NavBarTitle title={strings('title.addCardData')} />,
           }}
         />
 
@@ -1436,8 +1445,7 @@ function AppNavigator() {
           component={AddCardSuccessContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.addCardSuccess'),
+            header: () => <NavBarTitle title={strings('title.addCardSuccess')} />,
           }}
         />
 
@@ -1446,8 +1454,7 @@ function AppNavigator() {
           component={AssignCardFormContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.assignCardForm'),
+            header: () => <NavBarTitle title={strings('title.assignCardForm')} />,
           }}
         />
 
@@ -1456,8 +1463,7 @@ function AppNavigator() {
           component={AssignCardListContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.assignCardList'),
+            header: () => <NavBarTitle title={strings('title.assignCardList')} />,
           }}
         />
 
@@ -1466,8 +1472,7 @@ function AppNavigator() {
           component={CardQrDetailContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.cardQrDetail'),
+            header: () => <NavBarTitle title={strings('title.cardQrDetail')} />,
           }}
         />
 
@@ -1476,8 +1481,7 @@ function AppNavigator() {
           component={ItemRestrictionsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.itemRestrictions'),
+            header: () => <NavBarTitle title={strings('title.itemRestrictions')} />,
           }}
         />
 
@@ -1486,8 +1490,7 @@ function AppNavigator() {
           component={MyCardListContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.myCardList'),
+            header: () => <NavBarTitle title={strings('title.myCardList')} />,
           }}
         />
 
@@ -1496,8 +1499,7 @@ function AppNavigator() {
           component={SecurityContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.security'),
+            header: () => <NavBarTitle title={strings('title.security')} />,
           }}
         />
 
@@ -1506,7 +1508,7 @@ function AppNavigator() {
           component={AccessDataContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.accessData')} />,
             title: strings('title.accessData'),
           }}
         /> */}
@@ -1516,8 +1518,7 @@ function AppNavigator() {
           component={AlertContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.alert'),
+            header: () => <NavBarTitle title={strings('title.alert')} />,
           }}
         />
 
@@ -1526,8 +1527,7 @@ function AppNavigator() {
           component={ReplacementCriteriaContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.replacementCriteria'),
+            header: () => <NavBarTitle title={strings('title.replacementCriteria')} />,
           }}
         />
 
@@ -1536,8 +1536,7 @@ function AppNavigator() {
           component={PaymentDataContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.paymentData'),
+            header: () => <NavBarTitle title={strings('title.paymentData')} />,
           }}
         />
 
@@ -1546,8 +1545,7 @@ function AppNavigator() {
           component={MoreInfoContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.options'),
+            header: () => <NavBarTitle title={strings('title.options')} />,
           }}
         />
 
@@ -1556,8 +1554,7 @@ function AppNavigator() {
           component={NotificationsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.notices'),
+            header: () => <NavBarTitle title={strings('title.notices')} />,
           }}
         />
 
@@ -1582,8 +1579,7 @@ function AppNavigator() {
           component={CheckoutListGiftCard}
           options={{
             headerShown: true,
-            header: () => <NavBarCloseButton />,
-            title: strings('title.giftCard'),
+            header: () => <NavBarCloseButton title={strings('title.giftCard')} />,
           }}
         />
 
@@ -1592,8 +1588,7 @@ function AppNavigator() {
           component={AnniversaryContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.anniversary'),
+            header: () => <NavBarTitle title={strings('title.anniversary')} />,
           }}
         />
 
@@ -1602,8 +1597,7 @@ function AppNavigator() {
           component={DisableCouponsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.disableCoupons'),
+            header: () => <NavBarTitle title={strings('title.disableCoupons')} />,
           }}
         />
 
@@ -1612,8 +1606,7 @@ function AppNavigator() {
           component={AppliedCouponsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.appliedCoupons'),
+            header: () => <NavBarTitle title={strings('title.appliedCoupons')} />,
           }}
         />
 
@@ -1638,8 +1631,7 @@ function AppNavigator() {
           component={ShopHome}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.shop'),
+            header: () => <NavBarTitle title={strings('title.shop')} />,
           }}
         />
 
@@ -1648,8 +1640,7 @@ function AppNavigator() {
           component={DigitalTicketContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.digitalTicket'),
+            header: () => <NavBarTitle title={strings('title.digitalTicket')} />,
           }}
         />
 
@@ -1658,8 +1649,7 @@ function AppNavigator() {
           component={OrdersContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.orders'),
+            header: () => <NavBarTitle title={strings('title.orders')} />,
           }}
         />
 
@@ -1676,8 +1666,7 @@ function AppNavigator() {
           component={CategoriesContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.categories'),
+            header: () => <NavBarTitle title={strings('title.categories')} />,
           }}
         />
 
@@ -1686,7 +1675,7 @@ function AppNavigator() {
           component={ProductContainer}
           options={{
             headerShown: false,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.productDetail')} />,
           }}
         />
 
@@ -1695,8 +1684,7 @@ function AppNavigator() {
           component={ProductsListContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarMain  />,
-            title: strings('title.productsList'),
+            header: () => <NavBarMain title={strings('title.productsList')} />,
           }}
         />
 
@@ -1705,8 +1693,7 @@ function AppNavigator() {
           component={ProductsFiltersContainer}
           options={{
             headerShown: false,
-            header: () => <NavBarTitle />,
-            title: strings('title.productsFilters'),
+            header: () => <NavBarTitle title={strings('title.productsFilters')} />,
           }}
         />
 
@@ -1715,8 +1702,7 @@ function AppNavigator() {
           component={ScanRecentContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.scanRecent'),
+            header: () => <NavBarTitle title={strings('title.scanRecent')} />,
           }}
         />
 
@@ -1725,8 +1711,7 @@ function AppNavigator() {
           component={NewsDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.newsDetails'),
+            header: () => <NavBarTitle title={strings('title.newsDetails')} />,
           }}
         />
 
@@ -1735,8 +1720,7 @@ function AppNavigator() {
           component={OrderDetailContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.orderDetail'),
+            header: () => <NavBarTitle title={strings('title.orderDetail')} />,
           }}
         /> 
 
@@ -1745,8 +1729,7 @@ function AppNavigator() {
           component={TrackingDeliveryContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.trackingDelivery'),
+            header: () => <NavBarTitle title={strings('title.trackingDelivery')} />,
           }}
         />
 
@@ -1755,8 +1738,7 @@ function AppNavigator() {
           component={MapDeliveryContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.mapDelivery'),
+            header: () => <NavBarTitle title={strings('title.mapDelivery')} />,
           }}
         />
 
@@ -1765,8 +1747,7 @@ function AppNavigator() {
           component={RequestInvoiceDniContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.requestInvoiceForm'),
+            header: () => <NavBarTitle title={strings('title.requestInvoiceForm')} />,
           }}
         />
 
@@ -1784,8 +1765,7 @@ function AppNavigator() {
           component={UserContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.user'),
+            header: () => <NavBarTitle title={strings('title.user')} />,
           }}
         />
 
@@ -1794,8 +1774,7 @@ function AppNavigator() {
           component={NotificationContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.notification'),
+            header: () => <NavBarTitle title={strings('title.notification')} />,
           }}
         />
 
@@ -1804,8 +1783,7 @@ function AppNavigator() {
           component={UniversalLinksContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.universalLinks'),
+            header: () => <NavBarTitle title={strings('title.universalLinks')} />,
           }}
         />
 
@@ -1814,8 +1792,9 @@ function AppNavigator() {
           component={AppVersionContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
-            title: strings('title.appVersion'),
+            header: () => {
+              return <NavBarTitle title={strings('title.appVersion')} />
+            },
           }}
         />
 
@@ -1827,9 +1806,6 @@ function AppNavigator() {
             presentation: 'modal',
           }}
         />
-
-        {/* Basic missing screens to fix navigation errors */}
-
       </Stack.Navigator>
     </NavigationContainer>
     </SafeAreaView>

@@ -5,7 +5,8 @@ import {
   View
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 // Actions
 import {
   apiGetCustomerExtraInfo,
@@ -53,6 +54,10 @@ class ReplacementCriteriaContainer extends Component {
             titleStyle={ [Buttons.buttonTextBold, Texts.textColorPrimary] }
             color={Color.primary}
             loading={isLoading}
+            loadingStyle={{
+              textAlign: 'center',
+              width: '100%',
+            }}
             onPress={ () => !isLoading ? this._onPressUpdate() : null }
           />
         </View>

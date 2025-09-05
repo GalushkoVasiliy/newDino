@@ -29,7 +29,6 @@ const NavBarBackAndCloseButton = ({closeButton = true}) => {
       />
     </View>
     )
-
   }
 
   const renderCloseButton = () => {
@@ -38,7 +37,7 @@ const NavBarBackAndCloseButton = ({closeButton = true}) => {
       <View style={styles.containerClose}>
         <FloatingCloseButton
           containerStyle={{position: 'relative'}}
-          imageStyle={[imageStyle]}
+          imageStyle={[imageStyle ? imageStyle : styles.imageClose]}
           onPress={() => {
             Routing.pop()
             Routing.pop()

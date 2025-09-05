@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 
 // Components
 import { AsyncImage, Loading } from '../../../components';
@@ -168,6 +168,14 @@ const renderConfigurableOptions = props => {
           ]}
           buttonStyle={Buttons.buttonWhitePrimaryBorder}
           textStyle={[Buttons.buttonText, Texts.textColorPrimary]}
+          titleStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
           color={Color.primary}
           loading={loading}
           onPress={onPressModify}
@@ -274,7 +282,7 @@ const renderQuantity = props => {
     return null;
   }
 
-  if (isRecipe) {
+  if (state.isOpen) {
     return (
       <View style={styles.containerProductQuantity}>
         {/* Value */}

@@ -4,7 +4,7 @@ import { strings } from '../../../resources/locales/i18n';
 import { TitleMyAccount } from '../../../components';
 import { Buttons, Style, Texts } from '../../../resources/styles';
 import Color from '../../../resources/values/Color';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { connect } from 'react-redux';
 import {
   apiDelCustomerAccount,
@@ -42,6 +42,14 @@ class DeleteAccountContainer extends Component {
           textStyle={[Buttons.buttonText, Texts.textColorRed]}
           color={Color.red}
           loading={isLoading}
+          titleStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
           onPress={!isLoading ? () => this._apiDelCustomerAccount() : null}
         />
       </View>

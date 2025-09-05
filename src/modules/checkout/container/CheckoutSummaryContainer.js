@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { FlatList, Keyboard, Text, View } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { connect } from 'react-redux';
 
 // Actions

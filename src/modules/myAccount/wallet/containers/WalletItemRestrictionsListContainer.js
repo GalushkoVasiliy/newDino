@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import { FlatList, StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { connect } from 'react-redux';
 
@@ -57,8 +58,12 @@ class WalletItemRestrictionsListContainer extends Component {
           title={!isLoadingPostRemoveProducts ? strings('wallet.removeProducts') : ''}
           containerViewStyle={[Buttons.containerButtonAllWidth, styles.containerApplyButton]}
           buttonStyle={Buttons.buttonPrimary}
-          textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+          titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
           color={Color.white}
+          loadingStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
           loading={isLoadingPostRemoveProducts}
           onPress={!isLoadingPostRemoveProducts ? () => this._apiPostRemoveProducts() : null}
         />

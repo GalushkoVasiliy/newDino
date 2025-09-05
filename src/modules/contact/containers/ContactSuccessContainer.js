@@ -7,7 +7,7 @@ import {localAssets} from 'resources/assets/assets';
 import {strings} from 'resources/locales/i18n';
 import {Buttons, Style, Texts} from 'resources/styles';
 import Routing from 'Routing';
-
+import Color from 'resources/values/Color';
 
 class ContactSuccessContainer extends Component {
 
@@ -36,7 +36,7 @@ class ContactSuccessContainer extends Component {
             title={strings('button.continueShopping')}
             containerViewStyle={ [Buttons.containerButtonAllWidth, { marginTop: Style.PADDING }]}
             buttonStyle={Buttons.buttonWhitePrimaryBorder}
-            textStyle={ [Buttons.buttonText, Texts.textColorPrimary, styles.textButton] }
+            titleStyle={ [Buttons.buttonText, Texts.textColorPrimary, styles.textButton] }
             onPress={() => this._onPressContinueShopping()}
           />
         </View>
@@ -56,7 +56,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: Style.PADDING
+    padding: Style.PADDING,
+    backgroundColor: Color.white
   },
   containerImage: {
     flex: 0.25,

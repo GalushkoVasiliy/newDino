@@ -1,6 +1,6 @@
 import React from 'react';
 import { Keyboard, Text, TouchableOpacity, View } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import validationPhone from 'phone';
 
 // Components
@@ -288,6 +288,14 @@ const renderUpdateButton = (isLoading, onSubmit, title) => {
       textStyle={[Buttons.buttonText, Texts.textColorWhite]}
       color={Color.white}
       loading={isLoading}
+      titleStyle={{
+        textAlign: 'center',
+        width: '100%',
+      }}
+      loadingStyle={{
+        width: '100%',
+        textAlign: 'center',
+      }}
       onPress={!isLoading ? onSubmit : null}
     />
   );

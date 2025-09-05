@@ -6,7 +6,8 @@ import {
   Image,
   TouchableOpacity,
 } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import { Buttons, Texts } from '../../../resources/styles/index';
 import Color from '../../../resources/values/Color';
 import { strings } from '../../../resources/locales/i18n';
@@ -41,7 +42,7 @@ const ElementResultOfTheSearch = (props) => {
       <View style={styles.containerButtom}>
         <Button
           title={strings('button.add')}
-          textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+          titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
           buttonStyle={[Buttons.buttonBlack, styles.allHeight, styles.buttom ]}
           onPress={onPressAddCart}
           containerViewStyle={Buttons.containerButtonAllWidth}

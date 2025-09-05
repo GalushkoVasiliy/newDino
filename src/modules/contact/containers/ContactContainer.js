@@ -41,6 +41,7 @@ class ContactContainer extends Component {
   render() {
     return(
       <KeyboardAwareScrollView
+        style={styles.container}
         extraScrollHeight={ Style.PADDING }
         keyboardShouldPersistTaps={'handled'}
       >
@@ -161,7 +162,8 @@ class ContactContainer extends Component {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: Color.white
   },
   containerCustomerSupport: {
     flexDirection: 'row',

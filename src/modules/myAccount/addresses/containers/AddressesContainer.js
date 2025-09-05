@@ -8,8 +8,7 @@ import {
   TouchableOpacity
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
-
+import { Button } from '@rneui/themed';
 // Actions
 import {apiGetAddresses} from '../actions/AddressesActions'
 import {
@@ -133,7 +132,7 @@ class AddressesContainer extends Component {
         title={strings('button.newAddress')}
         containerViewStyle={Buttons.containerButtonAllWidth}
         buttonStyle={ [Buttons.buttonPrimary, styles.buttonSubmit] }
-        textStyle={ [Buttons.buttonText, Texts.textColorWhite] }
+        titleStyle={ [Buttons.buttonText, Texts.textColorWhite] }
         color={Color.white}
         onPress={ () => this._onPressNewAddress() }
       />

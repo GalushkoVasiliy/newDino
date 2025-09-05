@@ -140,10 +140,6 @@ class ProductsFiltersContainer extends Component {
       showButton = getFilterIsActive(data);
     }
 
-    console.log('option', option)
-    console.log('list of filters', list)
-
-
     return (
       <View style={styles.containerMain}>
         <TouchableOpacity

@@ -4,8 +4,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import { Button } from 'react-native-elements';
-
+import { Button } from '@rneui/themed';
 // Resources
 import { Buttons, Style, Texts } from '../../../../resources/styles';
 import Color from '../../../../resources/values/Color';
@@ -22,7 +21,7 @@ const ApplyCardAmountSection = ({ appliedCardsWithRestrictions, onPressButton, t
         title={strings('button.goToMyCards')}
         containerViewStyle={[Buttons.containerButtonAllWidth, styles.containerButton]}
         buttonStyle={[Buttons.buttonWhitePrimaryBorder, { marginTop: 0 }]}
-        textStyle={[Buttons.buttonText, Texts.textColorPrimary, textButtonStyle]}
+        titleStyle={[Buttons.buttonText, Texts.textColorPrimary, textButtonStyle]}
         color={Color.white}
         onPress={onPressButton}
       />

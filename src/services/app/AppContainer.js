@@ -11,7 +11,8 @@ import {
 } from 'react-native';
 
 import {connect} from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import Config from 'react-native-config';
 import DeviceInfo from 'react-native-device-info';
 import NetInfo from '@react-native-community/netinfo';
@@ -906,9 +907,13 @@ class AppContainer extends Component {
         title={!isLoading ? strings('button.retry').toUpperCase() : ''}
         containerViewStyle={Buttons.containerButtonAllWidth}
         buttonStyle={Buttons.buttonWhite}
-        textStyle={Buttons.buttonText}
+        titleStyle={Buttons.buttonText}
         color={Color.primary}
         loading={isLoading}
+        loadingStyle={{
+          width: '100%',
+          textAlign: 'center',
+        }}
         // disabled={isLoading}
         // disabledStyle={[Buttons.indicator, styles.button]}
         onPress={() => (!isLoading ? this._onPressRetry() : null)}
@@ -925,11 +930,10 @@ class AppContainer extends Component {
     //const platform = (Platform.OS === 'ios') ? "App Store" : "Play Store";
     return (
       <Button
-        //title={ strings('button.goToStore', { store: platform }).toUpperCase() }
         title={strings('button.download')}
         containerViewStyle={Buttons.containerButtonAllWidth}
         buttonStyle={Buttons.buttonWhite}
-        textStyle={Buttons.buttonText}
+        titleStyle={Buttons.buttonText}
         color={Color.primary}
         onPress={() => this._onPressUpdate()}
       />

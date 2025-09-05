@@ -65,6 +65,7 @@ const TextInputLayoutPickerItem = (props) => {
             {
               borderColor: hasError ? Color.redError : colorBorderLine ? colorBorderLine : Color.grayInputBorder,
               borderBottomColor: hasError ? Color.redError : colorBorderLine ? colorBorderLine : Color.grayInputBorder,
+              height: 75
             }
           ]
         }>

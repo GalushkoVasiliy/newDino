@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import { StyleSheet, Text, View, FlatList, Platform, TouchableOpacity, Image } from 'react-native';
 
 // Resources
@@ -22,7 +23,7 @@ class WalletAddCardSuccessContainer extends Component {
           title={strings('wallet.goToMyCards')}
           containerViewStyle={[Buttons.containerButtonAllWidth, styles.containerButton]}
           buttonStyle={Buttons.buttonPrimary}
-          textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+          titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
           color={Color.white}
           onPress={() => this._handleViewChange()}
         />

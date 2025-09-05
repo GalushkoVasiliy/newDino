@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { FlatList, StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { connect } from 'react-redux';
 
@@ -60,6 +60,14 @@ class WalletItemRestrictionsListContainer extends Component {
           textStyle={[Buttons.buttonText, Texts.textColorWhite]}
           color={Color.white}
           loading={isLoadingPostRemoveProducts}
+          titleStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
           onPress={!isLoadingPostRemoveProducts ? () => this._apiPostRemoveProducts() : null}
         />
         <TouchableOpacity style={[styles.cancelButton]} onPress={() => this._goBack()}>

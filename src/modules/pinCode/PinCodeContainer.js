@@ -16,7 +16,8 @@ import Color from '../../resources/values/Color';
 import { FloatingCloseButton } from '../../components';
 import { TextInputSimple } from '../../components/TextInputSimple';
 import { strings } from '../../resources/locales/i18n';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import {
   apiPostCustomerCodeResend,
   clearDataPinCode,
@@ -277,6 +278,10 @@ class PinCodeContainer extends Component {
           titleStyle={[Buttons.buttonText, Texts.textColorWhite, {width: '100%', textAlign: 'center'}]}
           color={Color.white}
           loading={isLoading}
+          loadingStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
           onPress={!isLoading ? () => this._onPressButton() : null}
           disabledStyle={[
             Buttons.buttonPrimary,

@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 
 // Action
 import {
@@ -259,18 +259,26 @@ class CartContainer extends Component {
               ? ''
               : strings('button.makeAnOrder')
           }
-          containerViewStyle={Buttons.containerButtonAllWidth}
+          containerViewStyle={[Buttons.containerButtonAllWidth, { width: '100%' }]}
           buttonStyle={[
             Buttons.buttonPrimary,
-            { marginTop: 0, marginBottom: 0, backgroundColor: backgroundColor, alignItems: 'center' },
+            { marginTop: 0, marginBottom: 0, backgroundColor: backgroundColor, alignItems: 'center', width: '100%', },
           ]}
           textStyle={[
             styles.buttonText,
             blackFridayStore ? Texts.textColorBlack : Texts.textColorWhite,
+            {
+              textAlign: 'center',
+              width: '100%',
+            }
           ]}
           titleStyle={{
             textAlign: 'center',
             width: '100%',
+          }}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
           }}
           color={blackFridayStore ? Color.black : Color.white}
           loading={

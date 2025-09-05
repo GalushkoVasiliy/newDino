@@ -21,7 +21,7 @@ import { strings } from '../../../resources/locales/i18n';
 import { Buttons, Forms, Style, Texts } from '../../../resources/styles';
 import Color from '../../../resources/values/Color';
 import { TextInputSimple } from '../../../components/TextInputSimple';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { apiPostLoginEmail, apiPostLoginSms } from '../actions/LoginActions';
 import moment from 'moment';
 import {
@@ -139,6 +139,14 @@ class RememberPasswordMessageContainer extends Component {
           textStyle={[Buttons.buttonText, Texts.textColorWhite]}
           color={Color.white}
           loading={isLoadingPostLoginEmail}
+          titleStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
           onPress={!isLoadingPostLoginEmail ? this._apiPostLoginEmail : null}
         />
       </View>

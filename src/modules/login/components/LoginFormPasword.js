@@ -7,7 +7,7 @@ import {
   Image,
   View,
 } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 // Components
 import { CheckBoxItem, Link, Loading } from '../../../components/index';
 
@@ -241,7 +241,7 @@ const LoginForm = props => {
               { marginTop: Style.PADDING_LESS5 },
             ]}
             buttonStyle={Buttons.buttonWhitePrimaryBorder}
-            textStyle={[Buttons.buttonText, Texts.textColorPrimary]}
+            titleStyle={[Buttons.buttonText, Texts.textColorPrimary]}
             color={Color.primary}
             onPress={onSubmitFingerPrint}
             disabled={isLoading}

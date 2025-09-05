@@ -5,8 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Button } from 'react-native-elements';
-
+import { Button } from '@rneui/themed';
 // Components
 import { AsyncImage } from '../../../components/AsyncImage';
 
@@ -80,10 +79,14 @@ const ElementDoNotForget = (props) => {
               {/* Quantity and Product decrease/increase */}
               <View style={styles.containerProductQuantityAndControl}>
                 <Button
+                  loadingStyle={{
+                    width: '100%',
+                    textAlign: 'center',
+                  }}
                   title={strings('button.add')}
                   containerViewStyle={[Buttons.containerButtonAllWidth, ]}
                   buttonStyle={[ Buttons.buttonWhitePrimaryBorder, { height: 45, width: '100%' }]}
-                  textStyle={ [Buttons.buttonText, Texts.textColorPrimary] }
+                  titleStyle={ [Buttons.buttonText, Texts.textColorPrimary] }
                   color={Color.white}
                   onPress={ onPressDetails }
                 />

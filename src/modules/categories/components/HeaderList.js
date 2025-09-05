@@ -5,6 +5,7 @@ import { Image, Text, TouchableOpacity, StyleSheet, View } from 'react-native';
 import { getAsset } from '@assets/assets';
 import { Style, Texts } from '../../../resources/styles';
 import Color from '../../../resources/values/Color';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 class HeaderList extends Component {
   state = {
@@ -23,14 +24,14 @@ class HeaderList extends Component {
     } = this.props;
 
     let renderImageArrow = showElements
-      ? this.state.assets['arrow-up']
-      : this.state.assets['arrow-down'];
+      ? 'arrow-up'
+      : 'arrow-down';
 
     if (imageArrowRight) {
       renderImageArrow = this.state.assets['arrow-right'];
     }
     return (
-      <TouchableOpacity style={styles.container} onPress={onPress}>
+      <TouchableOpacity activeOpacity={1} style={styles.container} onPress={onPress}>
         <View style={styles.iconContainer}>
           {icon}
           {image !== undefined ? (
@@ -46,11 +47,7 @@ class HeaderList extends Component {
 
         <Text style={[Texts.title, styles.textTitle]}>{title}</Text>
         {title && hasRightArrow ? (
-          <Image
-            style={styles.imageArrow}
-            source={renderImageArrow}
-            resizeMode={'center'}
-          />
+          <SimpleLineIcons name={renderImageArrow} color={Color.gray} size={14} />
         ) : (
           <View />
         )}

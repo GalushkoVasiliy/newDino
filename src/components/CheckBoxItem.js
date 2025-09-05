@@ -1,13 +1,8 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { CheckBox } from '@rneui/themed';
-
-
-// Resources
-
 import { Forms, SizeType, Texts } from '../resources/styles';
 import Color from '../resources/values/Color';
-import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const CheckBoxItem = props => {
   const {
@@ -46,17 +41,6 @@ const CheckBoxItem = props => {
     <TouchableOpacity style={{ width: '100%' }} onPress={onPress}>
       {renderCheckBoxError(hasError, elementError)}
       <View style={[Forms.checkBoxContainer, containerStyle]}>
-        {/* <CheckBox 
-          containerStyle={[Forms.checkBox, containerStyleCheckBox]}
-          checkedColor={checkedColor}
-          uncheckedColor={uncheckedColor}
-          // checkedIcon={checkedIcon}
-          // uncheckedIcon={uncheckedIcon}
-          size={size}
-          checked={value}
-          disabled={disabled}
-          onPress={onPress}
-        /> */}
         <CheckBox 
           containerStyle={[Forms.checkBox, containerStyleCheckBox]}
           center

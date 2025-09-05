@@ -8,12 +8,12 @@ import {
 } from 'react-native';
 import { Style, Texts } from '../../../resources/styles/index';
 import Color from '../../../resources/values/Color';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const ElementOptionsCategories = (props) => {
   const {
     onPress,
     title,
-    image,
     itemIsSelect,
   } = props;
 
@@ -22,11 +22,7 @@ const ElementOptionsCategories = (props) => {
       <View style={styles.containerImage}>
         {
           itemIsSelect === true ?
-            <Image
-              source={ image }
-              resizeMode={'contain'}
-              style={styles.image}
-            />
+            <SimpleLineIcons name={'arrow-right'} color={Color.primaryText} size={15} />
           :
             <View style={styles.containerClear}/>
         }

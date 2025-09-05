@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { StyleSheet, Text, View, FlatList, Platform } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import { connect } from 'react-redux';
 
 // Actions
@@ -61,7 +62,7 @@ class WalletCardListContainer extends Component {
         title={strings('button.addCard')}
         containerViewStyle={[Buttons.containerButtonAllWidth, styles.containerButton]}
         buttonStyle={Buttons.buttonPrimary}
-        textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+        titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
         color={Color.white}
         onPress={this._onPressCardAdd}
       />

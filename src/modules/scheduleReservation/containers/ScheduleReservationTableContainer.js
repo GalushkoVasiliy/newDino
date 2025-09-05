@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import { StyleSheet, View, Text, ScrollView } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 
 // Actions
 import {
@@ -119,7 +120,7 @@ class ScheduleReservationTableContainer extends Component {
             { marginTop: Style.PADDING, marginBottom: Style.PADDING },
           ]}
           buttonStyle={Buttons.buttonPrimary}
-          textStyle={Buttons.buttonText}
+          titleStyle={Buttons.buttonText}
           onPress={() => this._changeScene()}
         />
         <DinoSpacer size={0.5} border borderSize={2} />

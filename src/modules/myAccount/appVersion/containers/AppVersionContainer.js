@@ -7,6 +7,7 @@ import Config from 'react-native-config';
 import { getInfoMobile } from 'services/api/API';
 import { strings } from 'resources/locales/i18n';
 import { Texts } from 'resources/styles';
+import Color from 'resources/values/Color';
 
 class AppVersionContainer extends Component {
   render() {
@@ -65,6 +66,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
+    backgroundColor: Color.white,
   },
   item: {
     display: 'flex',

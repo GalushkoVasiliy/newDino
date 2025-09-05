@@ -7,7 +7,8 @@ import {
   Text,
   View,
 } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 // Components
 import { TextInputLayoutItem } from 'components';
 
@@ -52,9 +53,16 @@ const RequestInvoiceDniForm = props => {
               { paddingTop: 10 },
             ]}
             buttonStyle={Buttons.buttonPrimary}
-            textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+            textStyle={[Buttons.buttonText, Texts.textColorWhite, {
+              textAlign: 'center',
+              width: '100%',
+            }]}
             color={Color.white}
             loading={loading}
+            loadingStyle={{
+              textAlign: 'center',
+              width: '100%',
+            }}
             onPress={!loading ? onSubmit : null}
           />
         </View>

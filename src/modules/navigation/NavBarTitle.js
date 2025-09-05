@@ -19,13 +19,13 @@ import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 
 class NavBarTitle extends Component {
-
   state = {
     assets: getAsset()
   };
 
   render() {
     const { title, onPress } = this.props;
+    console.log(this.props, 'title ===================1')
     return (
       <SafeAreaView style={styles.containerSafeArea}>
         <View style={styles.container}>

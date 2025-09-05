@@ -9,7 +9,8 @@ import {
   Linking,
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 
 // Actions
 import {
@@ -778,8 +779,12 @@ class ProductsListContainer extends Component {
       <Button
         title={!isLoading ? strings('button.seeAllResults') : ''}
         buttonStyle={[Buttons.buttonWhitePrimaryBorder]}
-        textStyle={[Buttons.buttonText, Texts.textColorPrimary]}
+        titleStyle={[Buttons.buttonText, Texts.textColorPrimary]}
         color={Color.primary}
+        loadingStyle={{
+          textAlign: 'center',
+          width: '100%',
+        }}
         loading={isLoading}
         onPress={!isLoading ? () => this._apiGetSearchMoreResult() : null}
       />

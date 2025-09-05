@@ -156,6 +156,8 @@ class NewsContainer extends Component {
 
   _renderFilter = () => {
     const { dataNewsFilter } = this.props;
+
+    console.log(dataNewsFilter, this.props, 'dataNewsFilter ===================1')
     const categoriesIsActive = getFilterIsActive(dataNewsFilter);
 
     return(
@@ -228,6 +230,7 @@ const itemSize = Style.DEVICE_WIDTH / 1.2;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Color.white,
   },
   containerDate: {
     flexDirection: 'row',

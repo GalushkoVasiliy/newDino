@@ -1,12 +1,11 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import {
   Keyboard,
-  KeyboardAvoidingView,
   StyleSheet,
   Text,
   View
 } from 'react-native';
-import {Button, FormInput} from 'react-native-elements';
+import {Button, Input} from 'react-native-elements';
 // Components
 import {
   CheckBoxItem,
@@ -23,7 +22,28 @@ import {strings} from '../../../resources/locales/i18n';
 // Types
 import {LinkLegalSeparator} from 'services/app/AppTypes';
 
+// Default translation object
+const DEFAULT_TRANSLATION = {
+  labelStep1: 'Step 1',
+  labelStep2: 'Step 2', 
+  labelStep3: 'Step 3',
+  namePlaceholder: 'Name',
+  surnamePlaceholder: 'Surname',
+  emailPlaceholder: 'Email',
+  phonePlaceholder: 'Phone',
+  messagePlaceholder: 'Message',
+  checkBoxTermsLabel1: 'Terms',
+  checkBoxTermsLabel2: 'Conditions',
+  sendButton: 'Send'
+};
+
 const ContactForm = (props) => {
+  // Refs for input focus management
+  const nameRef = useRef(null);
+  const surnameRef = useRef(null);
+  const emailRef = useRef(null);
+  const phoneRef = useRef(null);
+  const messageRef = useRef(null);
 
   const {
     nameValue, surnameValue, emailValue, phoneValue, messageValue, optionValue, optionValue2, optionData, optionData2, checkBoxTerms,
@@ -52,7 +72,7 @@ const ContactForm = (props) => {
 
         {/* Name */}
         <TextInputLayoutItem
-          reference={(input) => this.name = input}
+          reference={(input) => nameRef.current = input}
           placeholder={strings('placeholder.name')}
           value={nameValue}
           field={'name'}
@@ -60,13 +80,13 @@ const ContactForm = (props) => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.name) ? this.name.focus() : {}}
-          onSubmitting={() => (this.surname) ? this.surname.focus() : {}}
+          onPressCurrent={() => nameRef.current?.focus()}
+          onSubmitting={() => surnameRef.current?.focus()}
         />
 
         {/* Surname */}
         <TextInputLayoutItem
-          reference={(input) => this.surname = input}
+          reference={(input) => surnameRef.current = input}
           placeholder={strings('placeholder.surname')}
           value={surnameValue}
           field={'surname'}
@@ -74,13 +94,13 @@ const ContactForm = (props) => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.surname) ? this.surname.focus() : {}}
-          onSubmitting={() => (this.email) ? this.email.focus() : {}}
+          onPressCurrent={() => surnameRef.current?.focus()}
+          onSubmitting={() => emailRef.current?.focus()}
         />
 
         {/* Email */}
         <TextInputLayoutItem
-          reference={(input) => this.email = input}
+          reference={(input) => emailRef.current = input}
           placeholder={strings('placeholder.email')}
           value={emailValue}
           field={'email'}
@@ -88,13 +108,13 @@ const ContactForm = (props) => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.email) ? this.email.focus() : {}}
-          onSubmitting={() => (this.phone) ? this.phone.focus() : {}}
+          onPressCurrent={() => emailRef.current?.focus()}
+          onSubmitting={() => phoneRef.current?.focus()}
         />
 
         {/* Phone */}
         <TextInputLayoutItem
-          reference={(input) => this.phone = input}
+          reference={(input) => phoneRef.current = input}
           placeholder={strings('placeholder.phone')}
           value={phoneValue}
           field={'phone'}
@@ -103,8 +123,8 @@ const ContactForm = (props) => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.phone) ? this.phone.focus() : {}}
-          onSubmitting={() => (this.message) ? this.message.focus() : {}}
+          onPressCurrent={() => phoneRef.current?.focus()}
+          onSubmitting={() => messageRef.current?.focus()}
         />
 
         {/* Step 2 */}
@@ -152,9 +172,9 @@ const ContactForm = (props) => {
 
         {/* Message */}
         {renderInputLayoutError(hasError, elementError)}
-        <FormInput
-          ref={(input) => this.message = input}
-          placeholder={strings('placeholder.name')}
+        <Input
+          ref={(input) => messageRef.current = input}
+          placeholder={strings('placeholder.message')}
           containerStyle={[
             Forms.input,
             Forms.inputArea,
@@ -296,7 +316,7 @@ const renderSendButton = (isLoading, onPress, title) => {
       title={!isLoading ? title : ''}
       containerViewStyle={ [Buttons.containerButtonAllWidth, { marginTop: Style.PADDING }]}
       buttonStyle={ [Buttons.buttonPrimary] }
-      textStyle={ [Buttons.buttonText, Texts.textColorWhite] }
+      titleStyle={ [Buttons.buttonText, Texts.textColorWhite, {width: '100%'}] }
       color={Color.white}
       loading={isLoading}
       onPress={!isLoading ? onPress : null}

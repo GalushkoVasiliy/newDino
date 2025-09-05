@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import {
   StyleSheet,
   Text,
@@ -77,6 +77,14 @@ class CouponsAddCouponDataContainer extends Component {
           Buttons.containerButtonAllWidth,
           styles.containerButton,
         ]}
+        titleStyle={{
+          textAlign: 'center',
+          width: '100%',
+        }}
+        loadingStyle={{
+          width: '100%',
+          textAlign: 'center',
+        }}
         buttonStyle={Buttons.buttonPrimary}
         textStyle={[Buttons.buttonText, Texts.textColorWhite]}
         color={Color.white}

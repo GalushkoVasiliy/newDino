@@ -9,8 +9,7 @@ import {
   View,
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
-
+import { Button } from '@rneui/themed';
 // Actions
 import {
   setCheckoutStep,
@@ -120,6 +119,10 @@ class CheckoutOrderStateContainer extends Component {
           color={Color.primary}
           loading={isLoading}
           onPress={!isLoading ? () => onPress() : null}
+          loadingStyle={{
+            width: '100%',
+            textAlign: 'center',
+          }}
         />
         <Button
           title={strings('button.continueShopping')}

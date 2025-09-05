@@ -9,7 +9,8 @@ import {
   View,
 } from 'react-native';
 import { connect } from 'react-redux';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import { checkNotifications, openSettings } from 'react-native-permissions';
 
 // Actions
@@ -183,6 +184,14 @@ class NotificationsContainer extends Component {
             textStyle={[Buttons.buttonText, Texts.textColorWhite]}
             color={Color.white}
             loading={isLoading}
+            titleStyle={{
+              textAlign: 'center',
+              width: '100%',
+            }}
+            loadingStyle={{
+              width: '100%',
+              textAlign: 'center',
+          }}
             onPress={!isLoading ? () => this._apiPutCustomerExtraInfo() : null}
             // disabled={ isLoading }
           />

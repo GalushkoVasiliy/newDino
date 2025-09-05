@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
 import { StyleSheet, Text, View, Image } from 'react-native';
 
 // Resources
@@ -28,9 +28,10 @@ class CouponsAddCouponSuccessContainer extends Component {
             styles.containerButton,
           ]}
           buttonStyle={Buttons.buttonPrimary}
-          textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+          titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
           color={Color.white}
           onPress={() => this._handleViewChange()}
+
         />
       </View>
     );

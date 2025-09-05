@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 
 // Resources
 import { strings } from 'resources/locales/i18n';
@@ -40,7 +41,7 @@ class RequestInvoiceResultContainer extends Component {
               Forms.width15,
             ]}
             buttonStyle={[Buttons.buttonPrimary, styles.button]}
-            textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+            titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
             color={Color.white}
             onPress={this._onPressButton}
           />

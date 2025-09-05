@@ -63,7 +63,7 @@ class AddressContainer extends Component {
     const provinceData = getAddressFromArrayInputPicker(availableRegions);
 
     return (
-      <SafeAreaView style={{flex:1}}>
+      <SafeAreaView style={{flex:1, backgroundColor: Color.white}}>
       <View style={styles.container}>
 
         {routeName === Routing.addressRegister ?<TouchableOpacity onPress={() => Routing.route(Routing.drawer, {type: 'reset'})} style={{

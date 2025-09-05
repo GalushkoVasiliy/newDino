@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Button } from 'react-native-elements';
+import { Button } from '@rneui/themed';
+
 import { StyleSheet, Text, View, ScrollView } from 'react-native';
 import { connect } from 'react-redux';
 
@@ -68,6 +69,10 @@ class WalletAddCardDataContainer extends Component {
         textStyle={[Buttons.buttonText, Texts.textColorWhite]}
         color={Color.white}
         loading={isLoadingPostAssignCard}
+        loadingStyle={{
+          textAlign: 'center',
+          width: '100%',
+        }}
         onPress={!isLoadingPostAssignCard ? () => this._onPressCardAdd() : null}
       />
     )

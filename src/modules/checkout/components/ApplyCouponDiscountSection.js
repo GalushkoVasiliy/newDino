@@ -1,7 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Button } from 'react-native-elements';
-
+import { Button } from '@rneui/themed';
 // Resources
 import { Buttons, Style, Texts } from '../../../resources/styles';
 import Color from '../../../resources/values/Color';
@@ -20,6 +19,10 @@ const ApplyCouponDiscountSection = ({
         onPressButton={onPressButton}
       />
       <Button
+        loadingStyle={{
+          width: '100%',
+          textAlign: 'center',
+        }}
         title={strings('coupon.addCoupon')}
         containerViewStyle={[
           Buttons.containerButtonAllWidth,

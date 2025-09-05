@@ -11,7 +11,7 @@ import {localAssets} from '@assets/assets';
 import {Buttons, Style, Texts} from '../../../resources/styles';
 import {strings} from '../../../resources/locales/i18n';
 import Color from '../../../resources/values/Color';
-
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const ButtonFilterCategories = (props) => {
   const {
@@ -46,11 +46,7 @@ const ButtonFilterCategories = (props) => {
 
                 <View style={styles.containerImage}>
                   <View>
-                    <Image
-                      source={image}
-                      style={[styles.image, {tintColor: categoriesIsActive ? Color.white : Color.primary}, ]}
-                      resizeMode={'contain'}
-                    />
+                    <SimpleLineIcons name={'arrow-down'} color={categoriesIsActive ? Color.white : Color.primary} size={14} />
                   </View>
                 </View>
               </TouchableOpacity>
