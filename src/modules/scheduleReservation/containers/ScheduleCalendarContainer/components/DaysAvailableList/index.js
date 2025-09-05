@@ -1,10 +1,10 @@
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, View } from 'react-native';
 import {
   getFindElement,
   getHeaderCalendar,
 } from '../../../../ManagerScheduleReservation';
-import { DayItem } from './DayItem';
+import DayItem from './DayItem';
 
 export const DaysAvailableList = props => {
   const { dataSchedule, selectDay, blackFridayStore, onPressDay } = props;
@@ -17,8 +17,10 @@ export const DaysAvailableList = props => {
 
   return (
     <FlatList
+      columnWrapperStyle={{ gap: 10 }}
       data={daysSchedule}
-      numColumns={6}
+      numColumns={5}
+      ItemSeparatorComponent={() => <View style={{ height: 10 }} />}
       keyExtractor={(item, index) => index.toString()}
       renderItem={({ item, index }) => (
         <DayItem

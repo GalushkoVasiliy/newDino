@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
-import {Animated, FlatList, Keyboard, StyleSheet, View} from 'react-native';
+import {Animated, FlatList, Keyboard, StyleSheet, View, TextInput, Image, TouchableOpacity} from 'react-native';
 import {connect} from 'react-redux';
-import {SearchBar, Button} from 'react-native-elements';
+import {SearchBar, Button, Text} from 'react-native-elements';
 
 // Actions
 import {apiGetSearch, clearDataSearch} from 'modules/search/SearchActions';
@@ -27,6 +27,8 @@ import {Buttons, Style, Texts } from 'resources/styles/index';
 import {Search} from 'resources/styles/Forms';
 import Color from 'resources/values/Color';
 import Routing from 'Routing';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
+import QRIcon from 'resources/assets/icons/svg/qr';
 
 
 class SearchContainer extends Component {
@@ -59,7 +61,7 @@ class SearchContainer extends Component {
     return (
       <View style={styles.container}>
         {this.renderSearchBar()}
-        {/*{this.renderSearchRecommended()}*/}
+        {this.renderSearchRecommended()}
         {this.renderResult()}
       </View>
     );
@@ -81,6 +83,8 @@ class SearchContainer extends Component {
 
   renderResult() {
     const { dataProducts, imagesBaseHost, imagesPaths, isLoading } = this.props;
+
+    console.log('this.props =====================>', this.props);
     
     // Debug logging
     console.log('=== renderResult DEBUG ===');
@@ -109,21 +113,62 @@ class SearchContainer extends Component {
 
   renderSearchBar() {
     return (
-      <SearchBar
-        round
-        lightTheme
-        textInputRef='search'
-        returnKeyType='search'
-        icon={{name:'search', style: Search.iconSearch, size:50 }}
-        clearIcon={{style: Search.iconDelete, size: 50}}
-        containerStyle={Search.containerSearch}
-        inputStyle={Search.inputSearch}
-        value={this.state.search}
-        onChangeText={(textInput) => this.setState({ search: textInput })}
-        onClear={() => this.setState({ search: '' })}
-        onSubmitEditing = {() => this._apiGetSearch()}
-        placeholder={strings('title.search')}
-      />
+      <View>
+        <View style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          height: 60,
+          borderBottomWidth: 1,
+          borderColor: Color.grayInputBorder,
+          paddingHorizontal: 15
+        }}>
+          <View>
+          <SimpleLineIcons name={'magnifier'} color={Color.second} size={25} />
+          </View>
+          <View style={{flex: 1}}>
+            <TextInput
+              value={this.state.search}
+              onChangeText={(textInput) => this.setState({ search: textInput })}
+              onSubmitEditing = {() => this._apiGetSearch()}
+              placeholder={strings('title.search')}
+              textInputRef='search'
+              style={{
+                flex: 1,
+                padding: 10
+              }}
+              returnKeyType='search'
+            />
+          </View>
+          <TouchableOpacity onPress={() => this.setState({ search: '' })}>
+            <SimpleLineIcons name={'close'} color={Color.second} size={25} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={{
+              borderLeftWidth: 1,
+              paddingLeft: 15,
+              height: 25,
+              overflow: 'hidden',
+              marginLeft: 20
+            }}
+            onPress={() => Routing.route('Scan', { isProduct: true })}>
+            <View style={{backgroundColor: Color.primary, height: 30, width: 30}} />
+            <Image
+              style={{
+                width: 30,
+                height: 32,
+                position: 'absolute',
+                top: -4,
+                left: 15,
+                right: 0,
+                bottom: 0,
+                zIndex: 1
+              }}
+              source={require('../../../resources/assets/icons/ic_barcode.png')}
+              resizeMode={'cover'} />
+          </TouchableOpacity>
+        </View>
+      </View>
     );
   }
 
@@ -165,7 +210,7 @@ class SearchContainer extends Component {
     const { search } = this.state;
     
     // Debug logging
-    console.log('=== _apiGetSearch DEBUG ===');
+    console.log('=== _apiGetSearch DEBUG ===-==========');
     console.log('search term:', search);
     console.log('props:', this.props);
     
@@ -181,9 +226,7 @@ class SearchContainer extends Component {
     console.log('strings search.emptyList:', strings('search.emptyList'));
     
     return (
-      <NoData
-        textStyle={ [Texts.textNormal, Texts.alignCenter] }
-      >
+      <NoData textStyle={ [Texts.textNormal, Texts.alignCenter] }>
         {searchPerformed && strings('search.emptyList')}
       </NoData>
     );
@@ -252,6 +295,7 @@ class SearchContainer extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Color.white,
   },
   button: {
     borderLeftWidth: 0,
@@ -283,6 +327,12 @@ const mapStateToProps = ({ AppReducer, SearchReducer, UserReducer }) => {
   const { imagesBaseHost, imagesPaths, imagesResolutions } = AppReducer;
   const { dataCategories, dataProducts, dataSuggestions, isLoading, searchPerformed } = SearchReducer;
   const { storeCode } = UserReducer;
+  
+  console.log('=== SearchContainer mapStateToProps ===');
+  console.log('SearchReducer:', SearchReducer);
+  console.log('dataProducts:', dataProducts);
+  console.log('dataProducts.length:', dataProducts ? dataProducts.length : 'undefined');
+  
   return {
     imagesBaseHost, imagesPaths, imagesResolutions,
     dataCategories, dataProducts, dataSuggestions, isLoading, searchPerformed,

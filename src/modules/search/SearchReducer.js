@@ -23,6 +23,10 @@ export default (state = INITIAL_STATE, action) => {
       return { ...state, searchPerformed: true};
 
     case Types.GET_SEARCH_SUCCESS:
+      console.log('=== SearchReducer GET_SEARCH_SUCCESS ===');
+      console.log('action.payload:', action.payload);
+      console.log('action.payload.products:', action.payload.products);
+      console.log('action.payload.products.length:', action.payload.products ? action.payload.products.length : 'undefined');
       return {
         ...state,
         dataCategories: action.payload.categories,

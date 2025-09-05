@@ -7,7 +7,7 @@ import { Texts } from '../../../resources/styles/Texts';
 import { strings } from '../../../resources/locales/i18n';
 
 const ItemMyHome = props => {
-  const { title, onPress, image, isUrlImage = false, unreadAlerts } = props;
+  const { title, onPress, image, isUrlImage = false, unreadAlerts, icon } = props;
   const textBadge = unreadAlerts >= 100 ? '+99' : unreadAlerts;
 
   // If image is not loaded yet, show a placeholder
@@ -16,7 +16,11 @@ const ItemMyHome = props => {
       <View style={styles.container}>
         <TouchableOpacity style={styles.containerRow} onPress={onPress}>
           <View style={[styles.image, styles.imagePlaceholder]}>
-            <Text style={styles.placeholderText}>?</Text>
+            {icon ? (
+              <>{icon}</>
+            ) : (
+              <Text style={styles.placeholderText}>?</Text>
+            )}
           </View>
           {title === strings('title.myAlerts') && unreadAlerts !== 0 ? (
             <View style={styles.containerBadge}>
@@ -36,7 +40,7 @@ const ItemMyHome = props => {
       <TouchableOpacity style={styles.containerRow} onPress={onPress}>
         <Image
           style={[styles.image, !isUrlImage && styles.imageTint]}
-          source={isUrlImage ? { uri: image } : image}
+          source={isUrlImage ? { uri: (image?.includes('Instagram') || image?.includes('instagram')) ? 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEgAHARdAyoFX5KNeaV77fyRt-QN7D6ln8hQ&s' : image } : image}
           resizeMode={'contain'}
         />
         {title === strings('title.myAlerts') && unreadAlerts !== 0 ? (
@@ -101,7 +105,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   imagePlaceholder: {
-    backgroundColor: Color.gray,
     alignItems: 'center',
     justifyContent: 'center',
   },

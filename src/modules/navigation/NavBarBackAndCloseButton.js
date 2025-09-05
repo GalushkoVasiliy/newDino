@@ -17,23 +17,8 @@ import Color from '../../resources/values/Color';
 import {localAssets} from "../../resources/assets/assets";
 import Routing from "../../Routing";
 
-
-class NavBarBackAndCloseButton extends Component {
-
-  render() {
-    return (
-      <SafeAreaView style={styles.containerSafeArea}>
-        <View style={styles.container}>
-          {this.renderBackButton()}
-          <View style={styles.containerEmpty}/>
-          {this.renderCloseButton()}
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  renderBackButton() {
-    const {imageStyle} = this.props
+const NavBarBackAndCloseButton = ({closeButton = true}) => {
+  const renderBackButton = () => {
     return (
     <View style={styles.containerBack}>
       <FloatingCloseButton
@@ -47,7 +32,7 @@ class NavBarBackAndCloseButton extends Component {
 
   }
 
-  renderCloseButton() {
+  const renderCloseButton = () => {
     const {imageStyle} = this.props
     return (
       <View style={styles.containerClose}>
@@ -62,6 +47,17 @@ class NavBarBackAndCloseButton extends Component {
       </View>
     );
   }
+
+  return (
+    <SafeAreaView style={styles.containerSafeArea}>
+      <View style={styles.container}>
+        {renderBackButton()}
+        <View style={styles.containerEmpty}/>
+
+        {closeButton &&renderCloseButton()}
+      </View>
+    </SafeAreaView>
+  );
 }
 
 const height   = Style.NAV_BAR_HEIGHT;

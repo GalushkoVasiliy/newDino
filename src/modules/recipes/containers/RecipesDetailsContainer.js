@@ -40,6 +40,7 @@ import {
   quantityIncrease,
   quantityModifyConfigurable
 } from 'modules/recipes/RecipesActions';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 // Components
 import {AsyncImage, Breadcrumb, Loading, Step} from 'components';
@@ -142,7 +143,7 @@ class RecipesDetailsContainer extends Component {
     }
 
     return (
-      <ScrollView contentContainerStyle={styles.containerContent}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.containerContent}>
         {this.renderHeader()}
         {this.renderImage()}
         {this.renderDescription()}
@@ -225,46 +226,39 @@ class RecipesDetailsContainer extends Component {
             {
               time
                 ? <View style={styles.containerInformation}>
-                    <Image
+                    {/* <Image
                       style={styles.icon}
-                      source={this.state.assets.hourglass}
+                      source={this.state.assets.hourglass} 
                       resizeMode={'contain'}
-                    />
+                    /> */}
+                    <SimpleLineIcons name={'hourglass'} color={Color.primary} size={25} />
                     <Text style={[Texts.textNormal, Texts.textColorGray]}>
                       {strings('recipes.min', {min: time})}
                     </Text>
                   </View>
-                : <View/>
+                : <View />
             }
 
             {
               serves
                 ? <View style={styles.containerInformation}>
-                    <Image
-                      style={styles.icon}
-                      source={this.state.assets.people}
-                      resizeMode={'contain'}
-                    />
+                    <SimpleLineIcons name={'people'} color={Color.primary} size={25} />
                     <Text style={[Texts.textNormal, Texts.textColorGray]}>
                       {strings('recipes.people', {people: serves})}
                     </Text>
                   </View>
-                : <View/>
+                : <View />
             }
 
             {
               difficulty
                 ? <View style={styles.containerInformation}>
-                    <Image
-                      style={styles.icon}
-                      source={this.state.assets.fire}
-                      resizeMode={'contain'}
-                    />
+                    <SimpleLineIcons name={'fire'} color={Color.primary} size={25} />
                     <Text style={[Texts.textNormal, Texts.textColorGray]}>
                       {strings('recipes.difficulty', {quantity: difficulty})}
                     </Text>
                   </View>
-                : <View/>
+                : <View />
             }
           </View>
         : <View/>
@@ -506,6 +500,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    backgroundColor: Color.white,
   },
   containerContent: {
     paddingLeft: Style.PADDING_LESS8,
@@ -521,6 +516,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: Style.PADDING_LESS3,
     paddingBottom: Style.PADDING_LESS3,
+    gap: 10,
   },
   icon: {
     width: iconSize,

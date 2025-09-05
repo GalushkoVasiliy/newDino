@@ -13,8 +13,8 @@ import {
 } from 'react-native-elements';
 
 // Components
-import {TextInputLayoutItem, TextInputLayoutPickerItem} from '../../../components';
-
+import {TextInputLayoutItem} from '../../../components';
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 // Resources
 import { Buttons, Forms, Texts } from '../../../resources/styles/index';
 import Color from '../../../resources/values/Color';

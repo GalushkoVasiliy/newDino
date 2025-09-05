@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
-import Icon from 'react-native-vector-icons/SimpleLineIcons';
+// import Icon from 'react-native-vector-icons/SimpleLineIcons';
 import { StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-native';
 import { connect } from 'react-redux';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 // Actions
 import {clearWalletCardType, setWalletState} from "../WalletActions";
@@ -34,11 +35,11 @@ class WalletAddCardSelectContainer extends Component {
         <Text style={[Texts.textNormal, Texts.textColorBlack]}>{strings('wallet.chooseTheBestWay')}</Text>
         <View style={[styles.buttonGroup]}>
           <TouchableOpacity style={styles.button} onPress={this._onPressScan}>
-            <Icon color={Color.second} name={"camera"} size={40} />
+            <SimpleLineIcons color={Color.second} name={"camera"} size={40} />
             <Text style={[Buttons.buttonText, Texts.textColorSecond]}> {strings('wallet.takeAPicture')} </Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.button} onPress={() => this._handleViewChange(Routing.myAccountWalletAddCardData)}>
-            <Icon color={Color.second} name={"credit-card"} size={40} />
+            <SimpleLineIcons color={Color.second} name={"credit-card"} size={40} />
             <Text style={[Buttons.buttonText, Texts.textColorSecond]}> {strings('wallet.enterNumber')} </Text>
           </TouchableOpacity>
         </View>

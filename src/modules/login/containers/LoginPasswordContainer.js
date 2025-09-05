@@ -25,6 +25,7 @@ import { apiPostRememberPassword } from '../actions/RememberPasswordActions';
 import * as LoginManager from '../LoginManager';
 // import TouchID from 'react-native-touch-id';
 import { optionalConfigObject } from '../../categories/AtributeCategories';
+import Color from '../../../resources/values/Color';
 
 class LoginPasswordContainer extends Component {
   state = {
@@ -180,6 +181,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: Style.PADDING,
+    backgroundColor: Color.white,
   },
 });
 

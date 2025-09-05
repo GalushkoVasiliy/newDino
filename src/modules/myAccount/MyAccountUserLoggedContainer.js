@@ -52,6 +52,8 @@ import { DeliveryConditions } from '../../resources/assets/iconComponents';
 import { UserArrayTypes } from './utils/DrawerArrayTypes';
 import { getRGPDModalConfigTitle } from 'services/app/manager/AppManager';
 import { RESULTS } from 'react-native-permissions';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
+import { SimpleLineIconsArray } from 'resources/assets/assets';
 
 class MyAccountUserLoggedContainer extends Component {
   state = {
@@ -75,7 +77,6 @@ class MyAccountUserLoggedContainer extends Component {
 
   render() {
     const {
-      assets,
       showUserInformation,
       showCorporateInformation,
       showOnlinePurchaseInformation,
@@ -85,7 +86,6 @@ class MyAccountUserLoggedContainer extends Component {
  
     const { footerSocialMedia, sectionEcoDino, deliveryTopbarConfig } =
       this.props;
-
     const socialMediaArray = createSocialMediaPressableLink(footerSocialMedia);
 
     return (
@@ -94,7 +94,7 @@ class MyAccountUserLoggedContainer extends Component {
         <ScrollView>
           {/* User Data */}
           <HeaderList
-            image={assets.user}
+            icon={<SimpleLineIcons name="user" size={24} color={Color.gray} />}
             title={strings('placeholder.username')}
             showElements={showUserInformation}
             onPress={() => this._onPressTitle(OptionsDrawer.userInformation)}
@@ -147,7 +147,7 @@ class MyAccountUserLoggedContainer extends Component {
 
           {/* Our Stores */}
           <HeaderList
-            image={assets.home}
+            icon={<SimpleLineIcons name="home" size={24} color={Color.gray} />}
             title={strings('title.ourShops')}
             showElements={false}
             onPress={() => this._onPressTitle(OptionsDrawer.ourStores)}
@@ -156,7 +156,7 @@ class MyAccountUserLoggedContainer extends Component {
 
           {/* Corporate Information */}
           <HeaderList
-            image={assets.info}
+            icon={<SimpleLineIcons name="info" size={24} color={Color.gray} />}
             title={strings('title.corporateInformation')}
             showElements={showCorporateInformation}
             onPress={() =>
@@ -182,7 +182,8 @@ class MyAccountUserLoggedContainer extends Component {
 
           {/* Social Media */}
           <HeaderList
-            image={assets.globe}
+            icon={<SimpleLineIcons name="globe" size={24} color={Color.gray} />}
+            // image={assets.globe}
             title={strings('drawer.followUsOn')}
             showElements={showSocialMedia}
             onPress={() => this._onPressTitle(OptionsDrawer.socialMedia)}
@@ -204,7 +205,8 @@ class MyAccountUserLoggedContainer extends Component {
           )}
 
           <HeaderList
-            image={assets['screen-smartphone']}
+            icon={<SimpleLineIcons name="screen-smartphone" size={24} color={Color.gray} />}
+            // image={assets['screen-smartphone']}
             title={strings('title.appVersion')}
             showElements={false}
             onPress={() => this._onPressTitle(OptionsDrawer.appVersion)}
@@ -380,7 +382,8 @@ class MyAccountUserLoggedContainer extends Component {
           <TouchableOpacity
             style={styles.containerLogout}
             onPress={() => this._onPressLogout()}>
-            <Image source={assets.close} style={styles.imageLogout} />
+            <SimpleLineIcons name="close" size={24} color="black" />
+            {/* // <Image source={assets.close} style={styles.imageLogout} /> */}
             <Text style={Texts.textTitle}> {strings('button.logout')}</Text>
           </TouchableOpacity>
         </View>
@@ -500,6 +503,10 @@ class MyAccountUserLoggedContainer extends Component {
               }
             }
 
+            const isIconItem = SimpleLineIconsArray.includes(item.image);
+
+            console.log(item.image, '---1', dinitosAccumIcon, (isMyDinitos(item) && dinitosAccumIcon) || item?.hasUrlImage)
+
             return (
               <ItemMyHome
                 title={CustomTitleById({
@@ -515,6 +522,9 @@ class MyAccountUserLoggedContainer extends Component {
                   isMyDinitos(item) && dinitosAccumIcon
                     ? dinitosAccumIcon
                     : imageType({ item, assets: this.state.assets })
+                }
+                icon={
+                  isIconItem ? <SimpleLineIcons name={item.image} size={24} color={Color.gray} /> : null
                 }
                 unreadAlerts={unreadAlerts}
                 // onPress={() => this._onPressItem(item)}

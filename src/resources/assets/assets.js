@@ -1,20 +1,37 @@
 import { Style } from '../styles';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
-import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
-import Material from 'react-native-vector-icons/MaterialIcons';
+// import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+// const { setDynamicLoadingEnabled } = require('react-native-vector-icons');
+
+// import SimpleLineIcons from 'react-native-vector-icons/SimpleLineIcons';
+// import { FontAwesome } from "@react-native-vector-icons/fontawesome5";
+import { MaterialIcons } from '@react-native-vector-icons/material-icons';
+// import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
+
 import Color from '../values/Color';
 
 let singleton = {};
 const iconSize = Style.ICON_SIZE;
 export const GlyphMaps = Object.freeze({
   FONT_AWESOME: FontAwesome,
-  MATERIAL: Material,
-  SIMPLE_LINE_ICONS: SimpleLineIcons,
+  MATERIAL: MaterialIcons,
+  // SIMPLE_LINE_ICONS: SimpleLineIcons,
 });
+
+// try {
+//   if (setDynamicLoadingEnabled) {
+//     setDynamicLoadingEnabled(false);
+//     console.log('Dynamic loading disabled in assets.js');
+//   }
+// } catch (error) {
+//   console.log('Could not disable dynamic loading in assets.js');
+// }
+
+// console.log(SimpleLineIcons, 'SimpleLineIcons');
 
 const fontAwesomeIcons = ['recycle', 'times-circle', 'truck'];
 const materialIcons = ['search', 'store'];
-const simpleLineIcons = [
+export const SimpleLineIconsArray = [
   'arrow-down',
   'arrow-left',
   'arrow-right',
@@ -180,9 +197,7 @@ const getAssets = async () => {
   try {
     const fontAwesomePromise = getIcons(fontAwesomeIcons, iconSize, Color.white, GlyphMaps.FONT_AWESOME);
     const materialPromise = getIcons(materialIcons, iconSize, Color.white, GlyphMaps.MATERIAL);
-    const simpleLinePromise = getIcons(simpleLineIcons, iconSize, Color.white, GlyphMaps.SIMPLE_LINE_ICONS);
-    
-    // Wait for all icon sets to load
+    const simpleLinePromise = getIcons(SimpleLineIconsArray, iconSize, Color.white, GlyphMaps.SIMPLE_LINE_ICONS);
     await Promise.all([fontAwesomePromise, materialPromise, simpleLinePromise]);
     
     console.log('All icons loaded successfully. Singleton keys:', Object.keys(singleton));
@@ -203,7 +218,7 @@ const getIcon = async (name, size, color, glyphMaps) => {
 
 const getIcons = async (assetsArray, size, color, glyphMaps) => {
   const icon = glyphMaps ? glyphMaps : GlyphMaps.SIMPLE_LINE_ICONS;
-
+  console.log(assetsArray, 'assetsArray', glyphMaps)
   try {
     const iconPromises = assetsArray.map(async item => {
       const iconSource = await getIcon(item, size, color, icon);
@@ -217,6 +232,8 @@ const getIcons = async (assetsArray, size, color, glyphMaps) => {
       singleton = { ...singleton, ...iconItem };
     });
     
+    console.log(singleton, 'singleton');
+
     console.log(`Loaded ${iconResults.length} icons for ${glyphMaps?.name || 'unknown'} set`);
     return iconResults;
   } catch (error) {

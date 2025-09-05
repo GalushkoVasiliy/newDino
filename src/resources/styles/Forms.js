@@ -117,6 +117,7 @@ const Forms = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
+    backgroundColor: Color.white,
   },
   error: {
     marginTop: Style.PADDING,
@@ -277,7 +278,7 @@ const Forms = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 15,
-    borderWidth: 1,
+    // borderWidth: 1,
     borderColor: Color.grayInputBorder,
     borderRadius: SizeType.BORDER_RADIUS,
   },

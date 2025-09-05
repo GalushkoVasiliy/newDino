@@ -9,7 +9,7 @@ import {Forms, InputSize, Style, Texts,} from '../resources/styles';
 import Color from '../resources/values/Color';
 import Routing from "../Routing";
 import {getArraySelectorLightBox} from "../modules/scheduleReservation/ScheduleReservationAction";
-
+import {Picker} from '@react-native-picker/picker';
 
 const TextInputLayoutPickerItemPhone = (props) => {
   const { backgroundColor, containerStyle, disabledBackgroundColor, error, data, disabled, field, idSelect, selectedColor, onChange,label, colorBorderLine, containerViewStyle } = props;
@@ -56,16 +56,19 @@ const TextInputLayoutPickerItemPhone = (props) => {
           }
         ]
       }>
-
         <TouchableOpacity
           onPress={
           () => Routing.route(Routing.lightBoxSelector,
             {
               data: getArraySelectorLightBox(data),
               selectedItem: idSelect,
-              callBackSuccess: (value) => onChange(field, value)})
+              callBackSuccess: (value) => {
+                console.log("callBackSuccess picker", value)
+                onChange(field, value)
+              }
+            })
         }
-          style={ [Forms.picker, { justifyContent: 'center', paddingLeft: 10, alignItems: 'stretch' }, inputBackgroundColor] }>
+          style={ [Forms.picker, { borderWidth: 1, justifyContent: 'center', paddingLeft: 10, alignItems: 'stretch' }, inputBackgroundColor] }>
           <Text style={[Texts.textNormal, Texts.textColorSecond]}>{value}</Text>
         </TouchableOpacity>
       </View>

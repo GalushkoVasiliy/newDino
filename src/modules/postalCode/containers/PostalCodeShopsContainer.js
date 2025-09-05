@@ -16,7 +16,7 @@ import DialogManager from 'utils/managers/DialogManager';
 // Resources
 import {strings} from 'resources/locales/i18n';
 import {Forms, Style, Texts} from 'resources/styles';
-import {TextInputLayoutPickerItem} from "../../../components";
+import TextInputLayoutPickerItem from "../../../components/TextInputLayoutPickerItem";
 import Color from "../../../resources/values/Color";
 import {getArrayIslandByShop, getArrayPickerShops, getArrayPickerShopsIsland} from "../../checkout/CheckoutAction";
 

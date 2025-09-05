@@ -24,6 +24,7 @@ import Routing from '../../Routing';
 import {setHomeDataState} from '../home/HomeActions';
 import Analytics from '../../services/analytics/Analytics';
 import { useNavigation } from "@react-navigation/native";
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const NavBarMain = (props) => {
   const navigation = useNavigation();
@@ -43,28 +44,39 @@ const NavBarMain = (props) => {
     getAssets();
   }, [])
 
-  renderHeaderButtons = () => {
-    const magnifierIcon = assets.magnifier;
-    const menuIcon      = assets.menu;
-    const listIcon      = assets.list;
-    const userIcon      = assets.user;
-
+  renderHeaderButtons = () => { 
     return(
       <View style={styles.containerHeader}>
-        { renderHeaderLogo() }
-        <View style={{ flex: 0.30}}/>
-        { renderHeaderIcon(magnifierIcon, _onPressSearch, true) }
-        { renderHeaderIcon(listIcon, _onPressList, true) }
-        { renderHeaderCart() }
+        <View style={{flexDirection: 'row', flex: 1}}>
+          {props.canGoBack ? renderHeaderIcon('arrow-left', navigation.goBack) : null}
+          { 
+            props.title === undefined ? renderHeaderLogo() : (
+              <View style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 20 }}>
+                <Text style={{ fontSize: 20, fontWeight: '600'}}>{props.title}</Text>
+              </View>
+            )
+          }
+        </View>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{width: 40}}>
+            { renderHeaderIcon('magnifier', _onPressSearch, true) }
+          </View>
+          <View style={{width: 40}}>
+            { renderHeaderIcon('list', _onPressList, true) }
+          </View>
+          <View style={{width: 40, alignItems: 'flex-end'}}>
+            { renderHeaderCart() }
+          </View>
+        </View>
       </View>
     )
   };
 
   renderHeaderCart = () => {
     return(
-        <CartNavBar
-          onPress={_onPressCart}
-        />
+      <CartNavBar
+        onPress={_onPressCart}
+      />
     );
   };
 
@@ -81,16 +93,19 @@ const NavBarMain = (props) => {
       color = Color.black
     }
 
+    console.log(icon, 'icon ===================1')
+
     return(
       <TouchableOpacity
         style={styles.icon}
         onPress={callback}
       >
-      <Image
-        style={[styles.image, {tintColor: color}]}
-        source={icon}
-        resizeMode={'center'}
-      />
+        <SimpleLineIcons name={icon} size={24} color={color} />
+        {/* <Image
+          style={[styles.image, {tintColor: color}]}
+          source={icon}
+          resizeMode={'center'}
+        /> */}
       {/*<Text style={styles.imageText}>{text}</Text>*/}
       </TouchableOpacity>
     );
@@ -196,16 +211,18 @@ const NavBarMain = (props) => {
   };
 
   _onPressSearch = () => {
-    const previousScene = Routing.search;
-
     // Debug logging
     console.log('=== _onPressSearch DEBUG ===');
     console.log('Routing.search:', Routing.search);
     console.log('Routing.SEARCH:', Routing.SEARCH);
-    console.log('previousScene:', previousScene);
-
-    // Navigate to search screen - use the exact name from AppNavigator
-    navigation.navigate('Search', { previousScene, title: 'Search' });
+    console.log('Navigation object:', navigation);
+    console.log('Navigation state:', navigation.getState());
+    
+    // Navigate directly to Search screen - use the exact name from AppNavigator
+    navigation.navigate('Search', { 
+      previousScene: 'menuCategories', 
+      title: strings('title.search') || 'Search' 
+    });
   };
 
   _onSelect = (value) => {
@@ -264,6 +281,7 @@ const styles = StyleSheet.create({
   containerHeader: {
     flexDirection: 'row',
     height: size,
+    justifyContent: 'space-between',
     // ...Platform.select({
     //   ios: {
     //     height: 54,

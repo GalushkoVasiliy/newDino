@@ -6,10 +6,12 @@ import {
   Text,
   View,
   ScrollView,
+  TouchableOpacity,
 } from 'react-native';
 import { connect } from 'react-redux';
 import { Button } from 'react-native-elements';
-import Icon from 'react-native-vector-icons/SimpleLineIcons';
+// import Icon from 'react-native-vector-icons/SimpleLineIcons';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 // Actions
 import {
@@ -103,19 +105,19 @@ class ListsContainer extends Component {
           </View>
         </View>
         {/* Button */}
-        <Button
-          title={strings('button.listsHD', {
-            appName: strings('global.appName'),
-          })}
-          containerViewStyle={[Buttons.containerButtonAllWidth]}
-          buttonStyle={[
-            Buttons.buttonWhitePrimaryBorder,
-            { marginTop: Style.PADDING },
-          ]}
-          textStyle={[Texts.textColorPrimary, styles.textButton]}
-          color={Color.primary}
+        <TouchableOpacity
           onPress={() => this._onPressListsHD()}
-        />
+          style={[
+            Buttons.containerButtonAllWidth,
+            Buttons.buttonWhitePrimaryBorder,
+            { marginTop: Style.PADDING, alignItems: 'center', justifyContent: 'center' },
+          ]}>
+          <Text style={[Texts.textColorPrimary, styles.textButton]}>
+            {strings('button.listsHD', {
+              appName: strings('global.appName'),
+            })}
+          </Text>
+        </TouchableOpacity>
       </View>
     );
   }
@@ -153,17 +155,17 @@ class ListsContainer extends Component {
           </View>
         </View>
         {/* Button */}
-        <Button
-          title={strings('drawer.recipes')}
-          containerViewStyle={[Buttons.containerButtonAllWidth]}
-          buttonStyle={[
-            Buttons.buttonWhitePrimaryBorder,
-            { marginTop: Style.PADDING, marginBottom: Style.PADDING },
-          ]}
-          textStyle={[Texts.textColorPrimary, styles.textButton]}
-          color={Color.primary}
+        <TouchableOpacity
           onPress={() => this._onPressRecipes()}
-        />
+          style={[
+            Buttons.containerButtonAllWidth,
+            Buttons.buttonWhitePrimaryBorder,
+            { marginTop: Style.PADDING, alignItems: 'center', justifyContent: 'center' },
+          ]}>
+          <Text style={[Texts.textColorPrimary, styles.textButton]}>
+            {strings('drawer.recipes')}
+          </Text>
+        </TouchableOpacity>
       </View>
     );
   }
@@ -229,7 +231,7 @@ class ListsContainer extends Component {
 
   _renderEmptyList = () => {
     const icon = (
-      <Icon
+      <SimpleLineIcons
         name={'options-vertical'}
         color={Color.second}
         size={Style.FONT_SIZE}
@@ -290,6 +292,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: Style.PADDING,
     paddingBottom: Style.PADDING,
+    backgroundColor: Color.white,
   },
   containerEmptyLists: {
     flexDirection: 'row',

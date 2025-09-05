@@ -6,8 +6,8 @@ import {
   View
 } from 'react-native';
 // Components
-import {CheckBoxItem, TextInputLayoutItem, TextInputLayoutPickerItem} from '../../../components';
-
+import {CheckBoxItem, TextInputLayoutItem} from '../../../components';
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 // Resources
 import { strings } from '../../../resources/locales/i18n';
 import {Forms, Style} from '../../../resources/styles/index';

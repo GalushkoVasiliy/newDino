@@ -430,7 +430,7 @@ export const getCategoriesId =
   (props, id, callbackError, callbackSuccess) => async (dispatch, getState) => {
     const { storeCode } = getState().UserReducer;
     let store = getStoreCode(storeCode);
-    let url = `/rest/${store}/app/V1/catalog/categories/${id}?apiVersion=${Config.API_VERSION}`;
+    let url = `/rest/${store}/app/V1/catalog/categories/${id}`;
     let config = {};
 
     return dispatch(
@@ -1347,6 +1347,12 @@ export const getPublitasBrochure =
     let store = getStoreCode(storeCode);
     let url = `/rest/${store}/app/V1/publitas/brochures`;
 
+    console.log('=== getPublitasBrochure API DEBUG ===');
+    console.log('storeCode from UserReducer:', storeCode);
+    console.log('store after getStoreCode:', store);
+    console.log('final URL:', url);
+    console.log('UserReducer state:', getState().UserReducer);
+
     return dispatch(
       launchAsyncTask(
         Tags.GET_PUBLITAS_BROCHURES,
@@ -1560,9 +1566,11 @@ export const getSearch =
   async (dispatch, getState) => {
     const { storeCode } = props;
     let store = getStoreCode(storeCode);
-    let urlSearch = `/rest/${store}/app/V1/catalog/search?q=${search}&apiVersion=${Config.API_VERSION}`;
+    let urlSearch = `/rest/${store}/app/V1/catalog/search?q=${search}`;
     let urlShowMore = '&m=1';
     let config = {};
+
+    console.log('urlSearch1', urlSearch);
 
     let url = moreResult ? urlSearch + urlShowMore : urlSearch;
 
@@ -3424,7 +3432,9 @@ export const postLoginCustomerCheck =
     console.log('CallbackSuccess:', callbackSuccess);
 
     console.log('=== Calling launchAsyncTask ===');
-    return dispatch(
+    console.log('=== About to return dispatch ===');
+    
+    const result = dispatch(
       launchAsyncTask(
         Tags.POST_LOGIN_CUSTOMER_CHECK,
         POST,
@@ -3435,6 +3445,9 @@ export const postLoginCustomerCheck =
         callbackSuccess,
       ),
     );
+    
+    console.log('=== dispatch result:', result);
+    return result;
   };
 
 export const postLogin =
@@ -3739,25 +3752,25 @@ export const postRegister =
     const model = getInfoMobile();
 
     let store = getStoreCode(storeCode);
-    let url = `/rest/${store}/app/V1/customer/register?apiVersion=${Config.API_VERSION}`;
+    let url = `/rest/${store}/app/V1/customer/register`;
     let config = {};
     let params = {
       customerRegisterRequest: {
         code_id: codeId,
         code: pincode ? pincode : '',
-        firstname: name.trim(),
-        lastname: surname.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        dob: birthDate.trim(),
-        password: password.trim(),
-        confirm_password: password.trim(),
-        street: address.trim(),
-        city: city.trim(),
+        firstname: (name || '').trim(),
+        lastname: (surname || '').trim(),
+        email: (email || '').trim(),
+        phone: (phone || '').trim(),
+        dob: (birthDate || '').trim(),
+        password: (password || '').trim(),
+        confirm_password: (password || '').trim(),
+        street: (address || '').trim(),
+        city: (city || '').trim(),
         postcode:
           sopladeraPostcode === postalCode || blackFridayStore
-            ? sopladeraRealPostcode.trim()
-            : postalCode.trim(),
+            ? (sopladeraRealPostcode || '').trim()
+            : (postalCode || '').trim(),
         region: province,
         subscribe: checkBoxNews,
         accept_analysis: checkBoxAnalysis,
@@ -4957,6 +4970,9 @@ export const launchAsyncTask =
       tag === Tags.GET_CUSTOMER_EXTRA_INFO
     ) {
       httpClient.defaults.timeout = 10000;
+    } else {
+      // Устанавливаем таймаут для всех остальных запросов
+      httpClient.defaults.timeout = 30000;
     }
 
     if (
@@ -5002,14 +5018,24 @@ export const launchAsyncTask =
     // console.log(verb, '========== huy verb', httpClient, url, config, params)
 
     if (verb === DEL) {
-      await httpClient
-        .delete(url, config)
-        .then(result => {
-          response = result;
-        })
-        .catch(error => {
+      try {
+        const result = await httpClient.delete(url, config);
+        response = result;
+      } catch (error) {
+        // Обрабатываем таймаут
+        if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+          console.log('=== Request timeout detected ===');
+          response = { 
+            status: 408, 
+            data: { 
+              code: -1, 
+              message: 'Request timeout' 
+            } 
+          };
+        } else {
           response = error.response;
-        });
+        }
+      }
     }
 
     if (verb === GET) {
@@ -5029,7 +5055,20 @@ export const launchAsyncTask =
         console.log('GET request failed for tag:', tag, 'to', url, 'error:', error);
         console.log('Error response:', error.response);
         console.log('Error message:', error.message);
-        response = error.response;
+        
+        // Обрабатываем таймаут
+        if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+          console.log('=== Request timeout detected ===');
+          response = { 
+            status: 408, 
+            data: { 
+              code: -1, 
+              message: 'Request timeout' 
+            } 
+          };
+        } else {
+          response = error.response;
+        }
       }
     }
 
@@ -5053,19 +5092,42 @@ export const launchAsyncTask =
         console.log('Error message:', error.message);
         console.log('Error status:', error.response?.status);
         console.log('Error data:', error.response?.data);
-        response = error.response;
+        
+        // Обрабатываем таймаут
+        if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+          console.log('=== Request timeout detected ===');
+          response = { 
+            status: 408, 
+            data: { 
+              code: -1, 
+              message: 'Request timeout' 
+            } 
+          };
+        } else {
+          response = error.response;
+        }
       }
     }
 
     if (verb === PUT) {
-      await httpClient
-        .put(url, params, config)
-        .then(result => {
-          response = result;
-        })
-        .catch(error => {
+      try {
+        const result = await httpClient.put(url, params, config);
+        response = result;
+      } catch (error) {
+        // Обрабатываем таймаут
+        if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+          console.log('=== Request timeout detected ===');
+          response = { 
+            status: 408, 
+            data: { 
+              code: -1, 
+              message: 'Request timeout' 
+            } 
+          };
+        } else {
           response = error.response;
-        });
+        }
+      }
     }
 
     console.log('=== launchAsyncTask end DEBUG ===');
@@ -5075,7 +5137,9 @@ export const launchAsyncTask =
     console.log('Response data:', response?.data);
     console.log('About to dispatch onResponse...');
 
+    console.log('=== Dispatching onResponse ===');
     dispatch(onResponse(tag, response, callbackError, callbackSuccess));
+    console.log('=== onResponse dispatched ===');
     
     console.log('=== launchAsyncTask COMPLETED ===');
     console.log('Tag:', tag, 'completed successfully');
@@ -5083,10 +5147,18 @@ export const launchAsyncTask =
 
 export const onResponse =
   (tag, response, callbackError, callbackSuccess) => async dispatch => {
-    console.log('=== onResponse DEBUG ===');
+    console.log('=== onResponse DEBUG START ===');
     console.log('TAG: ', tag, ' | Response: ', response);
     console.log('callbackError:', callbackError);
     console.log('callbackSuccess:', callbackSuccess);
+
+    // Проверяем, что callback'и существуют
+    if (!callbackError || !callbackSuccess) {
+      console.log('=== Callbacks are undefined, cannot proceed ===');
+      return;
+    }
+    
+    console.log('=== Callbacks are valid, proceeding ===');
 
     if (response === undefined || response === null) {
       console.log('=== Response is null/undefined ===');
@@ -5098,7 +5170,9 @@ export const onResponse =
         tag === Tags.GET_CUSTOMER_EXTRA_INFO
       ) {
         console.log('=== Calling callbackError for null response ===');
-        callbackError(tag, { status: '408', data: { code: -1 } });
+        console.log('=== About to call callbackError for null response ===');
+        callbackError(tag, { status: '408', data: { code: -1, message: 'No response received' } });
+        console.log('=== callbackError for null response called ===');
       }
 
       return;
@@ -5107,15 +5181,35 @@ export const onResponse =
     console.log('=== Response received, status:', response.status);
     console.log('=== Response data:', response.data);
 
+    // Проверяем, есть ли status in response
+    if (response.status === undefined || response.status === null) {
+      console.log('=== Response status is undefined/null, treating as error ===');
+      console.log('=== About to call callbackError for invalid response format ===');
+      callbackError(tag, { status: '408', data: { code: -1, message: 'Invalid response format' } });
+      console.log('=== callbackError for invalid response format called ===');
+      return;
+    }
+
     switch (response.status) {
       case 200:
         console.log('=== Status 200 - calling callbackSuccess ===');
+        console.log('=== About to call callbackSuccess ===');
         callbackSuccess(tag, response.data);
+        console.log('=== callbackSuccess called ===');
         break;
 
       case 400:
         console.log('=== Status 400 - calling callbackError ===');
+        console.log('=== About to call callbackError ===');
         callbackError(tag, response.data);
+        console.log('=== callbackError called ===');
+        break;
+
+      case 408:
+        console.log('=== Status 408 - Request timeout, calling callbackError ===');
+        console.log('=== About to call callbackError ===');
+        callbackError(tag, response.data);
+        console.log('=== callbackError called ===');
         break;
 
       case 401:
@@ -5135,34 +5229,41 @@ export const onResponse =
           return;
         }
 
+        console.log('=== About to show session expire alert ===');
         isShowingAlert = true;
         DialogManager.singleAlertOneButton(
           strings('login.sessionExpireTitle'),
           strings('login.sessionExpireMessage'),
           () => {
+            console.log('=== Session expire alert callback executed ===');
             isShowingAlert = false;
             Routing.route(Routing.user, { logout: true });
             // Routing.route(Routing.authScene, { type: 'reset', logout: true });
           },
         );
+        console.log('=== Session expire alert shown ===');
         break;
 
       case 402:
+        console.log('=== Status 402 - checking for invalidUsername ===');
         if (
           response.data &&
           response.data.error &&
           response.data.error === 'invalidUsername'
         ) {
+          console.log('=== Invalid username detected, calling callbackSuccess ===');
           callbackSuccess(tag, response); // We don't give any clues about the invalid username
         }
         break;
 
       case 403:
+        console.log('=== Status 403 - checking for passwordAlreadyRequested ===');
         if (
           response.data &&
           response.data.error &&
           response.data.error === 'passwordAlreadyRequested'
         ) {
+          console.log('=== Password already requested, showing alert ===');
           DialogManager.singleAlert(
             strings('rememberPassword.passwordAlreadyRequested'),
           );
@@ -5172,17 +5273,22 @@ export const onResponse =
           response.data.response &&
           response.data.response.length > 0
         ) {
+          console.log('=== Calling callbackError for 403 ===');
           // DialogManager.singleAlert(response.data.response);
           callbackError(tag, response);
         }
         break;
 
       case 404:
+        console.log('=== Status 404 - calling callbackError ===');
         callbackError(tag, response);
         break;
 
       default:
+        console.log('=== Default case - showing server500 alert ===');
         DialogManager.singleAlert(strings('error.server500'));
         break;
     }
+    
+    console.log('=== onResponse DEBUG END ===');
   };

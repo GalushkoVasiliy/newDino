@@ -5,7 +5,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/SimpleLineIcons';
+// import Icon from 'react-native-vector-icons/SimpleLineIcons';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
+
 import { SearchBar } from 'react-native-elements';
 
 // Resources
@@ -31,7 +33,7 @@ class SearchProductListContainer extends Component {
       <View style={styles.container}>
         <View style={styles.containerSearch}>
           <View style={styles.containerIcon}>
-            <Icon
+            <SimpleLineIcons
               size={iconSize}
               style={Search.iconSearch}
               name={'magnifier'}

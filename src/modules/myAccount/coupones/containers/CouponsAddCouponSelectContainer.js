@@ -1,5 +1,7 @@
 import React, { Component } from 'react';
-import Icon from 'react-native-vector-icons/SimpleLineIcons';
+// import Icon from 'react-native-vector-icons/SimpleLineIcons';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
+
 import { StyleSheet, Text, View, FlatList, Platform, TouchableOpacity } from 'react-native';
 import { connect } from 'react-redux';
 
@@ -29,11 +31,11 @@ class CouponsAddCouponSelectContainer extends Component {
         <Text style={[Texts.textNormal, Texts.textColorBlack]}>{strings('coupon.chooseTheBestWay')}</Text>
         <View style={[styles.buttonGroup]}>
           <TouchableOpacity style={styles.button} onPress={this._onPressScan}>
-            <Icon color={Color.second} name={"camera"} size={40} />
+            <SimpleLineIcons color={Color.second} name={"camera"} size={40} />
             <Text style={[Buttons.buttonText, Texts.textColorSecond]}> {strings('coupon.takeAPicture')} </Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.button} onPress={() => this._handleViewChange(Routing.myAccountCouponsAddCouponData)}>
-            <Icon color={Color.second} name={"credit-card"} size={40} />
+            <SimpleLineIcons color={Color.second} name={"credit-card"} size={40} />
             <Text style={[Buttons.buttonText, Texts.textColorSecond]}> {strings('coupon.enterNumber')} </Text>
           </TouchableOpacity>
         </View>

@@ -13,9 +13,11 @@ import {
   apiPutCustomerExtraInfo,
   setUserExtraInfoState
 } from 'services/userExtraInfo/UserExtraInfoActions';
+import NavBarMain from '../../navigation/NavBarMain';
 
 // Components
-import {AsyncImage, NoData, TextInputLayoutItem, TextInputLayoutPickerItem} from 'components';
+import {AsyncImage, NoData, TextInputLayoutItem} from 'components';
+import TextInputLayoutPickerItem from 'components/TextInputLayoutPickerItem';
 // Resources
 
 import ItemShop from '../components/ItemShop';
@@ -40,7 +42,7 @@ class ShopContainer extends Component {
       shops: [],
       rangeNumber: rangeNumberLoadingShop,
       numberOfGetShops:1,
-      loading: false
+      loading: false,
     };
   }
 
@@ -54,7 +56,14 @@ class ShopContainer extends Component {
 
   render(){
     return(
-      <View style={{flex: 1}}>
+      <View style={{flex: 1, backgroundColor: Color.white}}>
+        <NavBarMain
+          title={"Shops"}
+          blackFridayStore={this.props.blackFridayStore}
+          sopladeraPostcode={this.props.sopladeraPostcode}
+          accessToken={this.props.accessToken}
+          postalCode={this.props.postalCode}
+        /> 
         {this.renderListShop()}
       </View>
     )
@@ -273,6 +282,11 @@ class ShopContainer extends Component {
     });
 
     shopCities.unshift({value: '', label: strings("shop.selectALocation")});
+
+    console.log('shopCities: ', shopCities);
+    console.log('idIslandSelect value: ', value);
+    console.log('props: ', props);
+    console.log('shopIslands: ', shopIslands);
 
     this._handleValueChange(props, value);
     this._handleValueChange('idCitySelect', "");

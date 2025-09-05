@@ -6,6 +6,7 @@ import { strings } from '../../../resources/locales/i18n';
 import { Buttons, Style, Texts } from '../../../resources/styles/index';
 import Color from '../../../resources/values/Color';
 import { filterOptions } from '../../filters/Atribute';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const ElementButtonFilter = props => {
   const {
@@ -178,11 +179,13 @@ const ButtonFilter = (
           </View>
 
           <View style={styles.containerImage}>
-            <Image
+            <SimpleLineIcons name={'arrow-down'} color={styleTintColor} size={14} />
+
+            {/* <Image
               source={image}
               style={[styles.image, { tintColor: styleTintColor }]}
               resizeMode={'contain'}
-            />
+            /> */}
           </View>
         </TouchableOpacity>
       )}

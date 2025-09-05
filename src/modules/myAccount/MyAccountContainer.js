@@ -1,45 +1,17 @@
-import React, { Component } from 'react';
+import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
+import MyAccountUserLoggedContainer from './MyAccountUserLoggedContainer';
 
-// Components
-import MyAccountUserLoggedContainer from '../myAccount/MyAccountUserLoggedContainer';
+const MyAccountContainer = (props) => {
+  const { accessToken } = props;
 
-// Resources
-import Routing from '../../Routing';
+  useEffect(() => {
+    
+  }, [accessToken])
 
-class MyAccountContainer extends Component {
-  componentWillMount() {
-    /*Actions.refresh({
-      navBar: NavBarTitle
-    });*/
-    // const { accessToken } = this.props;
-    //
-    // // No exists previous user logged
-    // if (!accessToken) {
-    //   Routing.route(Routing.login, { type: 'replace' });
-    // }
-  }
-
-  // componentDidUpdate(prevProps, prevState) {
-  /*const { accessToken } = this.props;
-    const title = (accessToken) ? strings('title.myAccount') : strings('title.identify');
-    if (prevProps.title !== title) {
-      Actions.refresh({
-        title: title
-      })
-    }*/
-  // }
-
-  render() {
-    /*    const { accessToken } = this.props;
-
-    // No exists previous user logged
-    if (!accessToken) {
-      Routing.route(Routing.login, { type: 'replace' });
-    }*/
-
-    return <MyAccountUserLoggedContainer />;
-  }
+  return (
+    <MyAccountUserLoggedContainer />
+  );
 }
 
 const mapStateToProps = ({ UserReducer }) => {

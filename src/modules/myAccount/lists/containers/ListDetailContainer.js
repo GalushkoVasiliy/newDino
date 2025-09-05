@@ -39,7 +39,8 @@ import {
 import { setProductInfo } from 'modules/product/ProductActions';
 
 // Components
-import { CheckBoxItem, TextInputLayoutPickerItem } from 'components';
+import { CheckBoxItem } from 'components';
+import TextInputLayoutPickerItem from '../../../../components/TextInputLayoutPickerItem';
 import ListProductItem from '../components/ListProductItem';
 
 // Managers

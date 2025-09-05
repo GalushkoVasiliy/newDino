@@ -150,6 +150,8 @@ const Buttons = StyleSheet.create({
     borderColor: Color.red,
     backgroundColor: Color.white,
     marginTop: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   buttonWhitePrimaryBorderDisabled: {
     borderWidth: 0,

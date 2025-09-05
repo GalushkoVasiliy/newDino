@@ -29,6 +29,7 @@ export const HoursAvailableList = props => {
   const hoursSchedule = getHoursCell(dataSchedule, selectDay);
   return (
     <FlatList
+      columnWrapperStyle={{ gap: 10 }}
       data={hoursSchedule}
       numColumns={2}
       keyExtractor={(item, index) => index.toString()}

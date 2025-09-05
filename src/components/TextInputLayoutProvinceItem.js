@@ -4,7 +4,8 @@ import {
   Text,
   View
 } from 'react-native';
-import Icon from 'react-native-vector-icons/SimpleLineIcons';
+// import Icon from 'react-native-vector-icons/SimpleLineIcons';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 // Resources
 import {Forms, Style} from '../resources/styles';
@@ -43,7 +44,7 @@ const TextInputLayoutProvinceItem = (props) => {
             ))
           }
         </Picker>
-        <Icon
+        <SimpleLineIcons
           name={'arrow-down'}
           color={Color.second}
           style={

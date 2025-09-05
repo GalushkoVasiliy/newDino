@@ -122,7 +122,7 @@ class CartContainer extends Component {
     if (loadingOpen) {
       return (
         <View style={styles.container}>
-          <NavBarCart />
+          {/* <NavBarCart /> */}
           {this.renderRecalculateCart()}
           {this.renderDinitos()}
           <View style={styles.loaderContainer}>
@@ -140,7 +140,7 @@ class CartContainer extends Component {
     ) {
       return (
         <View style={styles.container}>
-          <NavBarCart />
+          {/* <NavBarCart /> */}
           {this.renderRecalculateCart()}
           {this.renderCartEmpty()}
         </View>
@@ -149,7 +149,7 @@ class CartContainer extends Component {
 
     return (
       <View style={styles.container}>
-        <NavBarCart />
+        {/* <NavBarCart /> */}
         {this.renderRecalculateCart()}
         {this.renderDinitos()}
         {this.renderCartItems()}
@@ -193,7 +193,7 @@ class CartContainer extends Component {
             keyExtractor={item => item.category_id}
             renderItem={({ item, index }) => (
               <ItemCategories
-                containerStyle={styles.containerItem}
+                containerStyle={[styles.containerItem, {maxWidth: '50%'}]}
                 textStyle={styles.textItem}
                 item={item}
                 indexDad={index}
@@ -262,12 +262,16 @@ class CartContainer extends Component {
           containerViewStyle={Buttons.containerButtonAllWidth}
           buttonStyle={[
             Buttons.buttonPrimary,
-            { marginTop: 0, marginBottom: 0, backgroundColor: backgroundColor },
+            { marginTop: 0, marginBottom: 0, backgroundColor: backgroundColor, alignItems: 'center' },
           ]}
           textStyle={[
             styles.buttonText,
             blackFridayStore ? Texts.textColorBlack : Texts.textColorWhite,
           ]}
+          titleStyle={{
+            textAlign: 'center',
+            width: '100%',
+          }}
           color={blackFridayStore ? Color.black : Color.white}
           loading={
             isLoadingCheckout ||
@@ -510,6 +514,8 @@ class CartContainer extends Component {
     this.props.setProductInfo(item);
 
     this.props.setQuantityDefault({ itemData: item, quantityFromCart: true });
+
+    console.log('=========================== press item', hasOptions, item);
 
     if (hasOptions) {
       Routing.route(Routing.productDetail, {

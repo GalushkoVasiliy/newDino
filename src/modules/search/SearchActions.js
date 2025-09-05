@@ -9,10 +9,11 @@ export const apiGetSearch = (props, search) => async(dispatch) => {
   dispatch({ type: Types.GET_SEARCH_START });
   dispatch(setLoadingState(true));
   await dispatch(getSearch(
-    props, search,
+    props, search, false,
     (tag, response) => {
       if (__DEV__) console.log('apiGetSearch - Error: ', response);
       dispatch({ type: Types.GET_SEARCH_FAILED });
+      dispatch(setLoadingState(false));
     },
     (tag, response) => {
       if (__DEV__) console.log('apiGetSearch- Success: ', response);
@@ -20,9 +21,9 @@ export const apiGetSearch = (props, search) => async(dispatch) => {
         type: Types.GET_SEARCH_SUCCESS,
         payload: response
       });
+      dispatch(setLoadingState(false));
     }
   ));
-  dispatch(setLoadingState(false));
 };
 
 export  const clearDataSearch = () => async(dispatch) => {

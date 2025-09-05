@@ -15,8 +15,7 @@ import {
 } from '../../../services/userExtraInfo/UserExtraInfoActions';
 
 // Components
-import {TextInputLayoutPickerItem} from '../../../components';
-
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 // Resources
 import { strings } from '../../../resources/locales/i18n';
 import { Buttons, Style, Texts } from '../../../resources/styles';
@@ -51,7 +50,7 @@ class ReplacementCriteriaContainer extends Component {
             title={!isLoading ? strings('title.update') : ''}
             containerViewStyle={Buttons.containerButtonAllWidth}
             buttonStyle={Buttons.buttonWhitePrimaryBorder}
-            textStyle={ [Buttons.buttonTextBold, Texts.textColorPrimary] }
+            titleStyle={ [Buttons.buttonTextBold, Texts.textColorPrimary] }
             color={Color.primary}
             loading={isLoading}
             onPress={ () => !isLoading ? this._onPressUpdate() : null }

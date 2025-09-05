@@ -13,14 +13,14 @@ import { connect } from 'react-redux';
 import WebView from 'react-native-webview';
 
 // Actions
-import { setBrochureState, findBrochure } from '../BrochureActions';
+import { setBrochureState, findBrochure, getPublitasBrochuresApi } from '../BrochureActions';
 
 // Components
 import {
   AsyncImage,
   FloatingCloseButton,
-  TextInputLayoutPickerItem,
 } from '../../../components';
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 
 // Managers
 import BrochureManager from '../managers/BrochureManager';
@@ -35,6 +35,7 @@ import NavBarTitle from '../../navigation/NavBarTitle';
 import { analytics360 } from '../../../services/analytics/AnalyticsActions';
 import TagsAnalytics from '../../../services/analytics/TagsAnalytics';
 import PublitasBrochureContainer from './PublitasBrochureContainer';
+import NavBarMain from '../../navigation/NavBarMain';
 
 class BrochureContainer extends Component {
   state = {
@@ -57,6 +58,10 @@ class BrochureContainer extends Component {
     console.log('=== BrochureContainer renderContent DEBUG ===');
     console.log('Props:', { idSelect, tiendeo, isPublitasEnabled, currentPublitasBrochure });
     console.log('tiendeo enabled:', enabled);
+    console.log('tiendeo type:', typeof tiendeo);
+    console.log('tiendeo value:', tiendeo);
+    console.log('idSelect type:', typeof idSelect);
+    console.log('idSelect value:', idSelect);
     console.log('Condition 1 (idSelect && enabled):', idSelect && enabled);
     console.log('Condition 2 (currentPublitasBrochure?.view):', currentPublitasBrochure?.view);
     console.log('Condition 3 (isPublitasEnabled):', isPublitasEnabled);
@@ -65,6 +70,13 @@ class BrochureContainer extends Component {
       console.log('Rendering WebView mode');
       return (
         <View style={styles.container}>
+          <NavBarMain
+            title={"Brochure"}
+            blackFridayStore={this.props.blackFridayStore}
+            sopladeraPostcode={this.props.sopladeraPostcode}
+            accessToken={this.props.accessToken}
+            postalCode={this.props.postalCode}
+          />
           {this.renderNavBar()}
           {this.renderWebView()}
         </View>
@@ -75,6 +87,13 @@ class BrochureContainer extends Component {
       console.log('Rendering Publitas mode');
       return (
         <View style={styles.container}>
+          <NavBarMain
+            title={"Brochure"}
+            blackFridayStore={this.props.blackFridayStore}
+            sopladeraPostcode={this.props.sopladeraPostcode}
+            accessToken={this.props.accessToken}
+            postalCode={this.props.postalCode}
+          />
           <PublitasBrochureContainer />
         </View>
       );
@@ -83,6 +102,13 @@ class BrochureContainer extends Component {
     console.log('Rendering default brochure list mode');
     return (
       <ScrollView style={styles.container}>
+        <NavBarMain
+          title={"Brochure"}
+          blackFridayStore={this.props.blackFridayStore}
+          sopladeraPostcode={this.props.sopladeraPostcode}
+          accessToken={this.props.accessToken}
+          postalCode={this.props.postalCode}
+        />
         {this.renderTitle()}
         {/*this.renderTextDetail()*/}
         {this.renderPicker()}
@@ -135,6 +161,8 @@ class BrochureContainer extends Component {
     console.log('Picker data source:', enabled ? tiendeoSalesData : salesData);
     console.log('Data source type:', typeof (enabled ? tiendeoSalesData : salesData));
     console.log('Data source length:', (enabled ? tiendeoSalesData : salesData) ? (enabled ? tiendeoSalesData : salesData).length : 'undefined');
+    console.log('BrochureManager.getEnabled result:', enabled);
+    console.log('BrochureManager.getEnabled type:', typeof enabled);
 
     return (
       <View style={[styles.containerDetails, { paddingTop: 0 }]}>
@@ -384,6 +412,12 @@ const mapStateToProps = ({ AppReducer, BrochureReducer }) => {
     currentPublitasBrochure,
   });
   
+  console.log('publitasConfig details:', {
+    type: typeof publitasConfig,
+    value: publitasConfig,
+    enabled: publitasConfig?.enabled,
+  });
+  
   return {
     salesData,
     salesPath,
@@ -398,6 +432,7 @@ const mapStateToProps = ({ AppReducer, BrochureReducer }) => {
 
 const mapStateToPropsAction = {
   setBrochureState,
+  getPublitasBrochuresApi,
   analytics360,
 };
 

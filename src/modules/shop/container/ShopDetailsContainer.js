@@ -71,15 +71,15 @@ class ShopContainer extends Component {
         contentInsetAdjustmentBehavior="always"
       >
         {this.renderImage(image)}
-          <View style={{flex: 1}}>
-            {this.renderTitle(name)}
-            {this.renderImageAndText(assets.clock, addressComplete)}
-            {this.renderImageAndText(assets['location-pin'], hours)}
-            {this.renderImageAndText(assets.phone, telephone)}
-            {this.renderTitleAndDescription(addressComplete, store_type, other_services, special_services,)}
-            {/*this.renderButtonAffluence()*/}
-            {this.renderMap()}
-          </View>
+        <View style={{flex: 1}}>
+          {this.renderTitle(name)}
+          {this.renderImageAndText(assets.clock, addressComplete)}
+          {this.renderImageAndText(assets['location-pin'], hours)}
+          {this.renderImageAndText(assets.phone, telephone)}
+          {this.renderTitleAndDescription(addressComplete, store_type, other_services, special_services,)}
+          {/*this.renderButtonAffluence()*/}
+          {this.renderMap()}
+        </View>
       </ScrollView>
     )
   }
@@ -173,6 +173,10 @@ class ShopContainer extends Component {
             style={styles.map}
             toolbarEnabled={false}
             showsMyLocationButton={false}
+            showsScale={true}
+            zoomEnabled
+            zoomTapEnabled
+            zoomControlEnabled
           >
             {this.renderMarket(shopSelect) }
           </MapView>
@@ -225,6 +229,7 @@ class ShopContainer extends Component {
   }
 
   renderImage(image){
+    console.log('this.props this.props: ', this.props);
     const { imagesBaseHost, imagesPaths } = this.props;
     const { shops } = imagesPaths;
     if(image.substring(1, image.length)){
@@ -311,6 +316,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingLeft: Style.PADDING,
     paddingRight: Style.PADDING,
+    backgroundColor: Color.white,
   },
   containerImage:{
     flex: 1,

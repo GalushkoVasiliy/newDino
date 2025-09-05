@@ -47,7 +47,7 @@ import { addPopupLogin } from '../../popupLogin/PopupLoginActions';
 
 import { setRememberPasswordState } from './RememberPasswordActions';
 
-export const apiPostLoginCustomerCheck = props => async dispatch => {
+export const apiPostLoginCustomerCheck = props => async (dispatch, getState) => {
   console.log('=== apiPostLoginCustomerCheck START ===');
   console.log('Props received:', props);
   console.log('Username:', props.username);
@@ -82,61 +82,71 @@ export const apiPostLoginCustomerCheck = props => async dispatch => {
   console.log('Config.APP_ACCESS_TOKEN_ANONIMOUS:', Config.APP_ACCESS_TOKEN_ANONIMOUS);
   
   // Получаем текущее состояние store для проверки baseUrl
-  const state = dispatch.getState();
+  const state = getState();
   console.log('Current store state AppReducer:', state?.AppReducer);
   console.log('Current baseUrl from store:', state?.AppReducer?.url);
   console.log('Current imagesBaseHost from store:', state?.AppReducer?.imagesBaseHost);
   console.log('Current iconsBaseHost from store:', state?.AppReducer?.iconsBaseHost);
   
-  await dispatch(
-    postLoginCustomerCheck(
-      props,
-      (tag, response) => {
-        console.log('=== postLoginCustomerCheck ERROR callback ===');
-        console.log('Tag:', tag);
-        console.log('Error response:', response);
-        console.log('Error type:', typeof response);
-        console.log('Error status:', response?.status);
-        console.log('Error data:', response?.data);
-        
-        if (__DEV__) {
-          console.log('postLoginCustomerCheck - Error: ', response);
-        }
-        dispatch({ type: Types.LOGIN_FAILED_CHECK });
-        dispatch(responseError(tag, response));
-      },
-      (tag, response) => {
-        console.log('=== postLoginCustomerCheck SUCCESS callback ===');
-        console.log('Tag:', tag);
-        console.log('Success response:', response);
-        console.log('Response type:', typeof response);
-        console.log('Response keys:', response ? Object.keys(response) : 'null');
-        
-        if (__DEV__) {
-          console.log('postLoginCustomerCheck - Success: ', response);
-        }
-        dispatch({ type: Types.LOGIN_SUCCESS_CHECK, payload: response });
+  console.log('=== About to dispatch postLoginCustomerCheck ===');
+  
+  try {
+    await dispatch(
+      postLoginCustomerCheck(
+        props,
+        (tag, response) => {
+          console.log('=== postLoginCustomerCheck ERROR callback ===');
+          console.log('Tag:', tag);
+          console.log('Error response:', response);
+          console.log('Error type:', typeof response);
+          console.log('Error status:', response?.status);
+          console.log('Error data:', response?.data);
+          
+          if (__DEV__) {
+            console.log('postLoginCustomerCheck - Error: ', response);
+          }
+          dispatch({ type: Types.LOGIN_FAILED_CHECK });
+          dispatch(responseError(tag, response));
+          // Сбрасываем loading state при ошибке
+          dispatch(setLoadingState(false));
+        },
+        (tag, response) => {
+          console.log('=== postLoginCustomerCheck SUCCESS callback ===');
+          console.log('Tag:', tag);
+          console.log('Success response:', response);
+          console.log('Response type:', typeof response);
+          console.log('Response keys:', response ? Object.keys(response) : 'null');
+          
+          if (__DEV__) {
+            console.log('postLoginCustomerCheck - Success: ', response);
+          }
+          dispatch({ type: Types.LOGIN_SUCCESS_CHECK, payload: response });
 
-        const { dontRedirect } = props;
-        console.log('dontRedirect:', dontRedirect);
+          const { dontRedirect } = props;
+          console.log('dontRedirect:', dontRedirect);
 
-        if (!dontRedirect) {
-          console.log('=== Redirecting to loginPassword ===');
-          console.log('Routing.loginPassword:', Routing.loginPassword);
-          NavigationService.push(Routing.loginPassword);
-        } else {
-          console.log('=== No redirect (dontRedirect=true) ===');
-        }
-      },
-    ),
-  );
+          if (!dontRedirect) {
+            console.log('=== Redirecting to loginPassword ===');
+            console.log('Routing.loginPassword:', Routing.loginPassword);
+            NavigationService.push(Routing.loginPassword);
+          } else {
+            console.log('=== No redirect (dontRedirect=true) ===');
+          }
+          // Сбрасываем loading state при успехе
+          dispatch(setLoadingState(false));
+        },
+      ),
+    );
+    console.log('=== postLoginCustomerCheck dispatch completed ===');
+  } catch (error) {
+    console.log('=== Error in postLoginCustomerCheck dispatch ===', error);
+    dispatch(setLoadingState(false));
+  }
 
-  console.log('=== Request completed, setting loading to false ===');
-  dispatch(setLoadingState(false));
   console.log('=== apiPostLoginCustomerCheck END ===');
 };
 
-export const apiPostLogin = props => async dispatch => {
+export const apiPostLogin = props => async (dispatch, getState) => {
   // --- 1. Validate form
   const error = await FormValidationManager.formLoginPassword(props);
   if (error !== null) {
@@ -159,6 +169,8 @@ export const apiPostLogin = props => async dispatch => {
         }
         dispatch({ type: Types.LOGIN_FAILED });
         dispatch(responseError(tag, response));
+        // Сбрасываем loading state при ошибке
+        dispatch(setLoadingState(false));
       },
       (tag, response) => {
         if (__DEV__) {
@@ -166,14 +178,14 @@ export const apiPostLogin = props => async dispatch => {
         }
         dispatch({ type: Types.LOGIN_SUCCESS });
         dispatch(responseSuccess(tag, response, props));
+        // Сбрасываем loading state при успехе
+        dispatch(setLoadingState(false));
       },
     ),
   );
-
-  dispatch(setLoadingState(false));
 };
 
-export const apiPostLoginResendEmail = () => async dispatch => {
+export const apiPostLoginResendEmail = () => async (dispatch, getState) => {
   dispatch(setLoginState({ prop: 'isLoginPostResendEmail', value: true }));
 
   await dispatch(
@@ -182,16 +194,18 @@ export const apiPostLoginResendEmail = () => async dispatch => {
         if (__DEV__) {
           console.log('apiPostLoginResendEmail - Error: ', response);
         }
+        // Сбрасываем loading state при ошибке
+        dispatch(setLoginState({ prop: 'isLoginPostResendEmail', value: false }));
       },
       (tag, response) => {
         if (__DEV__) {
           console.log('apiPostLoginResendEmail - Success: ', response);
         }
+        // Сбрасываем loading state при успехе
+        dispatch(setLoginState({ prop: 'isLoginPostResendEmail', value: false }));
       },
     ),
   );
-
-  dispatch(setLoginState({ prop: 'isLoginPostResendEmail', value: false }));
 };
 
 export const apiPostLoginSms = props => async (dispatch, getState) => {
@@ -220,6 +234,8 @@ export const apiPostLoginSms = props => async (dispatch, getState) => {
         }
         dispatch({ type: Types.LOGIN_FAILED_SMS });
         dispatch(responseError(tag, response));
+        // Сбрасываем loading state при ошибке
+        dispatch(setLoginState({ prop: 'isLoadingPostLoginSms', value: false }));
       },
       (tag, response) => {
         if (__DEV__) {
@@ -227,11 +243,11 @@ export const apiPostLoginSms = props => async (dispatch, getState) => {
         }
         dispatch({ type: Types.LOGIN_SUCCESS_SMS });
         dispatch(responseSuccess(tag, response, props));
+        // Сбрасываем loading state при успехе
+        dispatch(setLoginState({ prop: 'isLoadingPostLoginSms', value: false }));
       },
     ),
   );
-
-  dispatch(setLoginState({ prop: 'isLoadingPostLoginSms', value: false }));
 };
 
 export const apiPostLoginEmail = props => async (dispatch, getState) => {
@@ -260,6 +276,8 @@ export const apiPostLoginEmail = props => async (dispatch, getState) => {
         }
         dispatch({ type: Types.LOGIN_FAILED_SMS });
         dispatch(responseError(tag, response));
+        // Сбрасываем loading state при ошибке
+        dispatch(setLoginState({ prop: 'isLoadingPostLoginEmail', value: false }));
       },
       (tag, response) => {
         if (__DEV__) {
@@ -267,11 +285,11 @@ export const apiPostLoginEmail = props => async (dispatch, getState) => {
         }
         dispatch({ type: Types.LOGIN_SUCCESS_SMS });
         dispatch(responseSuccess(tag, response, props));
+        // Сбрасываем loading state при успехе
+        dispatch(setLoginState({ prop: 'isLoadingPostLoginEmail', value: false }));
       },
     ),
   );
-
-  dispatch(setLoginState({ prop: 'isLoadingPostLoginEmail', value: false }));
 };
 
 export const apiPostLoginToken = props => async (dispatch, getState) => {
@@ -296,18 +314,34 @@ export const apiPostLoginToken = props => async (dispatch, getState) => {
   );
 };
 
-export const clearDataLogin = () => async dispatch => {
+export const clearDataLogin = () => async (dispatch, getState) => {
   dispatch({ type: Types.CLEAR_DATA_LOGIN });
 };
 
-export const clearDataRememberLogin = () => async dispatch => {
+export const clearDataRememberLogin = () => async (dispatch, getState) => {
   dispatch({ type: Types.CLEAR_DATA_LOGIN_REMEMBER });
 };
 
-export const responseError = (tag, response) => async dispatch => {
+export const responseError = (tag, response) => async (dispatch, getState) => {
   const { code, message, status, code_id } = response;
 
-  if (status && (status === 401 || status === 500)) {
+  // Обрабатываем ошибку 401 (Unauthorized) - показываем пользователю
+  if (status === 401) {
+    let errorMessage = strings('error.unauthorized') || 'Ошибка авторизации. Проверьте подключение к интернету или попробуйте позже.';
+    
+    // Если есть специфичное сообщение от сервера, используем его
+    if (message && message.includes('consumer isn\'t authorized')) {
+      errorMessage = 'Ошибка доступа к сервису авторизации. Попробуйте позже.';
+    }
+    
+    dispatch({ 
+      type: Types.LOGIN_FAILED, 
+      payload: errorMessage 
+    });
+    return;
+  }
+
+  if (status === 500) {
     return;
   }
 
@@ -537,7 +571,7 @@ export const responseSuccess =
     }
   };
 
-export const setLoadingState = value => async dispatch => {
+export const setLoadingState = value => async (dispatch, getState) => {
   dispatch({
     type: Types.SET_LOADING_LOGIN,
     payload: value,

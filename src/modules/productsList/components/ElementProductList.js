@@ -23,6 +23,7 @@ import {localAssets} from '@assets/assets';
 import {Buttons, ColorTags, Style, Texts} from '../../../resources/styles/index';
 import Color from 'resources/values/Color';
 import { ItemType, MeasureUnit } from '../../product/managers/AttributeTypes';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const ElementProductList = (props) => {
   const {
@@ -77,7 +78,7 @@ const ElementProductList = (props) => {
       </View>
 
       {/* Dinitos */}
-      {/*renderDinitos(props)*/}
+      {renderDinitos(props)}
       {/* Tags */}
       {renderTags(props)}
 
@@ -145,17 +146,13 @@ const renderButton = (props) => {
     const titleButton = quantity ? strings('button.added') : strings('button.add');
     return (
       <View style={styles.containerButton}>
-        <Button
-          title={!loading ? titleButton : ''}
-          containerViewStyle={Buttons.containerButtonAllWidth}
-          buttonStyle={styleButton}
-          textStyle={
-              [Buttons.buttonText, textColor, {fontWeight: '600'}]
-          }
-          color={blackFridayStore ? Color.black : colorLoading}
-          loading={loading}
+        <TouchableOpacity
+          style={[styleButton, {justifyContent: 'center', alignItems: 'center'}]}
           onPress={!loading ? onPressAddToCart : null}
-        />
+          disabled={loading}
+        >
+          <Text style={[Buttons.buttonText, textColor, {fontWeight: '600'}]}>{titleButton}</Text>
+        </TouchableOpacity>
       </View>
     )
   }
@@ -185,12 +182,8 @@ const renderButton = (props) => {
                     <TouchableOpacity
                       style={styles.containerProductQuantityControlButton}
                       onPress={() => onPressRemove()}
-                    >
-                      <Image
-                        style={[styles.imageButton,  {tintColor : blackFridayStore ? Color.black : Color.white}]}
-                        source={assets.trash}
-                        resizeMode={'contain'}
-                      />
+                    > 
+                      <SimpleLineIcons name={'trash'} color={blackFridayStore ? Color.black : Color.white} size={25} />
                     </TouchableOpacity>
                     :
                     <TouchableOpacity
@@ -266,11 +259,7 @@ const renderListIcon = (props) => {
       style={styles.containerLists}
       onPress={onPressAddToLists}
     >
-      <Image
-        source={assets['options-vertical']}
-        style={[styles.icon, {tintColor: blackFridayStore ? Color.orangeBlackFriday : Color.second }]}
-        resizeMode={'contain'}
-      />
+      <SimpleLineIcons name={'options-vertical'} color={blackFridayStore ? Color.orangeBlackFriday : Color.second} size={25} />
     </TouchableOpacity>
   )
 };
@@ -308,7 +297,7 @@ const renderPromotions = (props, showOldPrice) => {
 const renderTags = (props) => {
   const { tags } = props;
 
-  if (tags.length === 0){
+  if (!tags || (tags && tags.length === 0)){
     return null
   }
 

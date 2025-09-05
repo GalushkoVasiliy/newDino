@@ -116,7 +116,7 @@ class CheckoutOrderStateContainer extends Component {
           title={!isLoading ? buttonText : ''}
           containerViewStyle={Buttons.containerButtonAllWidth}
           buttonStyle={[Buttons.buttonWhitePrimaryBorder, { marginTop: 0 }]}
-          textStyle={[Buttons.buttonTextBold, Texts.textColorPrimary]}
+          titleStyle={[Buttons.buttonTextBold, Texts.textColorPrimary, {width: '100%'}]}
           color={Color.primary}
           loading={isLoading}
           onPress={!isLoading ? () => onPress() : null}
@@ -125,7 +125,7 @@ class CheckoutOrderStateContainer extends Component {
           title={strings('button.continueShopping')}
           containerViewStyle={Buttons.containerButtonAllWidth}
           buttonStyle={Buttons.buttonPrimary}
-          textStyle={[Buttons.buttonTextBold, Texts.textColorWhite]}
+          titleStyle={[Buttons.buttonTextBold, Texts.textColorWhite, {width: '100%'}]}
           onPress={() => this._onPressContinueShopping()}
         />
       </View>

@@ -189,4 +189,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default itemShop;
+export default React.memo(itemShop);

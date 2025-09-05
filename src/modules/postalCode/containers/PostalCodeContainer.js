@@ -6,6 +6,7 @@ import {
   StyleSheet,
   Text,
   View,
+  TouchableOpacity,
 } from 'react-native';
 import { connect } from 'react-redux';
 import { Button } from 'react-native-elements';
@@ -61,6 +62,71 @@ class PostalCodeContainer extends Component {
   componentWillUnmount() {
     this.props.clearDataPostalCode();
   }
+
+  componentDidUpdate(prevProps) {
+    console.log('=========================== componentDidUpdate START');
+    console.log('prevProps.matched:', prevProps.matched);
+    console.log('this.props.matched:', this.props.matched);
+    console.log('prevProps.deliveryZones.length:', prevProps.deliveryZones ? prevProps.deliveryZones.length : 'undefined');
+    console.log('this.props.deliveryZones.length:', this.props.deliveryZones ? this.props.deliveryZones.length : 'undefined');
+    
+    // Check if we just received delivery zone data
+    if (prevProps.matched !== this.props.matched || 
+        prevProps.deliveryZones.length !== this.props.deliveryZones.length) {
+      console.log('=========================== Delivery zone data changed, processing...');
+      this._processDeliveryZoneData();
+    }
+  }
+
+  _processDeliveryZoneData = () => {
+    console.log('=========================== _processDeliveryZoneData START');
+    const { deliveryZones, matched, storeCode, navigationConfig } = this.props;
+    
+    console.log('Processing with props:');
+    console.log('deliveryZones:', deliveryZones);
+    console.log('deliveryZones.length:', deliveryZones ? deliveryZones.length : 'undefined');
+    console.log('matched:', matched);
+    console.log('storeCode:', storeCode);
+    
+    if (!matched || !deliveryZones || deliveryZones.length === 0) {
+      console.log('=========================== No delivery zones or not matched, showing list');
+      this.setState({ viewType: ViewType.LIST });
+      return;
+    }
+    
+    console.log('=========================== matched = true, auto-selecting store');
+    console.log('deliveryZones[0]:', deliveryZones[0]);
+    console.log('deliveryZones[0].store_code:', deliveryZones[0]?.store_code);
+    console.log('current storeCode:', storeCode);
+    console.log('storeCode comparison:', deliveryZones[0]?.store_code !== storeCode && storeCode !== '');
+    
+    const textCancel =
+      navigationConfig && navigationConfig.button_text_cancel
+        ? navigationConfig.button_text_cancel
+        : strings('deliveryZone.alert.cancel');
+    const textOk =
+      navigationConfig && navigationConfig.button_text_accept
+        ? navigationConfig.button_text_accept
+        : strings('deliveryZone.alert.accept');
+
+    if (deliveryZones[0].store_code !== storeCode && storeCode !== '') {
+      console.log('=========================== store code changed, showing warning dialog');
+      DialogManager.singleAlertTwoButtons(
+        this.props.cpChangeWarningTitle,
+        this.props.cpChangeWarningMessage,
+        textCancel,
+        textOk,
+        null,
+        () => {
+          console.log('=========================== user accepted store change, calling _setPostCodeAndCartModifications');
+          this._setPostCodeAndCartModifications();
+        },
+      );
+    } else {
+      console.log('=========================== store code same or empty, calling _setPostalCode');
+      this._setPostalCode();
+    }
+  };
 
   render() {
     const { containerStyle } = this.props;
@@ -118,7 +184,7 @@ class PostalCodeContainer extends Component {
                 styles.containerButtonUser,
               ]}
               buttonStyle={Buttons.buttonWhitePrimaryBorder}
-              textStyle={[
+              titleStyle={[
                 Buttons.buttonText,
                 Texts.textColorPrimary,
                 styles.textBold,
@@ -138,34 +204,50 @@ class PostalCodeContainer extends Component {
         <PostalCodeShopsContainer
           onSelectDeliveryZoneEnd={onSelectDeliveryZoneEnd}
         />
-        <Button
-          title={strings('button.otherPostalCode')}
-          containerViewStyle={[
+        <View
+          style={[
             Buttons.containerButtonAllWidth,
             Forms.width12,
             styles.containerButtonUser,
-          ]}
-          buttonStyle={Buttons.buttonWhitePrimaryBorder}
-          textStyle={[
-            Buttons.buttonText,
-            Texts.textColorPrimary,
-            styles.textBold,
-          ]}
-          color={Color.primary}
-          onPress={() => this._onPressOtherPostalCode()}
-        />
+          ]}>
+          <TouchableOpacity
+            style={[
+              Buttons.buttonWhitePrimaryBorder,
+              {
+                justifyContent: 'center',
+                alignItems: 'center',
+              }
+            ]}
+            onPress={() => this._onPressOtherPostalCode()}>
+            <Text
+            style={[
+              Buttons.buttonText,
+              Texts.textColorPrimary,
+              styles.textBold,
+            ]}>{strings('button.otherPostalCode')}</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     );
-  };
+  }; 
 
   /** PRIVATE METHODS **/
   _apiGetDeliveryZone = async () => {
+    console.log('=========================== _apiGetDeliveryZone START');
+    console.log('props:', this.props);
+    
     await this.props.apiGetDeliveryZone(
       this.props,
       (tag, response) => {
+        console.log('=========================== _apiGetDeliveryZone ERROR callback');
+        console.log('tag:', tag);
+        console.log('response:', response);
         this._callBackResponseError(tag, response);
       },
       (tag, response) => {
+        console.log('=========================== _apiGetDeliveryZone SUCCESS callback');
+        console.log('tag:', tag);
+        console.log('response:', response);
         this._callBackResponseSuccess(tag, response);
       },
     );
@@ -195,46 +277,20 @@ class PostalCodeContainer extends Component {
   };
 
   _callBackResponseSuccess = (tag, response) => {
-    const { cpChangeWarningMessage, cpChangeWarningTitle } = this.props;
+    console.log('=========================== _callBackResponseSuccess START');
+    console.log('tag:', tag);
+    console.log('response:', response);
+    
     switch (tag) {
       case Tags.GET_DELIVERY_ZONE:
-        const { deliveryZones, matched, storeCode, navigationConfig } =
-          this.props;
-
-        const textCancel =
-          navigationConfig && navigationConfig.button_text_cancel
-            ? navigationConfig.button_text_cancel
-            : strings('deliveryZone.alert.cancel');
-        const textOk =
-          navigationConfig && navigationConfig.button_text_accept
-            ? navigationConfig.button_text_accept
-            : strings('deliveryZone.alert.accept');
-
-        // There is delivery for that Postal Code => Get the store_code of the only item in the list.
-        if (matched) {
-          if (deliveryZones[0].store_code !== storeCode && storeCode !== '') {
-            DialogManager.singleAlertTwoButtons(
-              cpChangeWarningTitle,
-              cpChangeWarningMessage,
-              textCancel,
-              textOk,
-              null,
-              () => {
-                this._setPostCodeAndCartModifications();
-              },
-            );
-          } else {
-            this._setPostalCode();
-          }
-          return;
-        }
-        // There isn't delivery for that Postal Code => Show Delivery Zones list to select one.
-        this.setState({ viewType: ViewType.LIST });
+        console.log('=========================== GET_DELIVERY_ZONE case - data will be processed in componentDidUpdate');
+        // The actual processing will happen in componentDidUpdate when props are updated
         break;
     }
   };
 
   async _setPostCodeAndCartModifications() {
+    console.log('=========================== _setPostCodeAndCartModifications START');
     await this._setPostalCode();
     this._apiCartModifications();
   }
@@ -247,10 +303,23 @@ class PostalCodeContainer extends Component {
       matched,
       storeCode,
     } = this.props;
+    
+    console.log('=========================== _setPostalCode START');
+    console.log('deliveryZones:', deliveryZones);
+    console.log('onSelectDeliveryZoneEnd:', !!onSelectDeliveryZoneEnd);
+    console.log('postalCode:', postalCode);
+    console.log('matched:', matched);
+    console.log('storeCode:', storeCode);
+    
     const storeCodeId = deliveryZones[0].id;
     const storeDescription = deliveryZones[0].description;
     const storeCodeNew = deliveryZones[0].store_code;
     const pickupShopId = deliveryZones[0].pickup_shop_id;
+    
+    console.log('storeCodeId:', storeCodeId);
+    console.log('storeDescription:', storeDescription);
+    console.log('storeCodeNew:', storeCodeNew);
+    console.log('pickupShopId:', pickupShopId);
 
     this._setUserPostalCodeInfo(
       '',
@@ -263,6 +332,7 @@ class PostalCodeContainer extends Component {
       matched,
     );
     this._apiPostDeliveryZone();
+    console.log('=========================== calling onSelectDeliveryZoneEnd');
     onSelectDeliveryZoneEnd();
   }
 
@@ -271,9 +341,17 @@ class PostalCodeContainer extends Component {
       this.props;
     Keyboard.dismiss();
 
+    console.log('=========================== _handleFormSubmit START');
+    console.log('postalCode:', postalCode);
+    console.log('onlySelectDeliveryZoneEnd:', onlySelectDeliveryZoneEnd);
+    console.log('onSelectDeliveryZoneEnd:', !!onSelectDeliveryZoneEnd);
+
     if (onlySelectDeliveryZoneEnd) {
+      console.log('=========================== onlySelectDeliveryZoneEnd = true, calling onSelectDeliveryZoneEnd');
       return onSelectDeliveryZoneEnd(postalCode);
     }
+    
+    console.log('=========================== calling _apiGetDeliveryZone');
     this._apiGetDeliveryZone();
   };
 
@@ -348,6 +426,16 @@ class PostalCodeContainer extends Component {
     pickupShopId,
     matched,
   ) => {
+    console.log('=========================== _setUserPostalCodeInfo START');
+    console.log('shopCodeId:', shopCodeId);
+    console.log('storeDescription:', storeDescription);
+    console.log('storeCodeId:', storeCodeId);
+    console.log('storeCode:', storeCode);
+    console.log('storeCodeNew:', storeCodeNew);
+    console.log('postalCode:', postalCode);
+    console.log('pickupShopId:', pickupShopId);
+    console.log('matched:', matched);
+    
     this._setUserDataProps('shopCodeId', shopCodeId);
     this._setUserDataProps('storeDescription', storeDescription);
     this._setUserDataProps('storeCodeId', storeCodeId);
@@ -356,6 +444,8 @@ class PostalCodeContainer extends Component {
     this._setUserDataProps('postalCode', postalCode);
     this._setUserDataProps('matched', matched);
     this._setUserExtraInfoDataProps('defaultPickupShop', pickupShopId);
+    
+    console.log('=========================== _setUserPostalCodeInfo END');
   };
 
   _setUserDataProps = (prop, value) => {
@@ -423,6 +513,9 @@ const mapStateToProps = ({
   UserReducer,
   SopladeraReducer,
 }) => {
+  console.log('=========================== mapStateToProps DEBUG ===');
+  console.log('PostalCodeReducer:', PostalCodeReducer);
+  
   const {
     deliveryZoneSelected,
     deliveryZones,
@@ -432,6 +525,12 @@ const mapStateToProps = ({
     error,
     isLoading,
   } = PostalCodeReducer;
+  
+  console.log('Extracted from PostalCodeReducer:');
+  console.log('deliveryZones:', deliveryZones);
+  console.log('deliveryZones.length:', deliveryZones ? deliveryZones.length : 'undefined');
+  console.log('matched:', matched);
+  
   const { accessToken, storeCode, oldStoreCode } = UserReducer;
   const { isLoadingSopladera } = SopladeraReducer;
   const {
@@ -441,7 +540,7 @@ const mapStateToProps = ({
     navigationConfig,
   } = AppReducer;
 
-  return {
+  const result = {
     deliveryZoneSelected,
     deliveryZones,
     error,
@@ -459,6 +558,11 @@ const mapStateToProps = ({
     cpChangeWarningTitle,
     navigationConfig,
   };
+  
+  console.log('mapStateToProps result:', result);
+  console.log('=========================== mapStateToProps END ===');
+  
+  return result;
 };
 
 const mapStateToPropsAction = {

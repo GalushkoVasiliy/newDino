@@ -31,16 +31,18 @@ class HeaderList extends Component {
     }
     return (
       <TouchableOpacity style={styles.container} onPress={onPress}>
-        {icon}
-        {image !== undefined ? (
-          <Image
-            style={styles.imageIcon}
-            source={image}
-            resizeMode={'contain'}
-          />
-        ) : (
-          <View />
-        )}
+        <View style={styles.iconContainer}>
+          {icon}
+          {image !== undefined ? (
+            <Image
+              style={styles.imageIcon}
+              source={image}
+              resizeMode={'contain'}
+            />
+          ) : (
+            <View />
+          )}
+        </View>
 
         <Text style={[Texts.title, styles.textTitle]}>{title}</Text>
         {title && hasRightArrow ? (
@@ -78,7 +80,10 @@ const styles = StyleSheet.create({
     width: icon,
     height: icon,
     tintColor: Color.gray,
-    marginRight: Style.PADDING_LESS4,
+  },
+  iconContainer: {
+    marginRight: 10,
+    width: 25
   },
   textTitle: {
     flex: 1,

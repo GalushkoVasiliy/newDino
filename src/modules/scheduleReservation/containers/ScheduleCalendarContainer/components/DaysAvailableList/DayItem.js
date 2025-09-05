@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Buttons } from '../../../../../../resources/styles';
 import Color from '../../../../../../resources/values/Color';
-import { Button } from 'react-native-elements';
+import { TouchableOpacity } from 'react-native';
 import { DinoText } from '../../../../../../components';
 import { styles } from '../../ScheduleCalendarContainer.style';
 
-export const DayItem = ({
+const DayItem = ({
   blackFridayStore,
   onPressDay,
   selectDay,
@@ -13,35 +13,47 @@ export const DayItem = ({
   isFind,
   index,
 }) => {
-  let isSelect = false;
+  const isSelected = useMemo(() => {
+    if (selectDay === undefined) return false;
+    return item.date === selectDay.date && isFind;
+  }, [item.date, selectDay, isFind]);
 
-  if (selectDay !== undefined) {
-    isSelect = item.date === selectDay.date && isFind;
-  }
+  const { buttonStyle, textStyle } = useMemo(() => {
+    const baseStyles = {
+      buttonStyle: isSelected ? Buttons.buttonPrimary : Buttons.buttonWhitePrimaryBorder,
+      textStyle: isSelected ? Color.white : Color.primary,
+    };
 
-  let buttonStyle = isSelect
-    ? Buttons.buttonPrimary
-    : Buttons.buttonWhitePrimaryBorder;
-  let textStyle = isSelect ? Color.white : Color.primary;
+    if (blackFridayStore) {
+      return {
+        buttonStyle: isSelected ? Buttons.buttonPrimaryBlackFriday : Buttons.buttonWhiteBlackBorder,
+        textStyle: Color.black,
+      };
+    }
 
-  if (blackFridayStore) {
-    buttonStyle = isSelect
-      ? Buttons.buttonPrimaryBlackFriday
-      : Buttons.buttonWhiteBlackBorder;
-    textStyle = isSelect ? Color.black : Color.black;
-  }
+    return baseStyles;
+  }, [isSelected, blackFridayStore]);
+
+  const buttonStyles = useMemo(() => [
+    buttonStyle,
+    styles.buttonDays
+  ], [buttonStyle]);
+
+  const dayText = useMemo(() => 
+    item.date.substring(0, 2), 
+    [item.date]
+  );
 
   return (
-    <Button
-      title={
-        <DinoText color={textStyle} size="h5">
-          {item.date.substring(0, 2)}
-        </DinoText>
-      }
-      containerViewStyle={styles.containerButtonDay}
-      buttonStyle={[buttonStyle, styles.buttonDays]}
-      color={textStyle}
+    <TouchableOpacity
+      style={[buttonStyles, isSelected && {backgroundColor: '#1C752C'}, {justifyContent: 'center', alignItems: 'center', paddingHorizontal: 10, width: '15%'}]}
       onPress={() => onPressDay(item, index)}
-    />
+    >
+      <DinoText color={textStyle} size="h5">
+        {dayText}
+      </DinoText>
+    </TouchableOpacity>
   );
 };
+
+export default React.memo(DayItem);

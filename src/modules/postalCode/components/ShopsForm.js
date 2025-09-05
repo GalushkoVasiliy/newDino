@@ -10,7 +10,7 @@ import {
   Button,
 } from 'react-native-elements';
 // Components
-import {TextInputLayoutPickerItem} from '../../../components';
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 
 // Resources
 import { Buttons, Forms, Texts } from '../../../resources/styles/index';
@@ -97,7 +97,7 @@ const renderSendButton = (isLoading, onPress, title) => {
       title={!isLoading ? title : ''}
       containerViewStyle={Buttons.containerButtonAllWidth}
       buttonStyle={ [Buttons.buttonPrimary, {marginTop: Style.PADDING}] }
-      textStyle={ [Buttons.buttonText, Texts.textColorWhite] }
+      titleStyle={ [Buttons.buttonText, Texts.textColorWhite, {textAlign: 'center', width: '100%'} ] }
       color={Color.white}
       loading={isLoading}
       onPress={ onPress }

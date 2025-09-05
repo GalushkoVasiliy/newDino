@@ -38,6 +38,7 @@ import {
   getRGPDEmployeeTitle,
   getRGPDEmployeeUrl,
 } from '../../services/app/manager/AppManager';
+import { CheckBoxItem } from '../../components';
 
 const TRANSITION = 300; // 0.3 seconds
 
@@ -95,8 +96,7 @@ class LightBoxRGPDContainer extends Component {
               separatorEnd={LinkLegalSeparator.END}
               onPressLink={() => this._onPressLegal(urlRGPD)}
             />
-
-            {/*<CheckBoxItem
+            <CheckBoxItem
               containerStyle={styles.containerInfoCheckBox}
               // textStyle={ [Texts.textNormal, Texts.textColorWhite, styles.textCheckBox] }
               text={''}
@@ -119,7 +119,7 @@ class LightBoxRGPDContainer extends Component {
                 </View>
               }
               onPress={this._handleValueChange}
-            />*/}
+            />
           </View>
         </ScrollView>
 

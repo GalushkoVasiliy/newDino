@@ -4,8 +4,7 @@ import Config from 'react-native-config';
 import {Button} from 'react-native-elements';
 
 // Components
-import {TextInputLayoutPickerItem} from 'components';
-
+import TextInputLayoutPickerItem from '../../components/TextInputLayoutPickerItem';
 // Resources
 import {strings} from 'resources/locales/i18n';
 import {Buttons, Style, Texts} from 'resources/styles';

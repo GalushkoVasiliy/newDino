@@ -13,7 +13,6 @@ import {
   CheckBoxItem,
   LinkLegal,
   TextInputLayoutItem,
-  TextInputLayoutPickerItem
 } from '../../../components';
 
 // Resources

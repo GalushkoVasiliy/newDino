@@ -6,9 +6,7 @@ import {
   View
 } from 'react-native';
 // Components
-import {TextInputLayoutPickerItem} from '../../../components';
-
-// Resources
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 import {Forms} from '../../../resources/styles';
 import Color from '../../../resources/values/Color';
 
@@ -25,12 +23,14 @@ const ShopsPicker = (props) => {
     color
   } = props;
 
+  console.log('=========================== props ShopsPicker', props);
+
+
   return (
     <KeyboardAvoidingView
       behavior={ Platform.OS === 'ios' ? 'padding' : undefined }
     >
       <View style={ [Forms.containerForm, Forms.widthFull, { alignItems: 'center' }] }>
-        {/* Shop */}
         <TouchableOpacity
           style={{ width: '100%', height: '100%' }}
           onPress={onPress}

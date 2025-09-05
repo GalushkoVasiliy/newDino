@@ -207,6 +207,7 @@ const itemSize = Style.DEVICE_WIDTH / 1.2;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Color.white,
   },
   containerDate: {
     //flexDirection: 'row',

@@ -177,6 +177,14 @@ class PinCodeContainer extends Component {
       pincode,
       recoveryPlatform = RecoveryPlatformType.SMS,
     } = this.props;
+    
+    // Получаем codeId из route.params
+    const { codeId } = this.props.route?.params || {};
+    
+    console.log('=========================== renderContent');
+    console.log('route.params:', this.props.route?.params);
+    console.log('codeId from route:', codeId);
+    
     const isLoading =
       isLoadingAccessData ||
       isLoadingRegister ||
@@ -200,9 +208,6 @@ class PinCodeContainer extends Component {
     return (
       <View style={styles.container}>
         <View style={styles.containerFlex}>
-          <FloatingCloseButton
-            containerStyle={{ paddingTop: 0, paddingRight: 0 }}
-          />
           <Title title={title} textTitleStyle={{ color: Color.primary }} />
           <View style={styles.containerText}>
             <Text style={Texts.textNormal}>
@@ -268,8 +273,8 @@ class PinCodeContainer extends Component {
             Buttons.containerButtonAllWidth,
             { marginTop: Style.PADDING2 },
           ]}
-          buttonStyle={Buttons.buttonPrimary}
-          textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+          buttonStyle={[Buttons.buttonPrimary, {width: '100%', justifyContent: 'center', alignItems: 'center'}]}
+          titleStyle={[Buttons.buttonText, Texts.textColorWhite, {width: '100%', textAlign: 'center'}]}
           color={Color.white}
           loading={isLoading}
           onPress={!isLoading ? () => this._onPressButton() : null}
@@ -287,15 +292,15 @@ class PinCodeContainer extends Component {
   };
 
   _apiPostCustomerCodeResend = () => {
-    const { codeId } = this.props;
+    const { codeId } = this.props.route?.params || {};
+    console.log('=========================== _apiPostCustomerCodeResend');
+    console.log('codeId:', codeId);
     this.props.apiPostCustomerCodeResend({ codeId }, () => this.startRenew());
   };
 
   _onPressButton = () => {
     const {
-      codeId,
       pincode,
-      lastScene,
       checkBoxRememberLogin,
       usernameLogin,
       phoneLogin,
@@ -304,42 +309,87 @@ class PinCodeContainer extends Component {
       accessToken,
       storeCode,
     } = this.props;
-
+    
+    // Получаем codeId и lastScene из route.params
+    const { codeId, lastScene } = this.props.route?.params || {};
+    
+    // Если lastScene не определен или содержит placeholder, определяем его по контексту
+    let actualLastScene = lastScene;
+    if (!actualLastScene || actualLastScene.includes('TODO')) {
+      // Определяем lastScene по контексту
+      if (this.props.isLoadingRegister) {
+        actualLastScene = Routing.register;
+      } else if (this.props.isLoadingPostLoginSms) {
+        actualLastScene = Routing.loginPassword;
+      } else if (this.props.isLoadingAccessData) {
+        actualLastScene = Routing.accessData;
+      } else if (this.props.isLoadingPutCustomerSecurity) {
+        actualLastScene = Routing.myAccountSecurity;
+      } else {
+        // По умолчанию считаем, что это регистрация
+        actualLastScene = Routing.register;
+      }
+    }
+    
+    console.log('=========================== _onPressButton START');
+    console.log('pincode:', pincode);
+    console.log('lastScene from params:', lastScene);
+    console.log('actualLastScene:', actualLastScene);
+    console.log('codeId:', codeId);
+    console.log('route.params:', this.props.route?.params);
+    
+    // Проверяем, что codeId существует
+    if (!codeId) {
+      console.log('=========================== ERROR: codeId is missing');
+      return;
+    }
+    
     const error = FormValidationManager.formPinCode(pincode);
+    console.log('validation error:', error);
 
     if (error !== null) {
+      console.log('=========================== VALIDATION ERROR');
       return this._handleValueChange('error', error);
     }
 
+    console.log('=========================== VALIDATION PASSED');
     this._handleValueChange('error', null);
 
-    if (lastScene === Routing.accessData) {
+    if (actualLastScene === Routing.accessData) {
+      console.log('=========================== ROUTING TO accessData');
       if (isPasswordRequest) {
+        console.log('=========================== PASSWORD REQUEST');
         return this.props.apiPutCustomerNewPassword(
           { codeId, pincode, dontValidation: true, accessToken, storeCode },
           () => {
+            console.log('=========================== PASSWORD SUCCESS');
             Routing.pop();
           },
         );
       }
+      console.log('=========================== CUSTOMER INFO REQUEST');
       this.props.apiPutCustomerInfo(
         { codeId, pincode, dontValidation: true, accessToken, storeCode },
         () => {
+          console.log('=========================== CUSTOMER INFO SUCCESS');
           Routing.pop();
         },
       );
     }
 
-    if (lastScene === Routing.register) {
+    if (actualLastScene === Routing.register) {
+      console.log('=========================== ROUTING TO register');
       this.props.apiPostRegister(
         { ...this.props, codeId, pincode: pincode, dontValidation: true },
         () => {
+          console.log('=========================== REGISTER SUCCESS');
           Routing.pop();
         },
       );
     }
 
-    if (lastScene === Routing.loginPassword) {
+    if (actualLastScene === Routing.loginPassword) {
+      console.log('=========================== ROUTING TO loginPassword');
       this.props.apiPostLoginSms(
         {
           codeId,
@@ -351,22 +401,27 @@ class PinCodeContainer extends Component {
           phoneCode,
         },
         () => {
+          console.log('=========================== LOGIN SMS SUCCESS');
           Routing.pop();
         },
       );
     }
 
-    if (lastScene === Routing.myAccountSecurity) {
+    if (actualLastScene === Routing.myAccountSecurity) {
+      console.log('=========================== ROUTING TO myAccountSecurity');
       this.props.apiPutCustomerSecurity(
         {
           codeId,
           pincode,
         },
         () => {
+          console.log('=========================== SECURITY SUCCESS');
           Routing.pop();
         },
       );
     }
+    
+    console.log('=========================== _onPressButton END');
   };
 }
 
@@ -375,6 +430,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: Style.PADDING,
     paddingBottom: Style.PADDING_LESS5,
+    backgroundColor: Color.white,
   },
   containerFlex: {
     flex: 1,

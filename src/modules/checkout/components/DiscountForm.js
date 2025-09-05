@@ -63,7 +63,7 @@ const DiscountForm = (props) => {
           title={!isLoading ? buttonName : ''}
           containerViewStyle={ [Buttons.containerButtonAllWidth, styles.containerButton] }
           buttonStyle={ [Buttons.buttonWhitePrimaryBorder, {height: ButtonSize.BUTTON_65, marginTop: 0}] }
-          textStyle={ [Texts.textColorPrimary, styles.textButton] }
+          titleStyle={ [Texts.textColorPrimary, styles.textButton] }
           color={Color.primary}
           loading={isLoading}
           onPress={ !isLoading ? onPress : null }

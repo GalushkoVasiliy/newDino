@@ -123,16 +123,28 @@ class ProductsListContainer extends Component {
     await this.props.deleteDataState();
     await this.props.deleteDataFilterAndBrand();
 
-    if (previousScene !== Routing.search) {
+    console.log('=== ProductsListContainer DEBUG ===');
+    console.log('1-Props:', this.props);
+    console.log('1idCategory:', this.props.idCategory);
+    console.log('1previousScene:', this.props.previousScene);
+    console.log('1idCategorySelect:', this.props.idCategorySelect);
+    console.log('storeCode:', this.props.storeCode);
+    console.log('bannerIncludeFilters:', this.props.bannerIncludeFilters);
+    console.log('bannerCategoriesFilters:', this.props.bannerCategoriesFilters);
+
+    console.log('1-route?.params?.previousScene:', this.props.route?.params?.previousScene, '===Routing.search=', Routing.search);
+      
+    if (this.props.route?.params?.previousScene !== Routing.search) {
+      console.log('huy 2')
       await this._apiGetCategoriesId();
       await this._getFiltersProductList();
       await this._getFiltersBrand();
 
       await Analytics.logEventViewCategories(idCategorySelect, storeCode);
       if (
-        previousScene === 'Home' &&
+        route?.params?.previousScene === 'Home' &&
         bannerIncludeFilters &&
-        bannerCategoriesFilters
+        bannerCategoriesFilters 
       ) {
         await this._getFiltersFilterBanner();
         await this._getBrandFilterBanner();
@@ -146,8 +158,8 @@ class ProductsListContainer extends Component {
   }
 
   async componentDidUpdate(prevProps) {
-    if (prevProps.previousScene !== this.props.previousScene) {
-      if (this.props.previousScene === Routing.search) {
+    if (prevProps.route?.params?.previousScene !== this.props.route?.params?.previousScene) {
+      if (this.props.route?.params?.previousScene === Routing.search) {
         await this.props.deleteDataFilter();
         await this.props.setIdSelectCategories('');
         await this.props.deleteDataState();
@@ -156,7 +168,7 @@ class ProductsListContainer extends Component {
 
     if (
       prevProps.idCategorySelect !== this.props.idCategorySelect &&
-      this.props.previousScene !== Routing.search &&
+      this.props.route?.params?.previousScene !== Routing.search &&
       this.props.loading === 'false'
     ) {
       this.setState({ search: '', searchInput: '' });
@@ -200,7 +212,7 @@ class ProductsListContainer extends Component {
       this._scrollToIndex();
     }
   }
-
+  
   render() {
     return (
       <SafeAreaView style={styles.container}>
@@ -215,7 +227,7 @@ class ProductsListContainer extends Component {
 
   renderContent() {
     const { search } = this.state;
-    if (this.props.previousScene === Routing.search && !search) {
+    if (this.props.route?.params?.previousScene === Routing.search && !search) {
       return this.renderSearchHistory();
     }
     return this.renderElementFilter();
@@ -223,9 +235,9 @@ class ProductsListContainer extends Component {
 
   renderSearch() {
     const { searchInput } = this.state;
-    const { previousScene } = this.props;
+    const { route } = this.props;
 
-    if (previousScene !== Routing.search) {
+    if (route?.params?.previousScene !== Routing.search) {
       return null;
     }
 
@@ -267,7 +279,7 @@ class ProductsListContainer extends Component {
         ? { flex: 1, minHeight: 100 }
         : { flex: 1, minHeight: 100 };
 
-    if (this.props.previousScene === Routing.search && !search) {
+    if (this.props.route?.params?.previousScene === Routing.search && !search) {
       return <View />;
     }
 
@@ -349,7 +361,7 @@ class ProductsListContainer extends Component {
     const FilterIsActive = getFilterIsActive(dataFilter);
     const BrandIsActive = getFilterIsActive(dataBrand);
 
-    if (this.props.previousScene === Routing.search && !search) {
+    if (this.props.route?.params?.previousScene === Routing.search && !search) {
       return <View />;
     }
 
@@ -382,7 +394,8 @@ class ProductsListContainer extends Component {
 
   /** PRIVATE METHODS **/
   _apiGetCategoriesId = async () => {
-    const { idCategory } = this.props;
+    const { idCategory } = this.props.route?.params;
+    console.log('huy 3')
     await this.props.apiGetCategoriesId(this.props, idCategory);
   };
 
@@ -516,9 +529,9 @@ class ProductsListContainer extends Component {
   }
 
   _onFlatListRefresh = async () => {
-    const { previousScene } = this.props;
+    const { route } = this.props;
 
-    if (previousScene === Routing.search) {
+    if (route?.params?.previousScene === Routing.search) {
       await this._apiGetSearch();
     } else {
       await this._apiGetCategoriesId();
@@ -755,9 +768,9 @@ class ProductsListContainer extends Component {
   };
 
   _renderButtonSeeAllResult = () => {
-    const { isLoading, data, showSeeMore, previousScene } = this.props;
+    const { isLoading, data, showSeeMore, route } = this.props;
 
-    if (previousScene !== Routing.search || !showSeeMore || data.length === 0) {
+    if (route?.params?.previousScene !== Routing.search || !showSeeMore || data.length === 0) {
       return null;
     }
 

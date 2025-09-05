@@ -19,7 +19,7 @@ import { getAddressFromArrayInputPicker } from '../../myAccount/addresses/action
 // Components
 import { CheckBoxItem } from 'components';
 import NewAddressForm from '../components/NewAddressForm';
-import CommentsForm from '../components/CommentsForm';
+// import CommentsForm from '../components/CommentsForm';
 import Title from '../components/Title';
 
 // Containers
@@ -41,7 +41,7 @@ class CheckoutHomeDeliveryContainer extends Component {
       <View>
         {this.renderDeliveryAddress()}
         {this.renderScheduleSelected()}
-        {this.renderFormComments()}
+        {/* {this.renderFormComments()} */}
       </View>
     );
   }
@@ -149,15 +149,15 @@ class CheckoutHomeDeliveryContainer extends Component {
     );
   }
 
-  renderFormComments() {
-    const { comments } = this.props;
-    return (
-      <CommentsForm
-        commentsValue={comments}
-        onValueChange={this._handleValueChange}
-      />
-    );
-  }
+  // renderFormComments() {
+  //   const { comments } = this.props;
+  //   return (
+  //     <CommentsForm
+  //       commentsValue={comments}
+  //       onValueChange={this._handleValueChange}
+  //     />
+  //   );
+  // }
 
   renderInfoZoneDescription() {
     const { cart } = this.props;

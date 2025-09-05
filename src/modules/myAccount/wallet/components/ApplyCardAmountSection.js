@@ -25,7 +25,7 @@ const ApplyCardAmountSection = ({
           styles.containerButton,
         ]}
         buttonStyle={[Buttons.buttonWhitePrimaryBorder, { marginTop: 0 }]}
-        textStyle={[
+        titleStyle={[
           Buttons.buttonText,
           Texts.textColorPrimary,
           textButtonStyle,

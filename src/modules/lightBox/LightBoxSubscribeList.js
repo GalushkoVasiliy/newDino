@@ -18,8 +18,8 @@ import {
 } from 'modules/myAccount/lists/ListsActions';
 
 // Components
-import {FloatingCloseButton, TextInputLayoutPickerItem} from 'components';
-
+import {FloatingCloseButton} from 'components';
+import TextInputLayoutPickerItem from '../../components/TextInputLayoutPickerItem';
 // Resources
 import {strings} from 'resources/locales/i18n';
 import {Buttons, Style, Texts} from 'resources/styles'

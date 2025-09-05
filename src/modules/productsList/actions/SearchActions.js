@@ -1,4 +1,4 @@
-import Types from '../Types'
+import Types from '../../search/Types'
 
 // Actions
 import {getFiltersCategories} from '../../filters/FiltersAction';
@@ -10,17 +10,21 @@ import Analytics from '../../../services/analytics/Analytics';
 
 
 export const apiGetSearch = (props, search, moreResult, suggest) => async(dispatch) => {
-
+  console.log('apiGetSearch start =====================>', props);
   dispatch(setLoadingState(true));
+
   await dispatch(getSearch(
     props, search, moreResult,
     (tag, response) => {
       if (__DEV__) console.log('apiGetSearch - Error: ', response);
-      dispatch({ type: Types.GET_PRODUCT_LIST_FAILED });
+      console.log('response error =====================>', response);
+      dispatch({ type: Types.GET_SEARCH_FAILED });
       dispatch(setLoadingState(false));
     },
     (tag, response) => {
       if (__DEV__) console.log('apiGetSearch- Success: ', response);
+
+      console.log('response =====================>', response);
 
 
       if (response.suggest){
@@ -34,7 +38,7 @@ export const apiGetSearch = (props, search, moreResult, suggest) => async(dispat
       dispatch(setProductListState({prop: "data", value: []}));
 
       dispatch({
-        type: Types.GET_PRODUCT_LIST_SUCCESS,
+        type: Types.GET_SEARCH_SUCCESS,
         payload: response
       });
 
@@ -71,7 +75,7 @@ export const deleteDataSearchHistory = () => async(dispatch) => {
 
 export const setLoadingState = (value) => async(dispatch) => {
   dispatch({
-      type: Types.SET_LOADING_PRODUCT_LIST,
+      type: Types.SET_LOADING_SEARCH,
       payload: value
   })
 };

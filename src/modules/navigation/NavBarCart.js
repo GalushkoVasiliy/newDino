@@ -26,15 +26,12 @@ import { ListType } from '../myAccount/lists/managers/ListsTypes';
 import DialogManager from 'utils/managers/DialogManager';
 
 // Resources
-import { getAsset } from 'resources/assets/assets';
 import { strings } from 'resources/locales/i18n';
 import { Buttons, Style, Texts } from 'resources/styles';
 import Color from 'resources/values/Color';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 class NavBarCart extends Component {
-  state = {
-    assets: getAsset(),
-  };
 
   render() {
     return (
@@ -79,14 +76,15 @@ class NavBarCart extends Component {
         <TouchableOpacity
           style={[Buttons.buttonTransparent, styles.containerButton]}
           onPress={() => this._onPressAddToList()}>
-          <Image
+          {/* <Image
             style={[
               styles.icon,
               { tintColor: blackFridayStore ? Color.black : Color.second },
             ]}
             source={this.state.assets['options-vertical']}
             resizeMode={'contain'}
-          />
+          /> */}
+          <SimpleLineIcons name="options-vertical" size={24} color={blackFridayStore ? Color.black : Color.second} />
           <Text style={[Texts.textNormal, Texts.textColorGray]}>
             {strings('button.addToLists')}
           </Text>
@@ -95,14 +93,15 @@ class NavBarCart extends Component {
         <TouchableOpacity
           style={[Buttons.buttonTransparent, styles.containerButton]}
           onPress={!isLoading ? () => this._onPressClearCart() : null}>
-          <Image
+          {/* <Image
             style={[
               styles.icon,
               { tintColor: blackFridayStore ? Color.black : Color.second },
             ]}
             source={this.state.assets.trash}
             resizeMode={'contain'}
-          />
+          /> */} 
+          <SimpleLineIcons name="trash" size={24} color={blackFridayStore ? Color.black : Color.second} />
           <Text style={[Texts.textNormal, Texts.textColorGray]}>
             {strings('button.clearCart')}
           </Text>

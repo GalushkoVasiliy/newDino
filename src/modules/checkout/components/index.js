@@ -1,14 +1,14 @@
 export * from './ApplyCouponDiscountSection';
 export * from './CheckoutPaymentContainer';
 export * from './CheckoutShippingWay';
-export * from './CommentsForm';
+export { default as CommentsForm } from './CommentsForm';
 export * from './CouponsAppliedSummary';
 export * from './DiscountBPForm';
 export * from './DiscountCardCouponForm';
 export * from './DiscountForm';
 export * from './ElementDoNotForget';
 export * from './ModalGiftCardSelectPrice';
-export * from './NewAddressForm';
+export { default as NewAddressForm } from './NewAddressForm';
 export * from './PickupOrderForm';
-export * from './ShopsPicker';
-export * from './Title';
+export { default as ShopsPicker } from './ShopsPicker';
+export { default as Title } from './Title';

@@ -15,6 +15,7 @@ import {onBackAndroid} from './NavManager';
 import {getAsset} from '@assets/assets';
 import {Style, Texts} from '../../resources/styles';
 import Color from '../../resources/values/Color';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 
 class NavBarTitle extends Component {
@@ -31,18 +32,13 @@ class NavBarTitle extends Component {
           {/* Left icon */}
           <TouchableOpacity
             style={styles.containerLeft}
-            onPress={onPress ? () => onPress() : onBackAndroid}
-          >
-            <Image
-              style={styles.image}
-              source={this.state.assets['arrow-left']}
-              resizeMode={'center'}
-            />
+            onPress={onPress ? () => onPress() : onBackAndroid}>
+            <SimpleLineIcons name="arrow-left" size={24} color={Color.second} />
           </TouchableOpacity>
           {/* Title */}
           <View style={styles.containerImage}>
             <Text style={ [Texts.title, Texts.textColorSecond, Texts.alignCenter] }>
-              {title} 1
+              {title}
             </Text>
           </View>
           {/* Right icon */}

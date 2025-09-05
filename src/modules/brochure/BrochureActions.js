@@ -17,11 +17,20 @@ export const findBrochure = (array, value) => {
 };
 
 export const getPublitasBrochuresApi = () => async dispatch => {
+  console.log('=== getPublitasBrochuresApi action DEBUG ===');
+  console.log('Starting API call...');
+
   dispatch(setIsLoadingBrochures(true));
   dispatch(clearError());
+
+  console.log('Dispatched loading and clear error actions');
+
   await dispatch(
     getPublitasBrochure(
       (tag, response) => {
+        console.log('=== getPublitasBrochuresApi - Error callback ===');
+        console.log('Tag:', tag);
+        console.log('Response:', response);
         if (__DEV__) {
           console.log('getPublitasBrochuresApi - Error: ', response);
         }
@@ -31,6 +40,9 @@ export const getPublitasBrochuresApi = () => async dispatch => {
         });
       },
       (tag, response) => {
+        console.log('=== getPublitasBrochuresApi - Success callback ===');
+        console.log('Tag:', tag);
+        console.log('Response:', response);
         if (__DEV__) {
           console.log('getPublitasBrochuresApi - Success: ', response);
         }
@@ -41,6 +53,8 @@ export const getPublitasBrochuresApi = () => async dispatch => {
       },
     ),
   );
+
+  console.log('API call completed, setting loading to false');
   dispatch(setIsLoadingBrochures(false));
 };
 

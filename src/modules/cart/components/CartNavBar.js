@@ -1,9 +1,8 @@
-import React, { Component } from 'react';
+import React from 'react';
 import {
   StyleSheet,
   Text,
   View,
-  Image,
   TouchableOpacity
 } from 'react-native';
 import { connect } from 'react-redux';
@@ -11,46 +10,32 @@ import { connect } from 'react-redux';
 import {getCartTotalItems} from 'modules/cart/CartActions';
 
 // Resources
-import {getAsset} from 'resources/assets/assets';
 import {Style} from 'resources/styles';
 import Color from 'resources/values/Color';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
+const CartNavBar = (props) => {
+  const { blackFridayStore, cart, onPress, sopladeraPostcode, postalCode } = props;
+  const totalItems = getCartTotalItems(cart);
+  let color = Color.second;
 
-class CartNavBar extends Component {
-
-  state = {
-    assets: getAsset()
-  };
-
-  render() {
-    const { blackFridayStore, cart, onPress, sopladeraPostcode, postalCode } = this.props;
-    const totalItems = getCartTotalItems(cart);
-
-    let color = Color.second;
-
-    if (sopladeraPostcode === postalCode){
-      color = Color.primaryOrange;
-    }
-
-    if (blackFridayStore){
-      color = Color.black;
-    }
-
-
-    return (
-      <TouchableOpacity
-        style={styles.containerIcon}
-        onPress={onPress}
-      >
-        <Image
-          style={[styles.image, {tintColor: color}]}
-          source={this.state.assets.basket}
-          resizeMode={'contain'}
-        />
-        { renderBadge(totalItems, this.props) }
-      </TouchableOpacity>
-    );
+  if (sopladeraPostcode === postalCode){
+    color = Color.primaryOrange;
   }
+
+  if (blackFridayStore){
+    color = Color.black;
+  }
+
+  return (
+    <TouchableOpacity
+      style={styles.containerIcon}
+      onPress={onPress}
+    >
+      <SimpleLineIcons name="basket" size={24} color={color} />
+      { renderBadge(totalItems, props) }
+    </TouchableOpacity>
+  );
 }
 
 const renderBadge = (totalItems, props) => {
@@ -104,12 +89,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   containerIcon: {
-    flex: 0.15,
     height: size,
     width: size,
     justifyContent: 'center',
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    width: '100%',
   },
   image: {
     width: iconSize,

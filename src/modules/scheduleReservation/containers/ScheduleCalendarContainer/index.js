@@ -45,6 +45,7 @@ const ScheduleCalendarContainer = props => {
         shippingGeneralPrice={shippingGeneralPrice}
         {...props}
       />
+      <View style={{ height: 20 }} />
     </View>
   );
 };

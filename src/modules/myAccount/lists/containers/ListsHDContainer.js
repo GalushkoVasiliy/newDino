@@ -156,7 +156,7 @@ class ListsHDContainer extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Color.graySoft,
+    backgroundColor: Color.white,
     //paddingTop: Style.PADDING,
     //paddingBottom: Style.PADDING,
   },

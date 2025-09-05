@@ -1,13 +1,13 @@
-import React from 'react';
-import { Text, View } from 'react-native';
-import DatePicker from 'react-native-datepicker';
+import React, { useEffect, useState } from 'react';
+import { Text, TouchableOpacity, View, Modal } from 'react-native';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 // Resources
-import { strings } from '../resources/locales/i18n';
-import { DatePickerStyle, Forms, Style } from '../resources/styles';
+import { Forms, Style } from '../resources/styles';
 import Color from '../resources/values/Color';
-
+import moment from 'moment';
 const TextInputLayoutDatePickerItem = props => {
+  const [open, setOpen] = useState(false)
   const {
     reference,
     placeholder,
@@ -36,6 +36,40 @@ const TextInputLayoutDatePickerItem = props => {
     });
   }
 
+  const getValidDate = (dateValue) => {
+    console.log('=========================== getValidDate', dateValue);
+    if (!dateValue || dateValue.length === 0) {
+      return new Date();
+    }
+    
+    try {
+      const date = new Date(dateValue);
+      // Проверяем, что дата валидна
+      if (isNaN(date.getTime())) {
+        return new Date();
+      }
+      return date;
+    } catch (error) {
+      console.log('Invalid date value:', dateValue, error);
+      return new Date();
+    }
+  };
+
+  const [date, setNewDate] = useState(new Date());
+  console.log('=========================== getValidDate 2', value);
+
+  const setDate = (event, date) => {
+    const {
+      type,
+      nativeEvent: {timestamp},
+    } = event;
+
+    setOpen(false)
+    setNewDate(timestamp);
+    onValueChange(field,  moment(timestamp).format('DD/MM/YYYY') );
+    console.log('=========================== setDate', event, date);
+  };
+
   return (
     <View style={containerStyles || Forms.width12}>
       {label ? (
@@ -59,22 +93,21 @@ const TextInputLayoutDatePickerItem = props => {
               : colorBorderLine || Color.grayInputBorder,
           },
         ]}>
-        <DatePicker
-          placeholder={placeholder}
-          ref={reference}
-          style={Forms.datePickerContainer}
-          customStyles={DatePickerStyle}
-          showIcon={showIcon}
-          // hideText={false}
-          date={value}
-          mode="date"
-          format="DD/MM/YYYY"
-          // minDate={new Date()}
-          {...(hasMaxDate ? { maxDate: maxDateValue || new Date() } : {})}
-          confirmBtnText={strings('button.confirm')}
-          cancelBtnText={strings('button.cancel')}
-          onDateChange={date => onValueChange(field, date)}
-        />
+          <TouchableOpacity style={{borderWidth: 1, width: '100%', height: 60, justifyContent: 'center', alignItems: 'flex-start', paddingLeft: 15}} onPress={
+            () => {
+              setOpen(true)
+            }
+          }>
+            <Text style={{color: 'black'}}>{date ? moment(date).format('DD/MM/YYYY') : placeholder}</Text>
+          </TouchableOpacity>
+          <Modal visible={open} onRequestClose={() => setOpen(false)}>
+            <DateTimePicker
+              mode="date"
+              value={new Date(date)}
+              onChange={setDate}
+              maximumDate={new Date(2025, 8, 5)}
+            />
+          </Modal>
       </View>
     </View>
   );
@@ -89,7 +122,6 @@ const renderInputLayoutError = (error, elementError) => {
     );
   }
 
-  // No error
   return <View />;
 };
 

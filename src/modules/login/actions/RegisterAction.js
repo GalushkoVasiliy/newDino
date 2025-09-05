@@ -43,24 +43,32 @@ export const apiPostRegister = (props, callbackSuccess) => async (dispatch) => {
   dispatch({ type: Types.REGISTER_START });
   dispatch(setLoadingState(true));
 
-  await dispatch(postRegister(
-    props,
-    (tag, response) => {
-      if (__DEV__) console.log('apiPostRegister - Error: ', response);
-      dispatch({ type: Types.REGISTER_FAILED });
-      dispatch(responseError(tag, response));
-    },
-    (tag, response) => {
-      if (__DEV__) console.log('apiPostRegister - Success: ', response);
-      dispatch({ type: Types.REGISTER_SUCCESS });
-      dispatch(setUserData(props));
-      if (callbackSuccess) callbackSuccess()
-      dispatch(responseSuccess(tag, response, props));
+  try {
+    await dispatch(postRegister(
+      props,
+      (tag, response) => {
+        if (__DEV__) console.log('apiPostRegister - Error: ', response);
+        dispatch({ type: Types.REGISTER_FAILED });
+        dispatch(responseError(tag, response));
+        dispatch(setLoadingState(false)); // Добавляем сюда
+      },
+      (tag, response) => {
+        if (__DEV__) console.log('apiPostRegister - Success: ', response);
+        dispatch({ type: Types.REGISTER_SUCCESS });
+        dispatch(setUserData(props));
+        if (callbackSuccess) callbackSuccess()
+        dispatch(responseSuccess(tag, response, props));
+        dispatch(setLoadingState(false)); // Добавляем сюда
+      }
+    ));
+  } catch (error) {
+    if (__DEV__) console.log('apiPostRegister - Exception: ', error);
+    dispatch({ type: Types.REGISTER_FAILED });
+    dispatch(setLoadingState(false));
+  }
 
-    }
-  ));
-
-  dispatch(setLoadingState(false));
+  // Убираем отсюда
+  // dispatch(setLoadingState(false));
 };
 
 export const clearDataRegister = () => async(dispatch) => {

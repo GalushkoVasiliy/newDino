@@ -2,8 +2,8 @@ import { thunk } from 'redux-thunk';
 import { createLogger } from 'redux-logger';
 import { applyMiddleware, compose, createStore } from 'redux';
 import { persistStore, persistReducer, createMigrate } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
 import rootReducer from '../../reducers/rootReducer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const migrations = {
   0: (state) => {
@@ -66,7 +66,7 @@ const migrations = {
 const config = {
   key: 'root',
   version: 4,
-  storage,
+  storage: AsyncStorage,
   blacklist: ['DinoBPReducer', 'CheckoutReducer', 'TrackingDeliveryReducer', 'FastPassReducer', 'SopladeraReducer', 'CmsReducer'],
   migrate: createMigrate(migrations, { debug: true })
   // debug: true //to get useful logging

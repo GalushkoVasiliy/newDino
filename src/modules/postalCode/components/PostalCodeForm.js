@@ -1,5 +1,6 @@
 import React from 'react'
 import {
+  TouchableOpacity,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -7,16 +8,12 @@ import {
   Text,
   View
 } from 'react-native';
-import {
-  Button,
-  FormValidationMessage
-} from 'react-native-elements';
+
 // Components
 import {TextInputLayoutItem} from '../../../components';
 
 // Resources
 import { Buttons, Forms, Texts } from '../../../resources/styles/index';
-import Color from '../../../resources/values/Color';
 import {Style} from '../../../resources/styles';
 
 const DEFAULT_TRANSLATION = {
@@ -105,15 +102,11 @@ const handleTranslation = (translation) => {
 
 const renderSendButton = (isLoading, onPress, title) => {
   return (
-    <Button
-      title={!isLoading ? title : ''}
-      containerViewStyle={Buttons.containerButtonAllWidth}
-      buttonStyle={ [Buttons.buttonPrimary, {marginTop: Style.PADDING}] }
-      textStyle={ [Buttons.buttonText, Texts.textColorWhite] }
-      color={Color.white}
-      loading={isLoading}
-      onPress={ onPress }
-    />
+    <TouchableOpacity
+      onPress={!isLoading ? onPress : null}
+      style={ [Buttons.buttonPrimary, {marginTop: Style.PADDING, justifyContent: 'center', alignItems: 'center'} ] }>
+      <Text style={ [Buttons.buttonText, Texts.textColorWhite] }>{!isLoading ? title : ''}</Text>
+    </TouchableOpacity>
   );
 };
 

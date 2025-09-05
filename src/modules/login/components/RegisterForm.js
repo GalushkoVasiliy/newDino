@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import {
   Image,
   Keyboard,
@@ -52,6 +52,15 @@ const DEFAULT_TRANSLATION = {
 //let errorOld: '';
 
 const RegisterForm = props => {
+  // Создаем refs для input элементов
+  const nameRef = useRef(null);
+  const surnameRef = useRef(null);
+  const emailRef = useRef(null);
+  const phoneRef = useRef(null);
+  const passwordRef = useRef(null);
+  const postalCodeRef = useRef(null);
+  const datePickerRef = useRef(null);
+
   const {
     assets,
     nameValue,
@@ -116,16 +125,13 @@ const RegisterForm = props => {
           </Text>
         </View>
 
-        {/* Personal Data part */}
-        <FormLabel
-          containerStyle={Forms.formLabelContainer}
-          labelStyle={Forms.formLabel}>
-          {string.labelPersonalData}
-        </FormLabel>
+        <View style={[Forms.formLabelContainer]}>
+          <Text style={[Forms.formLabel]}>{string.labelPersonalData}</Text>
+        </View>
 
         {/* Name */}
         <TextInputSimple
-          reference={input => (this.name = input)}
+          reference={nameRef}
           label={string.namePlaceholder + ' *'}
           placeholder={strings('placeholderTextSimple.name')}
           value={nameValue}
@@ -134,13 +140,13 @@ const RegisterForm = props => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.name ? this.name.focus() : {})}
-          onSubmitting={() => (this.surname ? this.surname.focus() : {})}
+          onPressCurrent={() => nameRef.current?.focus()}
+          onSubmitting={() => surnameRef.current?.focus()}
         />
 
         {/* Surname */}
         <TextInputSimple
-          reference={input => (this.surname = input)}
+          reference={surnameRef}
           label={string.surnamePlaceholder + ' *'}
           placeholder={strings('placeholderTextSimple.surname')}
           value={surnameValue}
@@ -149,13 +155,13 @@ const RegisterForm = props => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.surname ? this.surname.focus() : {})}
-          onSubmitting={() => (this.email ? this.email.focus() : {})}
+          onPressCurrent={() => surnameRef.current?.focus()}
+          onSubmitting={() => emailRef.current?.focus()}
         />
 
         {/* Email */}
         <TextInputSimple
-          reference={input => (this.email = input)}
+          reference={emailRef}
           label={string.emailPlaceholder + ' *'}
           value={emailValue}
           field={'email'}
@@ -165,8 +171,8 @@ const RegisterForm = props => {
           returnKey={'next'}
           error={error}
           onValueChange={onValueChange}
-          onPressCurrent={() => (this.email ? this.email.focus() : {})}
-          onSubmitting={() => (this.phone ? this.phone.focus() : {})}
+          onPressCurrent={() => emailRef.current?.focus()}
+          onSubmitting={() => phoneRef.current?.focus()}
         />
 
         <View style={{ flexDirection: 'row', marginTop: Style.PADDING_LESS1 }}>
@@ -186,7 +192,7 @@ const RegisterForm = props => {
 
           {/* Phone */}
           <TextInputSimple
-            reference={input => (this.phone = input)}
+            reference={phoneRef}
             label=" "
             value={phoneValue}
             field={'phone'}
@@ -197,19 +203,21 @@ const RegisterForm = props => {
             error={error}
             containerStyle={{ flex: 0.7 }}
             onValueChange={onValueChange}
-            onPressCurrent={() => (this.phone ? this.phone.focus() : {})}
-            onSubmitting={() => (this.password ? this.password.focus() : {})}
+            onPressCurrent={() => phoneRef.current?.focus()}
+            onSubmitting={() => passwordRef.current?.focus()}
           />
         </View>
 
         {/* BirthDate */}
         <TextInputLayoutDatePickerItem
-          reference={input => (this.datePicker = input)}
+          reference={datePickerRef}
           label={string.birthDatePlaceholder + ' *'}
           value={birthDateValue}
           field={'birthDate'}
           error={error}
-          onValueChange={onValueChange}
+          onValueChange={(value) => {
+            console.log('=========================== onValueChange birthDate',value);
+          }}
           colorBorderLine={Color.black}
         />
 
@@ -218,7 +226,7 @@ const RegisterForm = props => {
         {/* Password */}
         <View style={{ width: '100%' }}>
           <TextInputSimple
-            reference={input => (this.password = input)}
+            reference={passwordRef}
             label={string.passwordPlaceholder + ' *'}
             placeholder={strings('title.introduceYourPassword')}
             value={passwordValue}
@@ -229,8 +237,8 @@ const RegisterForm = props => {
             selectTextOnFocus={true}
             error={error}
             onValueChange={onValueChange}
-            onPressCurrent={() => (this.password ? this.password.focus() : {})}
-            onSubmitting={() => (this.address ? this.address.focus() : {})}
+            onPressCurrent={() => passwordRef.current?.focus()}
+            onSubmitting={() => postalCodeRef.current?.focus()}
           />
 
           <TouchableOpacity
@@ -278,7 +286,7 @@ const RegisterForm = props => {
 
         {/* PostalCode */}
         <TextInputSimple
-          reference={input => (this.postalCode = input)}
+          reference={postalCodeRef}
           label={string.postalCodePlaceholder + ' *'}
           style={{ backgroundColor: matched ? Color.lightGrey : Color.white }}
           value={postalCodeValue}
@@ -290,9 +298,7 @@ const RegisterForm = props => {
           editable={!matched}
           error={error}
           onValueChange={onValueChangePostalCode}
-          onPressCurrent={() =>
-            this.postalCode ? this.postalCode.focus() : {}
-          }
+          onPressCurrent={() => postalCodeRef.current?.focus()}
           onSubmitting={() => Keyboard.dismiss()}
         />
 
@@ -510,10 +516,10 @@ const renderRegisterButton = (isLoading, onSubmit, title) => {
       title={!isLoading ? title : ''}
       containerViewStyle={[
         Buttons.containerButtonAllWidth,
-        { marginTop: Style.PADDING },
+        { marginTop: Style.PADDING, width: '100%', alignItems: 'center' },
       ]}
-      buttonStyle={Buttons.buttonPrimary}
-      textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+      buttonStyle={[Buttons.buttonPrimary, {width: '100%', justifyContent: 'center', alignItems: 'center'}]}
+      titleStyle={[Buttons.buttonText, Texts.textColorWhite, {width: '100%', textAlign: 'center'}]}
       color={Color.white}
       loading={isLoading}
       onPress={!isLoading ? onSubmit : null}

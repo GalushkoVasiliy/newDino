@@ -35,8 +35,6 @@ import { strings } from '../../../resources/locales/i18n';
 import * as LoginManager from '../LoginManager';
 import { getSecurityInfoValidatedPhone } from '../LoginManager';
 import {
-  CheckBoxItem,
-  TextInputLayoutPickerItem,
   TextInputLayoutPickerItemPhone,
 } from '../../../components';
 
@@ -124,7 +122,7 @@ const LoginForm = props => {
             uxcam
             label={' '}
             editable={!usernameValue}
-            reference={input => (this.phone = input)}
+            reference={input => ('')}
             placeholder={strings('placeholderTextSimple.phone')}
             value={phoneValue}
             field={'phone'}
@@ -146,7 +144,7 @@ const LoginForm = props => {
           style={{ marginBottom: 0 }}
           label={string.usernamePlaceholder}
           editable={!phoneValue}
-          reference={input => (this.username = input)}
+          reference={input => ('')}
           placeholder={strings('placeholderTextSimple.email')}
           value={usernameValue}
           field={'username'}
@@ -276,30 +274,27 @@ const handleTranslation = translation => {
   };
 };
 
-const renderError = error => {
-  return (
-    <FormValidationMessage containerStyle={Forms.error}>
-      {error}
-    </FormValidationMessage>
-  );
-};
-
 const renderLoginButton = (isLoading, onSubmit, title, disableButton) => {
   return (
-    <Button
-      title={!isLoading ? strings('button.continue') : ''}
-      containerViewStyle={[Buttons.containerButtonAllWidth]}
-      buttonStyle={Buttons.buttonPrimary}
-      textStyle={[Buttons.buttonText, Texts.textColorWhite]}
-      color={Color.white}
-      loading={isLoading}
-      onPress={!isLoading ? onSubmit : null}
-      disabled={!disableButton}
-      disabledStyle={[
-        Buttons.buttonPrimary,
-        { backgroundColor: Color.primaryButtonDisable },
-      ]}
-    />
+    <View
+      style={[Buttons.containerButtonAllWidth]}
+    >
+      <TouchableOpacity
+        style={[
+          Buttons.buttonPrimary,
+          {
+            justifyContent: 'center',
+            alignItems: 'center',
+          },
+          !disableButton && {
+            backgroundColor: Color.primaryButtonDisable,
+          },
+        ]}
+        disabled={!disableButton}
+        onPress={!isLoading ? onSubmit : null}>
+        <Text style={[Buttons.buttonText, Texts.textColorWhite]}>{!isLoading ? strings('button.continue') : ''}</Text>
+      </TouchableOpacity>
+    </View>
   );
 };
 

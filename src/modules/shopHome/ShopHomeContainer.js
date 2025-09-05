@@ -60,7 +60,11 @@ class ShopHomeContainer extends Component {
     //await this._apiGetCustomerExtraInfo();
     this._getCurrentPositionChangeShop();
 
-    AppState.addEventListener('change', this._handleAppStateChange);
+    try {
+      AppState.addEventListener('change', this._handleAppStateChange);
+    } catch (error) {
+      console.log('Error removing AppState listener:', error);
+    }
   }
 
   componentWillReceiveProps (nextProps) {
@@ -75,7 +79,13 @@ class ShopHomeContainer extends Component {
   }
 
   componentWillUnmount() {
-    AppState.removeEventListener('change', this._handleAppStateChange);
+    try {
+      if (AppState.removeEventListener) {
+        AppState.removeEventListener('change', this._handleAppStateChange);        
+      }
+    } catch (error) {
+      console.log('Error removing AppState listener:', error);
+    }
   }
 
   render() {

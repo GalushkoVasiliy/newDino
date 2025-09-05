@@ -8,7 +8,6 @@ import {
   ScrollView,
   View,
 } from 'react-native';
-import { Button } from 'react-native-elements';
 import { connect } from 'react-redux';
 
 // Actions
@@ -51,6 +50,7 @@ class ProductsFiltersContainer extends Component {
   }
 
   renderView = () => {
+    console.log(this.props, 'this.props ===================1')
     const {
       dataBrand,
       dataCategories,
@@ -58,8 +58,9 @@ class ProductsFiltersContainer extends Component {
       dataOrder,
       dataRecipesFilter,
       dataNewsFilter,
-      option,
     } = this.props;
+
+    const { option } = this.props?.route?.params;
 
     let title = '';
     let data = '';
@@ -138,6 +139,10 @@ class ProductsFiltersContainer extends Component {
       );
       showButton = getFilterIsActive(data);
     }
+
+    console.log('option', option)
+    console.log('list of filters', list)
+
 
     return (
       <View style={styles.containerMain}>
@@ -224,22 +229,35 @@ class ProductsFiltersContainer extends Component {
 
     if (this.props.option !== 0) {
       return (
-        <View>
-          <Button
-            title={strings('button.continue')}
-            containerViewStyle={[
-              Buttons.containerButtonHalfWidth,
+        <View
+        style={[
+          Buttons.containerButtonHalfWidth,
+          {
+            paddingBottom: Style.PADDING2,
+            paddingLeft: Style.PADDING,
+            paddingRight: Style.PADDING,
+            alignItems: 'center',
+            width: '100%'
+          },
+        ]}
+        >
+          <TouchableOpacity
+            onPress={() => this._buttonAccept(typeUncheckOption)}
+            style={[
+              styleButton,
               {
-                paddingBottom: Style.PADDING2,
-                paddingLeft: Style.PADDING,
-                paddingRight: Style.PADDING,
+                justifyContent: 'center',
+                alignItems: 'center',
+                width: 180
               },
             ]}
-            buttonStyle={styleButton}
-            textStyle={[Buttons.buttonText, styleText]}
-            color={Color.black}
-            onPress={() => this._buttonAccept(typeUncheckOption)}
-          />
+          >
+            <Text
+            style={[
+              Buttons.buttonText,
+              styleText,
+            ]}>{strings('button.continue')}</Text>
+          </TouchableOpacity>
         </View>
       );
     }
@@ -394,13 +412,14 @@ const styles = StyleSheet.create({
     // paddingRight: Style.PADDING_LESS8,
   },
   containerMain: {
-    height: heightLightBox,
-    paddingTop: Style.PADDING,
-    paddingBottom: Style.PADDING,
+    // height: heightLightBox,
+    // paddingTop: Style.PADDING,
+    // paddingBottom: Style.PADDING,
     // paddingRight: 0,
+    // justifyContent: 'flex-end',
     backgroundColor: Color.white,
-    justifyContent: 'flex-end',
     width: '100%',
+    flex: 1, 
   },
   containerButton: {
     paddingRight: Style.PADDING,

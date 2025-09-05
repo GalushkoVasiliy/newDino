@@ -20,7 +20,7 @@ const CommentsForm = (props) => {
   return (
       <View style={ [Forms.containerForm, Forms.widthFull] } >
         {/* Add Observation */}
-        <FormInput
+        {/* <FormInput
           placeholder={ strings('placeholder.addDeliveryObservation') }
           ref={ (input) => this.comments = input }
           containerStyle={ [Forms.input, Forms.inputArea] }
@@ -32,7 +32,7 @@ const CommentsForm = (props) => {
           defaultValue={ commentsValue }
           onChangeText={ (text) => onValueChange('comments', text) }
           onSubmitEditing={ () => Keyboard.dismiss()}
-        />
+        /> */}
       </View>
   );
 };

@@ -26,7 +26,7 @@ const ApplyCouponDiscountSection = ({
           styles.containerButton,
         ]}
         buttonStyle={[Buttons.buttonWhitePrimaryBorder]}
-        textStyle={[
+        titleStyle={[
           Buttons.buttonText,
           Texts.textColorPrimary,
           textButtonStyle,

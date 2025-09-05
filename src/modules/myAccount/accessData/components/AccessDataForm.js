@@ -1,5 +1,5 @@
 import React from 'react';
-import { Keyboard, Text, View } from 'react-native';
+import { Keyboard, Text, TouchableOpacity, View } from 'react-native';
 import { Button } from 'react-native-elements';
 import validationPhone from 'phone';
 
@@ -174,14 +174,14 @@ const AccessDataForm = props => {
         {removeAccountEnabled && (
           <>
             <DinoSpacer size={0.3} />
-            <Button
-              title={strings('title.deleteAccount')}
-              containerViewStyle={Buttons.containerButtonAllWidth}
-              buttonStyle={Buttons.buttonWhiteRedBorder}
-              textStyle={[Buttons.buttonText, Texts.textColorRed]}
-              color={Color.red}
-              onPress={() => Routing.route(Routing.myAccountDeleteAccount)}
-            />
+            <View style={[Buttons.containerButtonAllWidth, {justifyContent: 'center', alignItems: 'center'}]}>
+              <TouchableOpacity
+                style={[Buttons.buttonWhiteRedBorder, {width: 200}]}
+                onPress={() => Routing.route(Routing.myAccountDeleteAccount)}
+              >
+                <Text style={[Buttons.buttonText, Texts.textColorRed]}>{strings('title.deleteAccount')}</Text>
+              </TouchableOpacity>
+            </View>
           </>
         )}
         <DinoSpacer border horizontal />

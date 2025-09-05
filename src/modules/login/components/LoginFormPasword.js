@@ -180,7 +180,7 @@ const LoginForm = props => {
         )}
 
         {/* Login button */}
-        {renderLoginButton(isLoading, onSubmit, string.loginButton)}
+        {renderLoginButton(isLoading, onSubmit, string.loginButton, passwordValue)}
 
         {securityInfoValidatedPhone || securityInfoFingerPrintActive ? (
           <View
@@ -207,20 +207,24 @@ const LoginForm = props => {
         )}
 
         {securityInfoValidatedPhone ? (
-          <Button
-            title={!isLoadingCodeSms ? strings('button.requestSMSCode') : ''}
-            containerViewStyle={[
-              Buttons.containerButtonAllWidth,
-              { marginTop: Style.PADDING_LESS5 },
-            ]}
-            buttonStyle={Buttons.buttonWhitePrimaryBorder}
-            textStyle={[Buttons.buttonText, Texts.textColorPrimary]}
-            color={Color.primary}
-            loading={isLoadingCodeSms}
-            onPress={!isLoadingCodeSms ? onSubmitSMSCode : null}
-            disabled={isLoading}
-            // disabled={ !(usernameValue && passwordValue) }
-          />
+          <View style={[Buttons.containerButtonAllWidth, { marginTop: Style.PADDING_LESS5 }]}>
+            <TouchableOpacity
+              onPress={!isLoadingCodeSms ? onSubmitSMSCode : null}
+              disabled={isLoading}
+              style={[
+                Buttons.buttonWhitePrimaryBorder,
+                { justifyContent: 'center', alignItems: 'center' },
+                isLoadingCodeSms && { backgroundColor: Color.primaryButtonDisable },
+              ]}>
+              <Text
+                style={[
+                  Buttons.buttonText,
+                  Texts.textColorPrimary,
+                ]}>
+                {!isLoadingCodeSms ? strings('button.requestSMSCode') : ''}
+              </Text>
+            </TouchableOpacity>
+          </View>
         ) : (
           <></>
         )}
@@ -343,18 +347,36 @@ const handleTranslation = translation => {
   };
 };
 
-const renderLoginButton = (isLoading, onSubmit, title) => {
+const renderLoginButton = (isLoading, onSubmit, title, passwordValue) => {
   return (
-    <Button
-      title={!isLoading ? strings('title.login') : ''}
-      containerViewStyle={Buttons.containerButtonAllWidth}
-      buttonStyle={Buttons.buttonPrimary}
-      textStyle={[Buttons.buttonText, Texts.textColorWhite]}
-      color={Color.white}
-      loading={isLoading}
-      onPress={!isLoading ? onSubmit : null}
-      // disabled={ !(usernameValue && passwordValue) }
-    />
+    <View style={[Buttons.containerButtonAllWidth]}>
+      <TouchableOpacity
+        onPress={!isLoading ? onSubmit : null}
+        disabled={passwordValue?.length === 0 || isLoading}
+        style={[
+          Buttons.buttonPrimary,
+          { justifyContent: 'center', alignItems: 'center' },
+          passwordValue?.length === 0 && { backgroundColor: Color.primaryButtonDisable },
+        ]}>
+        <Text
+          style={[
+            Buttons.buttonText,
+            Texts.textColorWhite,
+          ]}>
+          {!isLoading ? strings('title.login') : ''}
+        </Text>
+      </TouchableOpacity>
+    </View>
+    // <Button
+    //   title={!isLoading ? strings('title.login') : ''}
+    //   containerViewStyle={Buttons.containerButtonAllWidth}
+    //   buttonStyle={Buttons.buttonPrimary}
+    //   textStyle={[Buttons.buttonText, Texts.textColorWhite]}
+    //   color={Color.white}
+    //   loading={isLoading}
+    //   onPress={!isLoading ? onSubmit : null}
+    //   // disabled={ !(usernameValue && passwordValue) }
+    // />
   );
 };
 

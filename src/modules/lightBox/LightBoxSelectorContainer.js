@@ -28,6 +28,7 @@ class LightBoxSelectorContainer extends Component<Props> {
 
   componentDidMount() {
     this._animationStart();
+    console.log("componentDidMount", this.props)
   }
 
   render() {
@@ -42,13 +43,13 @@ class LightBoxSelectorContainer extends Component<Props> {
   }
 
   renderContent() {
-    const { data } = this.props;
+    const { data } = this.props?.route?.params;
 
     return (
       <View style={styles.containerFlatList}>
         <FlatList
           extraData={this.state}
-          data={data}
+          data={data || []}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({item, index}) => this._renderItem(item, index)}
         />
@@ -104,7 +105,7 @@ class LightBoxSelectorContainer extends Component<Props> {
   };
 
   _onPressAccept = () => {
-    const { callBackSuccess } = this.props;
+    const { callBackSuccess } = this.props?.route?.params;
     const { selectedId } = this.state;
 
     if (callBackSuccess && selectedId !== -1 ) {
@@ -125,7 +126,7 @@ class LightBoxSelectorContainer extends Component<Props> {
   };
 
   _renderItem = (item, index) => {
-    const { selectedItem } = this.props;
+    const { selectedItem } = this.props?.route?.params;
     const { selectedId }   = this.state;
     const backgroundColor  = ((selectedId === -1 && selectedItem === item.id) || selectedId === item.id) ? Color.second : Color.white;
     const textColorName    = ((selectedId === -1 && selectedItem === item.id) || selectedId === item.id) ? Color.white : Color.primary;

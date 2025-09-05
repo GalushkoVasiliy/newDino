@@ -351,10 +351,11 @@ class CheckoutSummaryContainer extends Component {
             {strings('checkout.accessDinoBP')}
           </Text>
           <Button
+            titleStyle={[Texts.textColorPrimary, styles.textButton]}
             title={strings('button.accessTheDinoBPPlan')}
             containerViewStyle={Buttons.containerButtonAllWidth}
             buttonStyle={Buttons.buttonWhitePrimaryBorder}
-            textStyle={[Texts.textColorPrimary, styles.textButton]}
+            // textStyle={[Texts.textColorPrimary, styles.textButton]}
             disabledStyle={[
               Buttons.buttonWhitePrimaryBorder,
               Buttons.buttonWhitePrimaryBorderDisabled,
@@ -452,7 +453,7 @@ class CheckoutSummaryContainer extends Component {
             title={strings('button.selectGiftCards')}
             containerViewStyle={Buttons.containerButtonAllWidth}
             buttonStyle={Buttons.buttonWhitePrimaryBorder}
-            textStyle={[Texts.textColorPrimary, styles.textButton]}
+            titleStyle={[Texts.textColorPrimary, styles.textButton]}
             disabledStyle={[
               Buttons.buttonWhitePrimaryBorder,
               Buttons.buttonWhitePrimaryBorderDisabled,

@@ -16,6 +16,7 @@ import { localAssets } from '@assets/assets';
 import { strings } from '../../../resources/locales/i18n';
 import { Buttons, Forms, Style, Texts } from '../../../resources/styles/index';
 import Color from '../../../resources/values/Color';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 const CartItem = props => {
   const {
@@ -175,7 +176,7 @@ const renderConfigurableOptions = props => {
     );
   }
 
-  return <View />;
+  return <View style={{width: 100, height: 20, backgroundColor:'red'}} />;
 };
 
 const renderCustomOptions = props => {
@@ -269,14 +270,9 @@ const renderQuantity = props => {
     quantity,
   } = props;
 
-  if (!state || !state.assets['arrow-up'] || !state.assets['arrow-down']) {
+  if (!state) {
     return null;
   }
-
-  const image =
-    state.index === productItemId && state.isOpen
-      ? state.assets['arrow-down']
-      : state.assets['arrow-up'];
 
   if (isRecipe) {
     return (
@@ -301,16 +297,7 @@ const renderQuantity = props => {
               <TouchableOpacity
                 style={styles.containerProductQuantityControlButton}
                 onPress={!loadingCart ? onPressRemove : null}>
-                <Image
-                  style={[
-                    styles.image,
-                    {
-                      tintColor: blackFridayStore ? Color.black : Color.primary,
-                    },
-                  ]}
-                  source={state.assets.trash}
-                  resizeMode={'contain'}
-                />
+                <SimpleLineIcons name={'trash'} color={blackFridayStore ? Color.black : Color.primary} size={20} />
               </TouchableOpacity>
             ) : (
               <View />
@@ -367,7 +354,7 @@ const renderQuantity = props => {
         <TouchableOpacity
           style={styles.containerProductCustomOptionsArrow}
           onPress={onPressCustomOptions}>
-          <Image style={styles.image} source={image} resizeMode={'center'} />
+          <SimpleLineIcons name={state.index === productItemId && state.isOpen ? 'arrow-down' : 'arrow-up'} color={blackFridayStore ? Color.black : Color.primary} size={20} />
         </TouchableOpacity>
       </View>
     </View>
@@ -426,8 +413,8 @@ const styles = StyleSheet.create({
   containerProductCustomOptionsArrow: {
     width: '100%',
     height: '100%',
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   containerProductCustomOptionsButton: {
     flex: 0.15,
@@ -437,12 +424,14 @@ const styles = StyleSheet.create({
     borderLeftWidth: 1,
     borderColor: Color.lightGrey,
     paddingLeft: Style.PADDING_LESS5,
+    alignItems: 'center',
   },
   containerProductCustomOptionsValues: {
     flex: 0.85,
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
     alignItems: 'flex-end',
     paddingRight: Style.PADDING_LESS5,
+    height: '100%',
   },
   containerProductData: {
     flex: 0.7,

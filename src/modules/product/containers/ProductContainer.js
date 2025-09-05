@@ -186,6 +186,7 @@ const heightProductInfo = Style.DEVICE_HEIGHT - heightViewPager;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: 'white'
   },
   containerBlackFriday: {
     justifyContent: 'center',

@@ -11,8 +11,8 @@ import {
   LinkLegal,
   LinkLegalBySeparator,
   TextInputLayoutItem,
-  TextInputLayoutPickerItem
 } from '../../../components';
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {LinkLegalSeparator} from '../../../services/app/AppTypes';
 

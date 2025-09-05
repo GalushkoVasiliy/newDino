@@ -40,8 +40,7 @@ import { Style } from 'resources/styles';
 import Color from 'resources/values/Color';
 import Routing from 'Routing';
 import { Texts } from 'resources/styles/Texts';
-import { TextInputLayoutPickerItem } from '../../../components';
-
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 class CheckoutHomeDeliveryContainer extends Component {
   state = {
     assets: getAsset(),

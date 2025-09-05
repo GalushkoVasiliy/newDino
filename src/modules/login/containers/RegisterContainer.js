@@ -21,6 +21,7 @@ import Routing from '../../../Routing';
 import { getAsset } from '../../../resources/assets/assets';
 import { setUserDataProps } from '../../../services/user/UserAction';
 import { PagesCms } from '../../cms/CmsType';
+import Color from '../../../resources/values/Color';
 
 class RegisterContainer extends Component {
   state = {
@@ -66,9 +67,9 @@ class RegisterContainer extends Component {
       loginConfig,
       registerTexts,
     } = this.props;
-    const provinceData = getArrayPickerProvince(availableRegions);
+    const provinceData = getArrayPickerProvince(availableRegions || []);
 
-    const { dataPhoneAllowedCountries } = loginConfig;
+    const { dataPhoneAllowedCountries } = loginConfig || {};
 
     let postalCodeValue = postalCode;
 
@@ -84,25 +85,25 @@ class RegisterContainer extends Component {
       <View style={styles.container}>
         <RegisterForm
           assets={this.state.assets}
-          dataPhoneAllowedCountries={dataPhoneAllowedCountries}
-          nameValue={name}
-          surnameValue={surname}
-          emailValue={email}
-          phoneValue={phone}
+          dataPhoneAllowedCountries={dataPhoneAllowedCountries || []}
+          nameValue={name || ''}
+          surnameValue={surname || ''}
+          emailValue={email || ''}
+          phoneValue={phone || ''}
           birthDateValue={birthDate}
-          passwordValue={password}
-          addressValue={address}
-          cityValue={city}
-          postalCodeValue={postalCodeValue}
-          provinceValue={province}
-          provinceData={provinceData}
-          checkBoxAnalysis={checkBoxAnalysis}
-          checkBoxNews={checkBoxNews}
-          checkBoxTerms={checkBoxTerms}
-          error={error}
-          isLoading={isLoading}
-          matched={matched}
-          legalText={registerLegalText}
+          passwordValue={password || ''}
+          addressValue={address || ''}
+          cityValue={city || ''}
+          postalCodeValue={postalCodeValue || ''}
+          provinceValue={province || ''}
+          provinceData={provinceData || []}
+          checkBoxAnalysis={checkBoxAnalysis || false}
+          checkBoxNews={checkBoxNews || false}
+          checkBoxTerms={checkBoxTerms || false}
+          error={error || null}
+          isLoading={isLoading || false}
+          matched={matched || false}
+          legalText={registerLegalText || ''}
           onPressLegal1={() => this._onPressLegal(registerLegalUrl)}
           onPressLegal2={() => this._onPressLegal2()}
           onSubmit={this._handleFormSubmit}
@@ -110,34 +111,34 @@ class RegisterContainer extends Component {
           onValueChangePostalCode={this._setUserDataProps}
           translation={this._loadFormTranslation()}
           showPassword={this.state.showPassword}
-          checkBoxRemember={checkBoxRemember}
+          checkBoxRemember={checkBoxRemember || false}
           registerSubscribeUrlApp={() =>
             this._onPressLegal(
-              RegisterManager.getRegisterSubscribeUrlApp(registerTexts),
+              RegisterManager.getRegisterSubscribeUrlApp(registerTexts || {}),
             )
           }
           registerTermsSecondUrlApp={() =>
             this._onPressLegal(
-              RegisterManager.getRegisterTermsSecondUrlApp(registerTexts),
+              RegisterManager.getRegisterTermsSecondUrlApp(registerTexts || {}),
               false,
             )
           }
           registerTermsUrlApp={() =>
             this._onPressLegal(
-              RegisterManager.getRegisterTermsUrlApp(registerTexts),
+              RegisterManager.getRegisterTermsUrlApp(registerTexts || {}),
               false,
             )
           }
           registerAnalysisUrlApp={() =>
             this._onPressLegal(
-              RegisterManager.getRegisterAnalysisUrlApp(registerTexts),
+              RegisterManager.getRegisterAnalysisUrlApp(registerTexts || {}),
               false,
             )
           }
           setState={() =>
             this.setState({ showPassword: !this.state.showPassword })
           }
-          phoneCode={phoneCode}
+          phoneCode={phoneCode || ''}
         />
       </View>
     );
@@ -146,10 +147,12 @@ class RegisterContainer extends Component {
   /** PRIVATE METHODS **/
   _handleFormSubmit = async () => {
     Keyboard.dismiss();
+    console.log('=========================== _handleFormSubmit DEBUG ====', this.props);
     await this.props.apiPostRegister(this.props);
   };
 
   _handleValueChange = (prop, value) => {
+    console.log('=========================== setRegisterState', prop, value);
     this.props.setRegisterState({ prop, value });
   };
 
@@ -207,6 +210,7 @@ class RegisterContainer extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Color.white,
   },
 });
 
@@ -217,37 +221,37 @@ const mapStateToProps = ({
   UserExtraInfoReducer,
 }) => {
   const {
-    availableRegions,
-    phoneId,
-    tokenPush,
-    registerLegalText,
-    registerLegalUrl,
-    sopladeraPostcode,
-    blackFridayStore,
-    loginConfig,
-    registerTexts,
+    availableRegions = [],
+    phoneId = '',
+    tokenPush = '',
+    registerLegalText = '',
+    registerLegalUrl = '',
+    sopladeraPostcode = '',
+    blackFridayStore = false,
+    loginConfig = {},
+    registerTexts = {},
   } = AppReducer;
   const {
-    address,
-    birthDate,
-    city,
-    checkBoxAnalysis,
-    checkBoxNews,
-    checkBoxTerms,
-    email,
-    name,
-    password,
-    phone,
-    /*postalCode,*/ province,
-    surname,
-    error,
-    isLoading,
-    checkBoxRemember,
-    phoneCode,
+    address = '',
+    birthDate = '',
+    city = '',
+    checkBoxAnalysis = false,
+    checkBoxNews = false,
+    checkBoxTerms = false,
+    email = '',
+    name = '',
+    password = '',
+    phone = '',
+    /*postalCode,*/ province = '',
+    surname = '',
+    error = null,
+    isLoading = false,
+    checkBoxRemember = false,
+    phoneCode = '',
   } = RegisterReducer;
-  const { postalCode, shopCodeId, storeCode, storeCodeId, matched } =
+  const { postalCode = '', shopCodeId = '', storeCode = '', storeCodeId = '', matched = false } =
     UserReducer;
-  const { sopladeraRealPostcode } = UserExtraInfoReducer;
+  const { sopladeraRealPostcode = '' } = UserExtraInfoReducer;
   return {
     availableRegions,
     phoneId,

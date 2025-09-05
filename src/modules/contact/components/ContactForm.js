@@ -13,9 +13,8 @@ import {
   LinkLegal,
   LinkLegalBySeparator,
   TextInputLayoutItem,
-  TextInputLayoutPickerItem,
 } from '../../../components';
-
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 // Resources
 import Color from '../../../resources/values/Color';
 import { Buttons, Forms, Style, Texts } from '../../../resources/styles/index';

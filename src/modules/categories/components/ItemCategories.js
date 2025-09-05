@@ -13,6 +13,7 @@ import {AsyncImage} from '../../../components';
 // Resources
 import Color from '../../../resources/values/Color';
 import {Style} from '../../../resources/styles';
+import { SimpleLineIcons } from '@react-native-vector-icons/simple-line-icons';
 
 
 const ItemCategories = (props) => {
@@ -54,11 +55,7 @@ const ItemCategories = (props) => {
           {item.name}
         </Text>
 
-        <Image
-          style={styles.icon}
-          source={ showChildren ? arrowDown : arrowRight }
-          resizeMode={'center'}
-        />
+        <SimpleLineIcons name={showChildren ? 'arrow-down' : 'arrow-right'} color={Color.primaryText} size={25} />
 
       </TouchableOpacity>
 
@@ -91,23 +88,19 @@ const renderChildren = (item, index, onPress, iconsBaseHost, arrowRight, idCateg
       style={styles.containerChildren}
       onPress={ () => onPress(item, index, true) }
     >
-      <AsyncImage
+      {/* <AsyncImage
         style={styles.image}
         source={{uri: image}}
         resizeMode={'contain'}
         placeholderColor={Color.white}
         placeholderImage={defaultImage}
-      />
+      /> */}
 
       <Text style={styles.text}>
         {item.name}
       </Text>
 
-      <Image
-        style={styles.icon}
-        source={arrowRight}
-        resizeMode={'center'}
-      />
+      <SimpleLineIcons name={'arrow-right'} color={Color.primaryText} size={25} />
 
     </TouchableOpacity>
   );

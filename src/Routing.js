@@ -11,11 +11,11 @@ export default class Routing {
 
   /** Auth Scene **/
   static authScene = 'authScene';
-  static login = 'login';
-  static loginPassword = 'loginPassword';
-  static register = 'register';
-  static rememberPassword = 'rememberPassword';
-  static rememberPasswordMessage = 'rememberPasswordMessage';
+  static login = 'Login';
+  static loginPassword = 'LoginPassword';
+  static register = 'Register';
+  static rememberPassword = 'RememberPassword';
+  static rememberPasswordMessage = 'RememberPasswordMessage';
 
   /** Brochure **/
   static brochureGroup = 'brochureGroup';
@@ -55,7 +55,7 @@ export default class Routing {
   static myAccountCoupons = 'myAccountCoupons';
   static ordersGroup = 'ordersGroup';
   static scheduleReservation = 'scheduleReservation';
-  static shop = 'shop';
+  static shop = 'Shop';
   static shopCheckout = 'shopCheckout';
   static shopDetails = 'shopDetails';
   static shopHome = 'shopHome';
@@ -79,9 +79,9 @@ export default class Routing {
 
   /** MyAccount **/
   static accessData = 'accessData';
-  static address = 'address';
-  static addressRegister = 'addressRegister';
-  static addresses = 'addresses';
+  static address = 'Address';
+  static addressRegister = 'AddressRegister';
+  static addresses = 'Addresses';
   static alert = 'alert';
   static contact = 'contact';
   static contactSuccess = 'contactSuccess';
@@ -127,13 +127,13 @@ export default class Routing {
 
   /** Navigation **/
   static navigationGroup = 'navigationGroup';
-  static productsLists = 'productsLists';
-  static scanRecent = 'scanRecent';
-  static search = 'search';
+  static productsLists = 'ProductsList';
+  static scanRecent = 'ScanRecent';
+  static search = 'Search';
 
   /** News **/
-  static news = 'news';
-  static newsDetails = 'newsDetails';
+  static news = 'News';
+  static newsDetails = 'NewsDetails';
 
   /** Options **/
   static options = 'options';
@@ -183,7 +183,7 @@ export default class Routing {
   static main = 'main';
   static onBoarding = 'onBoarding';
   static onBoardingDigitalTicket = 'onBoardingDigitalTicket';
-  static onBoardingCoupons = 'onBoardingCoupons';
+  static onBoardingCoupons = 'OnBoardingCoupons';
   static ordersDetail = 'ordersDetail';
   static paperTicket = 'paperTicket';
   static postalCode = 'postalCode';

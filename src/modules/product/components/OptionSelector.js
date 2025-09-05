@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 // Components
-import { TextInputLayoutPickerItem } from '../../../components';
+import { TextInputLayoutPickerItem } from '../../../components/TextInputLayoutPickerItem';
 
 // Resources
 import { Forms } from '../../../resources/styles';

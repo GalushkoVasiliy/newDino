@@ -8,8 +8,8 @@ import {
 } from 'react-native';
 import {Button} from 'react-native-elements';
 // Components
-import {CheckBoxItem, TextInputLayoutItem, TextInputLayoutPickerItem, TitleMyAccount} from '../../../../components';
-
+import {CheckBoxItem, TextInputLayoutItem, TitleMyAccount} from '../../../../components';
+import TextInputLayoutPickerItem from '../../../../components/TextInputLayoutPickerItem';
 // Resources
 import { Buttons, Forms, Texts } from '../../../../resources/styles/index';
 import Color from '../../../../resources/values/Color';

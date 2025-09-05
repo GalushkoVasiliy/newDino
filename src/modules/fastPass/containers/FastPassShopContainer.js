@@ -16,8 +16,7 @@ import {
 } from 'services/userExtraInfo/UserExtraInfoActions';
 
 // Components
-import {TextInputLayoutPickerItem} from 'components';
-
+import TextInputLayoutPickerItem from '../../../components/TextInputLayoutPickerItem';
 // Resources
 import {getAsset, localAssets} from 'resources/assets/assets';
 import {strings} from 'resources/locales/i18n';

@@ -45,12 +45,13 @@ import TagsAnalytics from "../../../services/analytics/TagsAnalytics";
 
 
 class DigitalTicketContainer extends Component {
-
+  
   state = {
     assets: getAsset()
   };
 
   async componentDidMount() {
+    console.log('DigitalTicketContainer componentDidMount', this.props)
     const startOfMonth = moment().startOf('month').format('YYYY-MM-DD');
     const endOfMonth   = moment().endOf('month').format('YYYY-MM-DD');
 
@@ -76,14 +77,17 @@ class DigitalTicketContainer extends Component {
           />
         </View>
         <View style={styles.containerButton}>
-          <Button
-            title={strings('digitalTicket.buttonName')}
-            containerViewStyle={Buttons.containerButtonAllWidth}
-            buttonStyle={[Buttons.buttonPrimary, {marginTop: 0}]}
-            textStyle={[Buttons.buttonText, Texts.textColorWhite]}
-            color={Color.white}
-            onPress={this._onPressScan}
-          />
+          <View style={[Buttons.containerButtonAllWidth]}>
+            <TouchableOpacity
+              onPress={this._onPressScan}
+              style={[
+                Buttons.buttonPrimary,
+                {marginTop: 0, justifyContent: 'center', alignItems: 'center'}
+              ]}
+            >
+              <Text style={[Buttons.buttonText, Texts.textColorWhite]}>{strings('digitalTicket.buttonName')}</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </SafeAreaView>
     )
@@ -288,6 +292,7 @@ class DigitalTicketContainer extends Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: Color.white,
   },
   containerList: {
     //flex: 0.85

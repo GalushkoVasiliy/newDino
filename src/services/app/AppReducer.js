@@ -141,6 +141,9 @@ export default (state = INITIAL_STATE, action) => {
       console.log('images_base_host:', action.payload?.images_base_host);
       console.log('icons_base_host:', action.payload?.icons_base_host);
       console.log('images_paths:', action.payload?.images_paths);
+      console.log('tiendeo from API:', action.payload?.tiendeo);
+      console.log('tiendeo type:', typeof action.payload?.tiendeo);
+      console.log('tiendeo enabled:', action.payload?.tiendeo?.enabled);
       
       let salesData = [{ value: 0, label: strings('job.selectAnIsland') }];
 
@@ -289,7 +292,7 @@ export default (state = INITIAL_STATE, action) => {
         });
       }
 
-      return {
+      const finalState = {
         ...state,
         alertConfig: action.payload.alert_config,
         anniversary2020: {
@@ -417,6 +420,13 @@ export default (state = INITIAL_STATE, action) => {
         x360ShopPopupText2: action.payload.x360_shop_popup_text2,
         wifi: action.payload.wifi,
       };
+
+      console.log('=== AppReducer GET_GLOBAL_CONFIG_SUCCESS final state ===');
+      console.log('tiendeo being set to state:', action.payload.tiendeo);
+      console.log('tiendeoSalesData being set to state:', tiendeoSalesData);
+      console.log('publitasConfig being set to state:', action.payload.publitas_config);
+
+      return finalState;
 
     /** URL **/
     case Types.GET_URL_FAILED:

@@ -136,6 +136,15 @@ const styles = StyleSheet.create({
 const mapStateToProps = ({ BrochureReducer }) => {
   const { publitasBrouchures, isLoadingPublitasBrochures, error } =
     BrochureReducer;
+  
+  console.log('=== PublitasBrochureContainer mapStateToProps DEBUG ===');
+  console.log('BrochureReducer:', BrochureReducer);
+  console.log('Extracted values:', {
+    publitasBrouchures,
+    isLoadingPublitasBrochures,
+    error,
+  });
+  
   return {
     publitasBrouchures,
     isLoadingPublitasBrochures,

@@ -38,6 +38,10 @@ import CmsBlockContainer from './src/modules/cms/CmsBlockContainer';
 import { decode, encode } from 'base-64';
 import Config from 'react-native-config';
 
+import { setDynamicLoadingEnabled } from '@react-native-vector-icons/common';
+setDynamicLoadingEnabled(false);
+
+
 const { persistor, store } = configureStore();
 
 RNUxcam.optIntoSchematicRecordings(); // Add this line to enable iOS screen recordings

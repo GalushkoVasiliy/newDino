@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Platform,
   Text,
@@ -13,7 +13,29 @@ import Color from '../resources/values/Color';
 
 
 const TextInputLayoutPickerItem = (props) => {
-  const { backgroundColor, containerStyle, disabledBackgroundColor, error, data, disabled, field, idSelect, selectedColor, onChange,label, colorBorderLine, containerViewStyle } = props;
+  const {
+    backgroundColor,
+    containerStyle,
+    disabledBackgroundColor,
+    error,
+    data,
+    disabled,
+    field,
+    idSelect,
+    selectedColor,
+    onChange,
+    label,
+    colorBorderLine,
+    containerViewStyle,
+    placeholder
+  } = props;
+
+  useEffect(() => {
+    console.log('idSelect inside: ', idSelect);
+    console.log('===============================================', data);
+  }, [idSelect, data]);
+
+
   const colorActive = selectedColor ? selectedColor : Color.primary;
   const colorItem   = (!idSelect) ? Color.gray : colorActive;
   const inputBackgroundColor = disabledBackgroundColor ? disabledBackgroundColor : '';
@@ -31,35 +53,55 @@ const TextInputLayoutPickerItem = (props) => {
   }
 
   return(
-    <View style={[{width : '100%'}, containerViewStyle]} pointerEvents={disabled ? 'none' : 'auto'}>
+    <View style={[{width : '100%'}]} pointerEvents={disabled ? 'none' : 'auto'}>
       {label ? <Text style={{marginBottom: -Style.PADDING_LESS5, color: Color.black}}>{label}</Text> : <></>}
 
       {renderInputLayoutError(hasError, elementError)}
-      <View style={
-        [
-          Forms.pickerContainer,
-          containerStyle,
-          {
-            borderColor: hasError ? Color.redError : colorBorderLine ? colorBorderLine : Color.grayInputBorder,
-            borderBottomColor: hasError ? Color.redError : colorBorderLine ? colorBorderLine : Color.grayInputBorder,
-          }
-        ]
-      }>
+      <View
+        style={
+          [
+            Forms.pickerContainer,
+            containerStyle,
+            {
+              borderColor: hasError ? Color.redError : colorBorderLine ? colorBorderLine : Color.grayInputBorder,
+              borderBottomColor: hasError ? Color.redError : colorBorderLine ? colorBorderLine : Color.grayInputBorder,
+            }
+          ]
+        }>
+
         <SelectInput
+          labelStyle={{}}
+          label=" "
+          placeholder=""
+          options={data}
+          selectedValue={idSelect}
+          onValueChange={(value) => onChange(field, value)}
+          primaryColor={'green'}
+          dropdownStyle={{ backgroundColor: backgroundColor ? backgroundColor : Color.primary }}
+          dropdownTextStyle={{ color: Color.white, fontSize: Style.FONT_SIZE_TITLE }}
+          disabled={disabled}
+          selectedItemStyle={{color: Color.white}}
+          dropdownIconStyle={{color: Color.white}}
+        />
+        {/* <SelectInput
           style={ [Forms.picker, { justifyContent: 'center', paddingLeft: Platform.OS === 'ios' ? 10 : 5, alignItems: 'stretch' }, inputBackgroundColor] }
           labelStyle={{height: InputSize.INPUT_LAYOUT_TEXT,
             marginBottom: InputSize.INPUT_LAYOUT_MARGIN,
             marginTop: InputSize.INPUT_LAYOUT_MARGIN,
-            fontSize: Style.FONT_SIZE, color: colorItem}}
+            fontSize: Style.FONT_SIZE, color: colorItem
+          }}
           options={data}
           value={idSelect}
-          placeholder="Seleccionar..."
-          onValueChange={(value) => onChange(field, value)}
+          placeholder=""
+          onValueChange={(value) => {
+            onChange(field, value);
+            console.log('value: -------------------------- ', value);
+          }}
           disabled={disabled}
           primaryColor={backgroundColor ? backgroundColor : Color.primary}
           dropdownStyle={{ backgroundColor: backgroundColor ? backgroundColor : Color.primary }}
           dropdownTextStyle={{ color: Color.white, fontSize: Style.FONT_SIZE_TITLE }}
-        />
+        /> */}
       </View>
     </View>
   )
@@ -79,4 +121,4 @@ const renderInputLayoutError = (error, elementError) => {
   return <View/>
 };
 
-export { TextInputLayoutPickerItem };
+export default React.memo(TextInputLayoutPickerItem);

@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, useEffect } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { connect } from 'react-redux';
 
@@ -19,6 +19,158 @@ import Routing from '../../../Routing';
 import { getAsset } from 'resources/assets/assets';
 import { Style } from '../../../resources/styles';
 import DeviceInfo from 'react-native-device-info';
+import Color from '../../../resources/values/Color';
+
+const LoginContainer1 = (props) => {
+  const [assets, setAssets] = useState(getAsset());
+  const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    Keyboard.dismiss();
+  }, []);
+
+  useLayoutEffect(async () => {
+    console.log('=== LoginContainer componentWillMount START ===');
+    console.log('Props:', props);
+    
+    const { logout } = props;
+    console.log('Logout prop:', logout);
+
+    if (logout) {
+      console.log('=== Logout detected, calling setUserLogout ===');
+      await this.props.setUserLogout();
+    }
+
+    props.clearDataLogin();
+
+    const {
+      codePhoneRememberLogin,
+      phoneRememberLogin,
+      usernameRememberLogin,
+      storeCode,
+    } = props;
+
+    if (phoneRememberLogin || usernameRememberLogin) {
+      console.log('=== Found remembered login data, calling apiPostLoginCustomerCheck ===');
+      props.apiPostLoginCustomerCheck({
+        phoneCode: codePhoneRememberLogin,
+        username: usernameRememberLogin,
+        phone: phoneRememberLogin,
+        storeCode,
+        dontRedirect: true,
+      });
+
+      if (usernameRememberLogin) {
+        console.log('=== Setting username from remembered data ===');
+        this._handleValueChange('username', usernameRememberLogin);
+      } else if (phoneRememberLogin) {
+        console.log('=== Setting phone from remembered data ===');
+        this._handleValueChange('phone', phoneRememberLogin);
+      }
+      
+      console.log('=== Redirecting to loginPassword ===');
+      console.log('Routing.loginPassword:', Routing.loginPassword);
+      Routing.route(Routing.loginPassword, { type: 'replace' });
+    }
+  }, [])
+
+
+  /** PRIVATE METHODS **/
+  _handleRegister = () => {
+    const { typeOfRegister } = props;
+    Routing.route(Routing.register, {
+      closeAfterSuccess: props.closeAfterSuccess,
+      typeOfRegister: typeOfRegister,
+    });
+  };
+
+  _handleFormSubmit = async () => {
+    console.log('=== _handleFormSubmit START ===');
+    console.log('Form props:', props);
+    console.log('Username:', props.username);
+    console.log('Phone:', props.phone);
+    console.log('PhoneCode:', props.phoneCode);
+    console.log('StoreCode:', props.storeCode);
+    
+    Keyboard.dismiss();
+    console.log('=== Calling apiPostLoginCustomerCheck ===');
+    
+    try {
+      await props.apiPostLoginCustomerCheck(this.props);
+      console.log('=== apiPostLoginCustomerCheck completed ===');
+    } catch (error) {
+      console.log('=== Error in apiPostLoginCustomerCheck ===', error);
+    }
+    
+    console.log('=== _handleFormSubmit END ===');
+  };
+
+  _handleRememberPassword = () => {
+    Routing.route(Routing.rememberPassword);
+  };
+
+  _handleValueChange = (prop, value) => {
+    props.setLoginState({ prop, value });
+  };
+
+  _loadFormTranslation =() => {
+    return {
+      usernamePlaceholder: strings('placeholder.email'),
+      phonePlaceholder: strings('placeholder.mobile'),
+      passwordPlaceholder: strings('placeholder.password'),
+      forgotPasswordLink: strings('button.forgotPasswordLink'),
+      loginButton: strings('button.enter'),
+      registerButton: strings('button.create'),
+      titleLogin: strings('title.login'),
+      descriptionLogin: strings('login.description'),
+      titleRegister: strings('label.clickHere'),
+      descriptionRegister: strings('login.dontHaveAccount'),
+    };
+  }
+
+  const {
+    phoneCode,
+    username,
+    phone,
+    error,
+    isLoading,
+    enableRegister,
+    phoneRememberLogin,
+    usernameRememberLogin,
+    loginConfig,
+  } = props;
+  const { dataPhoneAllowedCountries } = loginConfig;
+
+  if (phoneRememberLogin || usernameRememberLogin) {
+    return <View />;
+  }
+
+  return (
+    <View style={styles.container}>
+      <LoginForm
+        assets={assets}
+        dataPhoneAllowedCountries={dataPhoneAllowedCountries}
+        usernameValue={username}
+        phoneValue={phone}
+        phoneCode={phoneCode}
+        error={error}
+        isLoading={isLoading}
+        onLinkPress={_handleRememberPassword}
+        onRegister={_handleRegister}
+        onSubmit={_handleFormSubmit}
+        onValueChange={_handleValueChange}
+        translation={_loadFormTranslation()}
+        enableRegister={enableRegister}
+        showPassword={showPassword}
+        setState={() =>
+          setShowPassword((val) => !val)
+        }
+      />
+    </View>
+  );
+}
+
+
 
 class LoginContainer extends Component {
   state = {
@@ -147,7 +299,14 @@ class LoginContainer extends Component {
     
     Keyboard.dismiss();
     console.log('=== Calling apiPostLoginCustomerCheck ===');
-    this.props.apiPostLoginCustomerCheck(this.props);
+    
+    try {
+      await this.props.apiPostLoginCustomerCheck(this.props);
+      console.log('=== apiPostLoginCustomerCheck completed ===');
+    } catch (error) {
+      console.log('=== Error in apiPostLoginCustomerCheck ===', error);
+    }
+    
     console.log('=== _handleFormSubmit END ===');
   };
 
@@ -179,6 +338,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: Style.PADDING,
+    backgroundColor: Color.white,
   },
 });
 

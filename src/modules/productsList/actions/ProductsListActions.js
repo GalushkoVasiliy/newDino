@@ -24,6 +24,7 @@ import { getCategoriesId } from 'services/api/API';
 
 export const apiGetCategoriesId = (props, id) => async dispatch => {
   dispatch(setLoadingState(true));
+  console.log('apiGetCategoriesId - id: huy', id);
   await dispatch(
     getCategoriesId(
       props,
