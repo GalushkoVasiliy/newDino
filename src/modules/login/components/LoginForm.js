@@ -12,11 +12,7 @@ import {
   Image,
   View,
 } from 'react-native';
-import {
-  FormInput,
-  Button,
-  FormValidationMessage,
-} from 'react-native-elements';
+import { Button } from '@rneui/themed';
 // Components
 
 // Resources
@@ -167,7 +163,7 @@ const LoginForm = props => {
           isLoading,
           onSubmit,
           string.loginButton,
-          (phoneValue && phoneCode) || usernameValue,
+          (phoneValue && phoneCode) || usernameValue.length > 0,
         )}
       </View>
 
@@ -275,26 +271,32 @@ const handleTranslation = translation => {
 };
 
 const renderLoginButton = (isLoading, onSubmit, title, disableButton) => {
+  console.log('disableButton', disableButton);
   return (
-    <View
-      style={[Buttons.containerButtonAllWidth]}
-    >
-      <TouchableOpacity
-        style={[
-          Buttons.buttonPrimary,
-          {
-            justifyContent: 'center',
-            alignItems: 'center',
-          },
-          !disableButton && {
-            backgroundColor: Color.primaryButtonDisable,
-          },
-        ]}
-        disabled={!disableButton}
-        onPress={!isLoading ? onSubmit : null}>
-        <Text style={[Buttons.buttonText, Texts.textColorWhite]}>{!isLoading ? strings('button.continue') : ''}</Text>
-      </TouchableOpacity>
-    </View>
+    <Button
+      title={!isLoading ? strings('button.continue') : ''}
+      containerViewStyle={Buttons.containerButtonAllWidth}
+      buttonStyle={[
+        Buttons.buttonPrimary,
+        {
+          justifyContent: 'center',
+          alignItems: 'center',
+          width: '100%',
+        },
+      ]}
+      titleStyle={[Buttons.buttonText, Texts.textColorWhite, {width: '100%', textAlign: 'center'}]}
+      color={Color.white}
+      disabled={!disableButton}
+      disabledStyle={{
+        backgroundColor: Color.primaryButtonDisable,
+      }}
+      loadingStyle={{
+        width: '100%',
+        alignItems: 'center'
+      }}
+      loading={isLoading}
+      onPress={!isLoading ? onSubmit : null}
+    />
   );
 };
 

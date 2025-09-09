@@ -30,6 +30,11 @@ export const apiGetCustomerExtraInfo = (props) => async(dispatch) => {
     },
     (tag, response) => {
       if (__DEV__) console.log('apiGetCustomerExtraInfo - Success: ', response);
+      console.log('=== RGPD DATA FROM SERVER ===');
+      console.log('accept_politics:', response.accept_politics);
+      console.log('accept_analysis:', response.accept_analysis);
+      console.log('accept_location:', response.accept_location);
+      console.log('accept_wifi:', response.accept_wifi);
       dispatch({
         type: Types.GET_CUSTOMER_EXTRA_INFO_SUCCESS,
         payload: response
@@ -43,17 +48,26 @@ export const apiGetCustomerExtraInfo = (props) => async(dispatch) => {
 
 export const apiPutCustomerExtraInfo = (props, callBackSuccess) => async(dispatch) => {
 
+  console.log('=== API PUT CUSTOMER EXTRA INFO START ===');
+  console.log('Props received:', props);
+  console.log('acceptPolitics in props:', props.acceptPolitics);
+
   dispatch(setLoadingState(true));
   await dispatch(putCustomerExtraInfo(
     props,
     (tag, response) => {
+      console.log('=== API PUT CUSTOMER EXTRA INFO ERROR ===');
+      console.log('Error response:', response);
       if (__DEV__) console.log('apiPutCustomerExtraInfo - Error: ', response);
       dispatch({ type: Types.PUT_CUSTOMER_EXTRA_INFO_FAILED });
       dispatch(responseError(tag, response));
     },
     (tag, response) => {
+      console.log('=== API PUT CUSTOMER EXTRA INFO SUCCESS ===');
+      console.log('Success response:', response);
+      console.log('acceptPolitics sent:', props.acceptPolitics);
       if (__DEV__) console.log('apiPutCustomerExtraInfo - Success: ', response);
-      dispatch({ type: Types.PUT_CUSTOMER_EXTRA_INFO_SUCCESS });
+      dispatch({ type: Types.PUT_CUSTOMER_EXTRA_INFO_SUCCESS, payload: props });
       dispatch(responseSuccess(tag, response, callBackSuccess, props));
     }
   ));
@@ -116,9 +130,8 @@ export const responseSuccess = (tag, response, callBackSuccess, props) => async(
       let currentShop = getShopByOfflineStoreCode(response.x360_store_code, data);
       dispatch(setCurrentShop(currentShop));
 
-      if (Routing.currentScene() !== Routing.app){
-        dispatch(checkShowModalPolitics(hiddenAcceptPolitics));
-      }
+      // Показываем RGPD попап после получения данных с сервера
+      dispatch(checkShowModalPolitics(hiddenAcceptPolitics));
 
       break;
 
@@ -156,7 +169,14 @@ export const checkShowModalPolitics = (hiddenAcceptPolitics) => async(dispatch, 
   const {acceptPolitics, isLoading} = getState().UserExtraInfoReducer;
   const {accessToken} = getState().UserReducer;
 
+  console.log('=== CHECK SHOW MODAL POLITICS ACTION ===');
+  console.log('acceptPolitics:', acceptPolitics);
+  console.log('hiddenAcceptPolitics:', hiddenAcceptPolitics);
+  console.log('isLoading:', isLoading);
+  console.log('accessToken length:', accessToken ? accessToken.length : 0);
+
   if(!acceptPolitics && !hiddenAcceptPolitics && !isLoading && accessToken && accessToken.length > 0){
+    console.log('Showing RGPD modal - conditions met');
     return Routing.route(Routing.lightBoxRGPD, {
       typeRGPD: LightBoxRGPD.ACCEPT_POLITICS,
       callbackCancel: () => {
@@ -165,9 +185,17 @@ export const checkShowModalPolitics = (hiddenAcceptPolitics) => async(dispatch, 
         dispatch(setUserLogout());
       },
       callbackSuccess: () =>{
+        console.log('=== RGPD ACCEPTED CALLBACK ===');
+        console.log('Updating local Redux state to acceptPolitics: true');
+        // Сначала обновляем локальное состояние Redux
+        dispatch(setUserExtraInfoState({ prop: 'acceptPolitics', value: true }));
+        // Затем отправляем на сервер
+        console.log('Sending acceptPolitics: true to server');
         dispatch(apiPutCustomerExtraInfo({acceptPolitics: true, hideAlert: true}))
       },
     });
+  } else {
+    console.log('Not showing RGPD modal - conditions not met');
   }
 };
 

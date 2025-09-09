@@ -377,12 +377,19 @@ class LightBoxConsentModeContainer extends Component {
   };
 
   _animationEndAndSuccess = () => {
+    console.log('=== ANIMATION END AND SUCCESS ===');
     Animated.timing(this.state.opacity, {
       duration: TRANSITION,
       toValue: 0,
       useNativeDriver: true,
     }).start(finished => {
-      finished && this._closeAndAccept();
+      console.log('Animation finished:', finished);
+      if (finished) {
+        console.log('Calling _closeAndAccept...');
+        this._closeAndAccept();
+      } else {
+        console.log('Animation not finished, not calling _closeAndAccept');
+      }
     });
   };
 
@@ -400,6 +407,10 @@ class LightBoxConsentModeContainer extends Component {
 
   _closeAndAccept = () => {
     const { callbackSuccess } = this.props;
+    
+    console.log('=== CLOSE AND ACCEPT ===');
+    console.log('callbackSuccess:', callbackSuccess);
+    console.log('callbackSuccess type:', typeof callbackSuccess);
 
     Routing.pop();
 
@@ -409,7 +420,10 @@ class LightBoxConsentModeContainer extends Component {
     }
 
     if (callbackSuccess) {
+      console.log('Calling callbackSuccess...');
       callbackSuccess();
+    } else {
+      console.log('callbackSuccess is undefined or null!');
     }
   };
 
@@ -429,6 +443,10 @@ class LightBoxConsentModeContainer extends Component {
   };
 
   _onPressAccept = () => {
+    console.log('=== CONSENT MODE ACCEPT PRESSED ===');
+    console.log('callbackSuccess prop:', this.props.callbackSuccess);
+    console.log('callbackSuccess type:', typeof this.props.callbackSuccess);
+    
     this.props.setConsentModeState({
       prop: 'acceptFunctionality',
       value: true,
@@ -463,6 +481,7 @@ class LightBoxConsentModeContainer extends Component {
 
     analytics().setAnalyticsCollectionEnabled(true);
 
+    console.log('Calling _animationEndAndSuccess...');
     this._animationEndAndSuccess();
   };
 

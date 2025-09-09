@@ -37,6 +37,12 @@ export default (state = INITIAL_STATE, action) => {
       return { ...state };
 
     case Types.GET_CUSTOMER_EXTRA_INFO_SUCCESS:
+      console.log('=== REDUCER GET_CUSTOMER_EXTRA_INFO_SUCCESS ===');
+      console.log('action.payload:', action.payload);
+      console.log('accept_politics from payload:', action.payload.accept_politics);
+      console.log('accept_analysis from payload:', action.payload.accept_analysis);
+      console.log('accept_location from payload:', action.payload.accept_location);
+      console.log('accept_wifi from payload:', action.payload.accept_wifi);
       return {
         ...state,
         acceptAnalysis: action.payload.accept_analysis,
@@ -75,15 +81,50 @@ export default (state = INITIAL_STATE, action) => {
       };
 
     case Types.PUT_CUSTOMER_EXTRA_INFO_FAILED:
-    case Types.PUT_CUSTOMER_EXTRA_INFO_SUCCESS:
       return { ...state };
+
+    case Types.PUT_CUSTOMER_EXTRA_INFO_SUCCESS:
+      console.log('=== REDUCER PUT_CUSTOMER_EXTRA_INFO_SUCCESS ===');
+      console.log('action.payload:', action.payload);
+      console.log('acceptPolitics in payload:', action.payload.acceptPolitics);
+      console.log('Previous state acceptPolitics:', state.acceptPolitics);
+      
+      // Обновляем состояние с данными из action.payload
+      const newState = {
+        ...state,
+        acceptAnalysis: action.payload.acceptAnalysis !== undefined ? action.payload.acceptAnalysis : state.acceptAnalysis,
+        acceptLocation: action.payload.acceptLocation !== undefined ? action.payload.acceptLocation : state.acceptLocation,
+        acceptPolitics: action.payload.acceptPolitics !== undefined ? action.payload.acceptPolitics : state.acceptPolitics,
+        acceptWifi: action.payload.acceptWifi !== undefined ? action.payload.acceptWifi : state.acceptWifi,
+        newsletters: action.payload.newsletters !== undefined ? action.payload.newsletters : state.newsletters,
+        notifications: action.payload.notifications !== undefined ? action.payload.notifications : state.notifications,
+        offers: action.payload.offers !== undefined ? action.payload.offers : state.offers,
+        onlyDigitalTicket: action.payload.onlyDigitalTicket !== undefined ? action.payload.onlyDigitalTicket : state.onlyDigitalTicket,
+        sendDinoTurnPush: action.payload.sendDinoTurnPush !== undefined ? action.payload.sendDinoTurnPush : state.sendDinoTurnPush,
+        defaultPickupShop: action.payload.defaultPickupShop !== undefined ? action.payload.defaultPickupShop : state.defaultPickupShop,
+        criteriaValue: action.payload.criteriaValue !== undefined ? action.payload.criteriaValue : state.criteriaValue,
+        x360StoreCode: action.payload.x360StoreCode !== undefined ? action.payload.x360StoreCode : state.x360StoreCode,
+        sopladeraRealPostcode: action.payload.sopladeraRealPostcode !== undefined ? action.payload.sopladeraRealPostcode : state.sopladeraRealPostcode,
+        buyingForPostcode: action.payload.buyingForPostcode !== undefined ? action.payload.buyingForPostcode : state.buyingForPostcode,
+        dni: action.payload.dni !== undefined ? action.payload.dni : state.dni,
+        phone: action.payload.phone !== undefined ? action.payload.phone : state.phone,
+        idIslandSelect: action.payload.idIslandSelect !== undefined ? action.payload.idIslandSelect : state.idIslandSelect,
+      };
+      
+      console.log('New state acceptPolitics:', newState.acceptPolitics);
+      return newState;
 
     /** UPDATE STATE **/
     case Types.SET_LOADING_EXTRA_INFO:
       return { ...state, isLoading: action.payload };
 
     case Types.SET_USER_EXTRA_INFO_STATE:
-      return { ...state, [action.payload.prop]: action.payload.value };
+      console.log('=== REDUCER SET_USER_EXTRA_INFO_STATE ===');
+      console.log('action.payload:', action.payload);
+      console.log('Previous state:', state);
+      const updatedState = { ...state, [action.payload.prop]: action.payload.value };
+      console.log('Updated state:', updatedState);
+      return updatedState;
 
     default:
       return state;

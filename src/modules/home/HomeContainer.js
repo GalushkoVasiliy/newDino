@@ -150,7 +150,6 @@ class HomeContainer extends Component {
 
     this._apiGetCustomerModalAlerts();
     this._checkAddPopupLogin();
-    this._checkShowModalPolitics();
     this._apiGetHomes();
     this._apiGetCategories();
     this._apiGetCart();
@@ -162,13 +161,21 @@ class HomeContainer extends Component {
     this._calculateDiffTimeUserLocalizated();
 
     if (!userShownModal) {
+      console.log('=== SHOWING CONSENT MODE MODAL ===');
+      const callbackSuccess = () => {
+        console.log('=== CONSENT MODE CALLBACK SUCCESS CALLED ===');
+        console.log('This callback is empty - no action taken');
+      };
+      console.log('callbackSuccess function:', callbackSuccess);
+      console.log('callbackSuccess type:', typeof callbackSuccess);
+      
       Routing.route(Routing.lightBoxConsentMode, {
         typeRGPD: LightBoxRGPD.ACCEPT_POLITICS,
         callbackCancel: () => {
           Routing.pop();
           Routing.pop();
         },
-        callbackSuccess: () => {},
+        callbackSuccess: callbackSuccess,
       });
     }
 
@@ -475,14 +482,6 @@ class HomeContainer extends Component {
     this._initializeBeacons();
   };
   */
-
-  _checkShowModalPolitics = () => {
-    const { accessToken } = this.props;
-
-    if (accessToken && accessToken.length > 0) {
-      this.props.checkShowModalPolitics();
-    }
-  };
 
   _clearDataProduct = () => {
     this.props.clearDataProduct();
@@ -1082,7 +1081,7 @@ const mapStateToProps = ({
   const { dateEndReservation, idInterval } = ScheduleReservationReducer;
   const { accessToken, storeCode, postalCode } = UserReducer;
   const { email } = AccessDataReducer;
-  const { qrId, offlineQrId } = UserExtraInfoReducer;
+  const { qrId, offlineQrId, acceptPolitics, acceptAnalysis, acceptLocation, acceptWifi } = UserExtraInfoReducer;
   const { userShownModal } = ConsentModeReducer;
 
   return {
@@ -1108,6 +1107,10 @@ const mapStateToProps = ({
     email,
     qrId,
     offlineQrId,
+    acceptPolitics,
+    acceptAnalysis,
+    acceptLocation,
+    acceptWifi,
     outOfAnniversaryMessage: anniversary2020.message_out_promotion,
     userShownModal,
     qrAccessToken,

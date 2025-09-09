@@ -504,10 +504,13 @@ export const routingViewPushNotification = (
       break;
 
     case Routing.anniversaryContainer:
-      return () =>
-        Routing.route(Routing.anniversaryContainer, {
-          title: anniversaryTitle || 'Aniversario',
-        });
+      if (userIsLogged) {
+        return () =>
+          Routing.route(Routing.anniversaryContainer, {
+            title: anniversaryTitle || 'Aniversario',
+          });
+      }
+      break;
 
     default:
       Routing.route(internalLink);

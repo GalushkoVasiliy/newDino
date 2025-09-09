@@ -197,8 +197,7 @@ const getAssets = async () => {
   try {
     const fontAwesomePromise = getIcons(fontAwesomeIcons, iconSize, Color.white, GlyphMaps.FONT_AWESOME);
     const materialPromise = getIcons(materialIcons, iconSize, Color.white, GlyphMaps.MATERIAL);
-    const simpleLinePromise = getIcons(SimpleLineIconsArray, iconSize, Color.white, GlyphMaps.SIMPLE_LINE_ICONS);
-    await Promise.all([fontAwesomePromise, materialPromise, simpleLinePromise]);
+    await Promise.all([fontAwesomePromise, materialPromise]);
     
     console.log('All icons loaded successfully. Singleton keys:', Object.keys(singleton));
     return singleton;

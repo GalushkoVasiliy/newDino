@@ -100,6 +100,7 @@ class AppContainer extends Component {
       routing: false,
       globalConfig: true,
     };
+    this.hasNavigated = false; // Флаг для предотвращения повторной навигации
   }
 
   componentDidMount() {
@@ -185,11 +186,6 @@ class AppContainer extends Component {
   };
 
   render() {
-    console.log('=== render DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    console.log('this.state:', this.state);
-    
     return (
       <View style={styles.containerWelcome}>
         <StatusBar backgroundColor={'light-content'} translucent={true} />
@@ -221,13 +217,7 @@ class AppContainer extends Component {
   }
 
   renderBlockOrUpdate = () => {
-    console.log('=== renderBlockOrUpdate DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    console.log('this.state:', this.state);
-    
     const { appForceUpdate } = this.props;
-    console.log('appForceUpdate:', appForceUpdate);
     
     SplashScreen.hide();
     return (
@@ -271,16 +261,9 @@ class AppContainer extends Component {
   };
 
   renderBlockQR = () => {
-    console.log('=== renderBlockQR DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    console.log('this.state:', this.state);
-    
     const { offlineQrId } = this.props;
-    console.log('offlineQrId:', offlineQrId);
 
     if (offlineQrId) {
-      console.log('Rendering QR code with offlineQrId:', offlineQrId);
       return (
         <>
           <Text style={[Texts.textNormal, Texts.textColorWhite, styles.text]}>
@@ -301,43 +284,31 @@ class AppContainer extends Component {
           </View>
         </>
       );
-    } else {
-      console.log('No offlineQrId, not rendering QR code');
     }
   };
 
   renderContinue = () => {
-    console.log('=== renderContinue DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    console.log('this.state:', this.state);
-    console.log('========================================================')
+    // Убираем все console.log из рендер-метода для оптимизации
     const { routingView, routing } = this.state;
-    SplashScreen.hide();
-    console.log('Calling Routing.route(Routing.drawer)...');
-    Routing.route(Routing.drawer, { type: 'replace' });
     
-    if (routing) {
-      console.log('Calling routingView...');
-      routingView();
+    // Используем useEffect для навигации вместо прямого вызова в рендере
+    if (this.state.initialState === StateType.CONTINUE && !this.hasNavigated) {
+      this.hasNavigated = true;
+      // Откладываем навигацию до следующего тика
+      setTimeout(() => {
+        SplashScreen.hide();
+        Routing.route(Routing.drawer, { type: 'replace' });
+        
+        if (routing) {
+          routingView();
+        }
+      }, 0);
     }
-    /*
-    this._showingWelcome();
-    return (
-      <FadeInView style={{ flex: 1 }} duration={fadeInDuration} >
-         <FastPassAlertAppContainer/>
-         <Router/>
-
-      </FadeInView>
-    );
-    */
+    
+    return null;
   };
 
   renderLoading = () => {
-    console.log('=== renderLoading DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    
     /** Old **/
     //url += '?random_number=' new Date().getTime()
     /* if (Platform.OS === 'ios'){
@@ -381,11 +352,6 @@ class AppContainer extends Component {
   };
 
   renderPostalCode = () => {
-    console.log('=== renderPostalCode DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    console.log('this.state:', this.state);
-    
     SplashScreen.hide();
     return (
       <PostalCodeContainer
@@ -397,11 +363,6 @@ class AppContainer extends Component {
   };
 
   renderOnboarding = () => {
-    console.log('=== renderOnboarding DEBUG ===');
-    console.log('this.state.initialState:', this.state.initialState);
-    console.log('this.state.globalConfig:', this.state.globalConfig);
-    console.log('this.state:', this.state);
-    
     SplashScreen.hide();
     return <OnBoardingInitAppContainer onPress={() => this._checkNextView('56')} />;
   };
@@ -1022,50 +983,58 @@ const styles = StyleSheet.create({
   },
 });
 
-const mapStateToProps = ({
-  AppReducer,
-  UserReducer,
-  UserExtraInfoReducer,
-  ConsentModeReducer,
-}) => {
-  const {
-    appDownloadUrlIos,
-    appDownloadUrlAndroid,
-    appForceUpdate,
-    apiVersion,
-    appValidating,
-    error,
-    isLoading,
-    showInitialOnboarding,
-    dataInitAppOnboarding,
-  } = AppReducer;
-  const { accessToken, storeCode, removeStoreCode } = UserReducer;
-  const { offlineQrId } = UserExtraInfoReducer;
-  const { acceptAnalytical, iosStatusTracking } = ConsentModeReducer;
+// Оптимизированный mapStateToProps с селекторами
+const selectAppData = (state) => {
+  const { AppReducer } = state;
+  return {
+    appDownloadUrlIos: AppReducer.appDownloadUrlIos,
+    appDownloadUrlAndroid: AppReducer.appDownloadUrlAndroid,
+    appForceUpdate: AppReducer.appForceUpdate,
+    apiVersion: AppReducer.apiVersion,
+    appValidating: AppReducer.appValidating,
+    error: AppReducer.error,
+    isLoading: AppReducer.isLoading,
+    showInitialOnboarding: AppReducer.showInitialOnboarding,
+    dataInitAppOnboarding: AppReducer.dataInitAppOnboarding,
+  };
+};
 
-  // Debug logging for Redux state
-  console.log('=== AppContainer mapStateToProps DEBUG ===');
-  console.log('AppReducer:', AppReducer);
-  console.log('UserReducer:', UserReducer);
-  console.log('UserExtraInfoReducer:', UserExtraInfoReducer);
-  console.log('ConsentModeReducer:', ConsentModeReducer);
+const selectUserData = (state) => {
+  const { UserReducer } = state;
+  return {
+    accessToken: UserReducer.accessToken,
+    storeCode: UserReducer.storeCode,
+    removeStoreCode: UserReducer.removeStoreCode,
+  };
+};
+
+const selectUserExtraInfoData = (state) => {
+  const { UserExtraInfoReducer } = state;
+  return {
+    offlineQrId: UserExtraInfoReducer.offlineQrId,
+  };
+};
+
+const selectConsentModeData = (state) => {
+  const { ConsentModeReducer } = state;
+  return {
+    acceptAnalytical: ConsentModeReducer.acceptAnalytical,
+    iosStatusTracking: ConsentModeReducer.iosStatusTracking,
+  };
+};
+
+const mapStateToProps = (state) => {
+  // Убираем все console.log для оптимизации
+  const appData = selectAppData(state);
+  const userData = selectUserData(state);
+  const userExtraInfoData = selectUserExtraInfoData(state);
+  const consentModeData = selectConsentModeData(state);
 
   return {
-    appDownloadUrlIos,
-    appDownloadUrlAndroid,
-    appForceUpdate,
-    apiVersion,
-    appValidating,
-    error,
-    isLoading,
-    iosStatusTracking,
-    showInitialOnboarding,
-    dataInitAppOnboarding,
-    accessToken,
-    storeCode,
-    removeStoreCode,
-    offlineQrId,
-    acceptAnalytical,
+    ...appData,
+    ...userData,
+    ...userExtraInfoData,
+    ...consentModeData,
   };
 };
 

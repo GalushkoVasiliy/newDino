@@ -33,7 +33,7 @@ export const UserDrawer = [
         title: anniversaryTitle,
       });
     },
-    secured: false,
+    secured: true,
   },
   {
     id: 7,

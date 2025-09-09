@@ -135,15 +135,6 @@ export default (state = INITIAL_STATE, action) => {
       return { ...state, error: '' };
 
     case Types.GET_GLOBAL_CONFIG_SUCCESS:
-      console.log('=== AppReducer GET_GLOBAL_CONFIG_SUCCESS DEBUG ===');
-      console.log('Previous state:', state);
-      console.log('Action payload:', action.payload);
-      console.log('images_base_host:', action.payload?.images_base_host);
-      console.log('icons_base_host:', action.payload?.icons_base_host);
-      console.log('images_paths:', action.payload?.images_paths);
-      console.log('tiendeo from API:', action.payload?.tiendeo);
-      console.log('tiendeo type:', typeof action.payload?.tiendeo);
-      console.log('tiendeo enabled:', action.payload?.tiendeo?.enabled);
       
       let salesData = [{ value: 0, label: strings('job.selectAnIsland') }];
 
@@ -421,11 +412,6 @@ export default (state = INITIAL_STATE, action) => {
         wifi: action.payload.wifi,
       };
 
-      console.log('=== AppReducer GET_GLOBAL_CONFIG_SUCCESS final state ===');
-      console.log('tiendeo being set to state:', action.payload.tiendeo);
-      console.log('tiendeoSalesData being set to state:', tiendeoSalesData);
-      console.log('publitasConfig being set to state:', action.payload.publitas_config);
-
       return finalState;
 
     /** URL **/
@@ -436,12 +422,6 @@ export default (state = INITIAL_STATE, action) => {
       return { ...state, error: '' };
 
     case Types.GET_URL_SUCCESS:
-      console.log('=== AppReducer GET_URL_SUCCESS DEBUG ===');
-      console.log('Previous url:', state.url);
-      console.log('New url payload:', action.payload);
-      console.log('New url type:', typeof action.payload);
-      console.log('New url length:', action.payload ? action.payload.length : 'undefined');
-      
       return {
         ...state,
         url: action.payload,

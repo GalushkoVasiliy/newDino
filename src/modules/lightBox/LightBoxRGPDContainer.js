@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@rneui/themed';
 import { verticalScale } from 'react-native-size-matters';
@@ -6,6 +6,7 @@ import { connect } from 'react-redux';
 
 // Actions
 import { setCmsState } from 'modules/cms/CmsActions';
+import { setUserExtraInfoState, apiPutCustomerExtraInfo } from 'services/userExtraInfo/UserExtraInfoActions';
 
 // Components
 import { LinkLegalBySeparator } from 'components';
@@ -40,39 +41,18 @@ import {
 } from '../../services/app/manager/AppManager';
 import { CheckBoxItem } from '../../components';
 
-const TRANSITION = 300; // 0.3 seconds
+const TRANSITION = 300;
 
-class LightBoxRGPDContainer extends Component {
-  constructor(props) {
-    super(props);
+const LightBoxRGPDContainer = (props) => {
+  const [checkBox, setCheckBox] = useState(false);
+  const [opacity] = useState(new Animated.Value(0));
+  const [textRGPD, setTextRGPD] = useState('');
+  const [titleRGPD, setTitleRGPD] = useState('');
+  const [urlRGPD, setUrlRGPD] = useState('');
+  const [showCancelButton, setShowCancelButton] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false); // Флаг для предотвращения повторной инициализации
 
-    this.state = {
-      checkBox: false,
-      opacity: new Animated.Value(0),
-      textRGPD: '',
-      titleRGPD: '',
-      urlRGPD: '',
-    };
-  }
-
-  componentDidMount() {
-    this._updateCheckBoxValue();
-    this._animationStart();
-  }
-
-  render() {
-    return (
-      <Animated.View
-        style={[styles.container, { opacity: this.state.opacity }]}>
-        <View style={styles.containerContent}>{this.renderContent()}</View>
-      </Animated.View>
-    );
-  }
-
-  renderContent() {
-    const { checkBox, textRGPD, titleRGPD, urlRGPD, showCancelButton } =
-      this.state;
-
+  const renderContent = useCallback(() => {
     return (
       <View style={styles.containerInfo}>
         <ScrollView showsVerticalScrollIndicator={false}>
@@ -88,49 +68,31 @@ class LightBoxRGPDContainer extends Component {
           </Text>
           {/* Checkbox */}
           <View style={styles.containerInfoContent}>
-            <LinkLegalBySeparator
-              textStyle={[Texts.textNormal, styles.textLegal]}
-              textLinkStyle={styles.linkText}
-              legalText={textRGPD}
-              separatorStart={LinkLegalSeparator.START}
-              separatorEnd={LinkLegalSeparator.END}
-              onPressLink={() => this._onPressLegal(urlRGPD)}
-            />
             <CheckBoxItem
               containerStyle={styles.containerInfoCheckBox}
-              // textStyle={ [Texts.textNormal, Texts.textColorWhite, styles.textCheckBox] }
               text={''}
               field={'checkBox'}
               checkedIcon={'square'}
               uncheckedIcon={'square-o'}
               checkedColor={Color.primary}
               uncheckedColor={Color.primary}
-              // error={error}
               value={checkBox}
               textComponent={
                 <View style={{ flex: 1 }}>
                   <LinkLegalBySeparator
+                    textLinkStyle={styles.linkText}
                     textStyle={[Texts.textNormal, styles.textLegal]}
                     legalText={textRGPD}
                     separatorStart={LinkLegalSeparator.START}
                     separatorEnd={LinkLegalSeparator.END}
-                    onPressLink={() => this._onPressLegal(urlRGPD)}
+                    onPressLink={() => onPressLegal(urlRGPD)}
                   />
                 </View>
               }
-              onPress={this._handleValueChange}
+              onPress={handleValueChange}
             />
           </View>
         </ScrollView>
-
-        {/* Error */}
-        {/*{*/}
-        {/*  error !== null && error.length > 0 && (*/}
-        {/*    <View style={styles.containerError}>*/}
-        {/*      <Text style={[Texts.textSmall, Texts.textColorWhite]} numberOfLines={2}>{error}</Text>*/}
-        {/*    </View>*/}
-        {/*  )*/}
-        {/*}*/}
 
         {/* Buttons */}
         <View style={styles.containerInfoContentButtons}>
@@ -140,7 +102,7 @@ class LightBoxRGPDContainer extends Component {
               containerViewStyle={styles.containerButtonLeft}
               buttonStyle={[Buttons.buttonWhitePrimaryBorder, styles.button]}
               titleStyle={[Buttons.buttonText, Texts.textColorPrimary]}
-              onPress={this._onPressCancel}
+              onPress={onPressCancel}
             />
           ) : (
             <View />
@@ -155,55 +117,78 @@ class LightBoxRGPDContainer extends Component {
             buttonStyle={[Buttons.buttonPrimary, styles.button]}
             textStyle={[Buttons.buttonText, Texts.textColorWhite]}
             disabled={!checkBox || checkBox === false}
-            onPress={this._onPressAccept}
+            onPress={onPressAccept}
           />
         </View>
       </View>
     );
-  }
+  }, [checkBox, textRGPD, titleRGPD, urlRGPD, showCancelButton, onPressLegal, handleValueChange, onPressCancel, onPressAccept]);
+  // Эквивалент componentDidMount - запускается только один раз
+  useEffect(() => {
+    console.log('=== LIGHTBOX RGPD INITIALIZATION ===');
+    console.log('isInitialized:', isInitialized);
+    console.log('props:', props);
+    
+    updateCheckBoxValue();
+    animationStart();
+    setIsInitialized(true);
+  }, []); // Выполняется только при монтировании 
+  // Рендер содержимого - мемоизированная функция
+ 
 
-  /** PRIVATE METHODS **/
-  _animationEnd = () => {
-    Animated.timing(this.state.opacity, {
+  /** АНИМАЦИОННЫЕ МЕТОДЫ **/
+  const animationEnd = useCallback(() => {
+    Animated.timing(opacity, {
       duration: TRANSITION,
       toValue: 0,
+      useNativeDriver: true,
     }).start(finished => {
-      finished && this._close();
+      finished && close();
     });
-  };
+  }, [opacity, close]);
 
-  _animationEndAndCancel = () => {
-    Animated.timing(this.state.opacity, {
+  const animationEndAndCancel = useCallback(() => {
+    Animated.timing(opacity, {
       duration: TRANSITION,
       toValue: 0,
+      useNativeDriver: true,
     }).start(finished => {
-      finished && this._closeAndCancel();
+      finished && closeAndCancel();
     });
-  };
+  }, [opacity, closeAndCancel]);
 
-  _animationEndAndSuccess = () => {
-    Animated.timing(this.state.opacity, {
+  const animationEndAndSuccess = useCallback(() => {
+    Animated.timing(opacity, {
       duration: TRANSITION,
       toValue: 0,
+      useNativeDriver: true,
     }).start(finished => {
-      finished && this._closeAndAccept();
+      finished && closeAndAccept();
     });
-  };
+  }, [opacity, closeAndAccept]);
 
-  _animationStart = () => {
-    Animated.timing(this.state.opacity, {
+  const animationStart = useCallback(() => {
+    Animated.timing(opacity, {
       duration: TRANSITION,
       toValue: 1,
+      useNativeDriver: true,
     }).start();
-  };
+  }, [opacity]);
 
-  _close = () => {
+  const close = useCallback(() => {
     Routing.pop();
-  };
+  }, []);
 
-  _closeAndAccept = () => {
-    const { callbackSuccess } = this.props;
+  const closeAndAccept = useCallback(() => {
+    const { callbackSuccess, callbackCancel } = props;
+    const { typeRGPD } = props?.route?.params || {};
 
+    console.log('=== CLOSE AND ACCEPT ===');
+    console.log('typeRGPD:', typeRGPD);
+    console.log('callbackSuccess:', callbackSuccess);
+    console.log('callbackSuccess type:', typeof callbackSuccess);
+
+    // Закрываем модальное окно
     Routing.pop();
 
     if (Routing.currentScene() === Routing.lightBoxRGPD) {
@@ -211,51 +196,86 @@ class LightBoxRGPDContainer extends Component {
       Routing.pop();
     }
 
-    if (callbackSuccess) {
-      callbackSuccess();
+    // Диспатчим Redux экшены напрямую вместо использования callback
+    console.log('Dispatching Redux actions directly...');
+    
+    switch (typeRGPD) {
+      case LightBoxRGPD.ACCEPT_POLITICS:
+        console.log('Updating acceptPolitics to true');
+        props.setUserExtraInfoState({ prop: 'acceptPolitics', value: true });
+        props.apiPutCustomerExtraInfo({ acceptPolitics: true, hideAlert: true });
+        break;
+      case LightBoxRGPD.ANALYSIS:
+        console.log('Updating acceptAnalysis to true');
+        props.setUserExtraInfoState({ prop: 'acceptAnalysis', value: true });
+        props.apiPutCustomerExtraInfo({ acceptAnalysis: true, hideAlert: true });
+        break;
+      case LightBoxRGPD.LOCATION:
+        console.log('Updating acceptLocation to true');
+        props.setUserExtraInfoState({ prop: 'acceptLocation', value: true });
+        props.apiPutCustomerExtraInfo({ acceptLocation: true, hideAlert: true });
+        break;
+      case LightBoxRGPD.WIFI:
+        console.log('Updating acceptWifi to true');
+        props.setUserExtraInfoState({ prop: 'acceptWifi', value: true });
+        props.apiPutCustomerExtraInfo({ acceptWifi: true, hideAlert: true });
+        break;
+      case LightBoxRGPD.EMPLOYEE:
+        console.log('Employee RGPD accepted - no server update needed');
+        break;
+      default:
+        console.log('Unknown RGPD type, updating acceptPolitics to true');
+        props.setUserExtraInfoState({ prop: 'acceptPolitics', value: true });
+        props.apiPutCustomerExtraInfo({ acceptPolitics: true, hideAlert: true });
+        break;
     }
-  };
 
-  _closeAndCancel = () => {
-    const { callbackCancel } = this.props;
+    // Если callback все еще существует, вызываем его для совместимости
+    if (callbackSuccess) {
+      console.log('Calling callbackSuccess for compatibility...');
+      callbackSuccess();
+    } else {
+      console.log('callbackSuccess is undefined - using direct Redux dispatch instead');
+    }
+  }, [props]);
+
+  const closeAndCancel = useCallback(() => {
+    const { callbackCancel } = props;
 
     Routing.pop();
 
     if (callbackCancel) {
-      callbackCancel();
+      callbackCancel(); 
     }
-  };
+  }, [props]);
 
-  _handleValueChange = () => {
-    const { checkBox } = this.state;
-    this.setState({ checkBox: !checkBox });
-  };
+  const handleValueChange = useCallback(() => {
+    setCheckBox(!checkBox);
+  }, [checkBox]);
 
-  _onPressAccept = () => {
-    const { checkBox } = this.state;
-
+  const onPressAccept = useCallback(() => {
     if (!checkBox || checkBox === false) {
       return;
     }
 
-    this._animationEndAndSuccess();
-  };
+    animationEndAndSuccess();
+  }, [checkBox, animationEndAndSuccess]);
 
-  _onPressCancel = () => {
-    this._animationEndAndCancel();
-  };
-
-  _onPressLegal = legalLink => {
-    this.props.setCmsState({ prop: 'cmsSelect', value: legalLink });
+  const onPressCancel = useCallback(() => {
+    animationEndAndCancel();
+  }, [animationEndAndCancel]);
+      
+  const onPressLegal = useCallback((legalLink) => {
+    props.setCmsState({ prop: 'cmsSelect', value: legalLink });
     Routing.pop();
     Routing.route(Routing.cmsFullScreen, {
       title: strings('label.privacyPolicy'),
-      onBack: () => this.onBackLegal(),
+      onBack: () => onBackLegal(),
     });
-  };
+  }, [props]);
 
-  onBackLegal = () => {
-    const { typeRGPD, callbackSuccess, callbackCancel } = this.props;
+  const onBackLegal = useCallback(() => {
+    const { typeRGPD, callbackSuccess, callbackCancel } = props;
 
     Routing.pop();
     Routing.route(Routing.lightBoxRGPD, {
@@ -263,61 +283,104 @@ class LightBoxRGPDContainer extends Component {
       callbackCancel: callbackCancel,
       callbackSuccess: callbackSuccess,
     });
-  };
+  }, [props]);
 
-  _updateCheckBoxValue = () => {
-    const { rgpdInfo, typeRGPD, registerLegalUrl } = this.props;
+  const updateCheckBoxValue = () => {
+    // Получаем актуальные данные из props на момент вызова
+    const { rgpdInfo, registerLegalUrl, acceptPolitics, acceptAnalysis, acceptLocation, acceptWifi } = props;
+    const { typeRGPD } = props?.route?.params || {};
 
-    switch (typeRGPD) {
+    console.log('=== UPDATE CHECKBOX VALUE ===');
+    console.log('typeRGPD:', typeRGPD);
+    console.log('acceptPolitics:', acceptPolitics);
+    console.log('acceptAnalysis:', acceptAnalysis);
+    console.log('acceptLocation:', acceptLocation);
+    console.log('acceptWifi:', acceptWifi);
+
+    // Добавляем значение по умолчанию для typeRGPD
+    const currentTypeRGPD = typeRGPD || LightBoxRGPD.ACCEPT_POLITICS;
+    
+    // Проверяем, принял ли пользователь уже эту политику
+    let isAlreadyAccepted = false;
+    switch (currentTypeRGPD) {
       case LightBoxRGPD.ANALYSIS:
-        this.setState({
-          checkBox: true, //acceptAnalysis,
-          textRGPD: getRGPDAnalysisText(rgpdInfo),
-          titleRGPD: getRGPDAnalysisTitle(rgpdInfo),
-          urlRGPD: getRGPDAnalysisUrl(rgpdInfo),
-          showCancelButton: true,
-        });
+        isAlreadyAccepted = acceptAnalysis;
         break;
       case LightBoxRGPD.LOCATION:
-        this.setState({
-          checkBox: true, //acceptLocation,
-          textRGPD: getRGPDLocationText(rgpdInfo),
-          titleRGPD: getRGPDLocationTitle(rgpdInfo),
-          urlRGPD: getRGPDLocationUrl(rgpdInfo),
-          showCancelButton: true,
-        });
+        isAlreadyAccepted = acceptLocation;
         break;
       case LightBoxRGPD.WIFI:
-        this.setState({
-          checkBox: true, //acceptWifi,
-          textRGPD: getRGPDWifiText(rgpdInfo),
-          titleRGPD: getRGPDWifiTitle(rgpdInfo),
-          urlRGPD: getRGPDWifiUrl(rgpdInfo),
-          showCancelButton: true,
-        });
+        isAlreadyAccepted = acceptWifi;
         break;
       case LightBoxRGPD.EMPLOYEE:
-        this.setState({
-          checkBox: true, //acceptWifi,
-          textRGPD: getRGPDEmployeeText(rgpdInfo),
-          titleRGPD: getRGPDEmployeeTitle(rgpdInfo),
-          urlRGPD: getRGPDEmployeeUrl(rgpdInfo),
-          showCancelButton: false,
-        });
+        // Для сотрудников всегда показываем
+        isAlreadyAccepted = false;
         break;
       case LightBoxRGPD.ACCEPT_POLITICS:
-        this.setState({
-          checkBox: true, //acceptPolitics,
-          textRGPD: strings('consentModal.privacyText'),
-          titleRGPD: getRGPDAcceptPoliticsTitle(rgpdInfo),
-          urlRGPD: registerLegalUrl,
-          showCancelButton: false,
-        });
-        break;
       default:
-        return;
+        isAlreadyAccepted = acceptPolitics;
+        break;
+    }
+
+    console.log('currentTypeRGPD:', currentTypeRGPD);
+    console.log('isAlreadyAccepted:', isAlreadyAccepted);
+
+    // Если пользователь уже принял политику, закрываем попап
+    if (isAlreadyAccepted) {
+      console.log('User already accepted this RGPD policy, closing popup');
+      close();
+      return;
+    }
+    
+    console.log('Setting up RGPD popup content for type:', currentTypeRGPD);
+    
+    switch (currentTypeRGPD) {
+      case LightBoxRGPD.ANALYSIS:
+        setCheckBox(false); // Стартовый статус false - пользователь должен явно согласиться
+        setTextRGPD(getRGPDAnalysisText(rgpdInfo));
+        setTitleRGPD(getRGPDAnalysisTitle(rgpdInfo));
+        setUrlRGPD(getRGPDAnalysisUrl(rgpdInfo));
+        setShowCancelButton(true);
+        break;
+      case LightBoxRGPD.LOCATION:
+        setCheckBox(false); // Стартовый статус false - пользователь должен явно согласиться
+        setTextRGPD(getRGPDLocationText(rgpdInfo));
+        setTitleRGPD(getRGPDLocationTitle(rgpdInfo));
+        setUrlRGPD(getRGPDLocationUrl(rgpdInfo));
+        setShowCancelButton(true);
+        break;
+      case LightBoxRGPD.WIFI:
+        setCheckBox(false); // Стартовый статус false - пользователь должен явно согласиться
+        setTextRGPD(getRGPDWifiText(rgpdInfo));
+        setTitleRGPD(getRGPDWifiTitle(rgpdInfo));
+        setUrlRGPD(getRGPDWifiUrl(rgpdInfo));
+        setShowCancelButton(true);
+        break;
+      case LightBoxRGPD.EMPLOYEE:
+        setCheckBox(false); // Стартовый статус false - пользователь должен явно согласиться
+        setTextRGPD(getRGPDEmployeeText(rgpdInfo));
+        setTitleRGPD(getRGPDEmployeeTitle(rgpdInfo));
+        setUrlRGPD(getRGPDEmployeeUrl(rgpdInfo));
+        setShowCancelButton(false);
+        break;
+      case LightBoxRGPD.ACCEPT_POLITICS:
+      default:
+        setCheckBox(false); // Стартовый статус false - пользователь должен явно согласиться
+        setTextRGPD(strings('consentModal.privacyText'));
+        setTitleRGPD(getRGPDAcceptPoliticsTitle(rgpdInfo));
+        setUrlRGPD(registerLegalUrl);
+        setShowCancelButton(false);
+        break;
     }
   };
+
+  return (
+    <Animated.View
+      style={[styles.container, { opacity: opacity }]}>
+      <View style={styles.containerContent}>{renderContent()}</View>
+    </Animated.View>
+  );
+
 }
 
 const heightButton = verticalScale(35);
@@ -444,6 +507,8 @@ const mapStateToProps = ({ AppReducer, UserExtraInfoReducer, UserReducer }) => {
 
 const mapStateToPropsAction = {
   setCmsState,
+  setUserExtraInfoState,
+  apiPutCustomerExtraInfo,
 };
 
 export default connect(

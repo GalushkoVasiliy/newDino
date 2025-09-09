@@ -421,7 +421,7 @@ function AppNavigator() {
           component={MyAccountContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.myAccount')} />,
             title: strings('title.myAccount'),
           }}
         />
@@ -430,7 +430,7 @@ function AppNavigator() {
           component={MyAccountUserLogged}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.myAccount')} />,
             title: strings('title.myAccount'),
           }}
         />
@@ -441,7 +441,7 @@ function AppNavigator() {
           component={AccessDataContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.accessData')} />,
             title: strings('title.accessData'),
           }}
         />
@@ -452,7 +452,7 @@ function AppNavigator() {
           component={NotificationsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.notifications')} />,
             title: strings('title.notifications'),
           }}
         />
@@ -463,7 +463,7 @@ function AppNavigator() {
           component={ListsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.myAccount')} />,
             title: strings('title.myAccount'),
           }}
         />
@@ -484,7 +484,7 @@ function AppNavigator() {
           component={ListsHDContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={ strings('title.listsHD')} />,
             title: strings('title.listsHD'),
           }}
         />
@@ -495,7 +495,7 @@ function AppNavigator() {
           component={CategoriesContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.categories')} />,
             title: strings('title.categories'),
           }}
         />
@@ -553,7 +553,7 @@ function AppNavigator() {
           component={ScanContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.scan')} />,
           }}
         />
         <Stack.Screen 
@@ -561,7 +561,7 @@ function AppNavigator() {
           component={ScanRecentContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.recentlyScanned')} />,
           }}
         />
 
@@ -571,7 +571,7 @@ function AppNavigator() {
           component={ContactContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.contact')} />,
           }}
         />
         <Stack.Screen 
@@ -589,7 +589,7 @@ function AppNavigator() {
           component={NewsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.news')} />,
           }}
         />
         <Stack.Screen 
@@ -597,7 +597,7 @@ function AppNavigator() {
           component={NewsDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.news')} />,
           }}
         />
 
@@ -607,7 +607,7 @@ function AppNavigator() {
           component={RecipesContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.recipes')} />,
           }}
         />
         <Stack.Screen 
@@ -615,7 +615,7 @@ function AppNavigator() {
           component={RecipesDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.recipes')} />,
           }}
         />
 
@@ -625,7 +625,7 @@ function AppNavigator() {
           component={RatingContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
         <Stack.Screen 
@@ -633,7 +633,7 @@ function AppNavigator() {
           component={RatingResultContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
         <Stack.Screen 
@@ -641,7 +641,7 @@ function AppNavigator() {
           component={RatingShowResultContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
         <Stack.Screen 
@@ -649,7 +649,7 @@ function AppNavigator() {
           component={RatingGalleryContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
         <Stack.Screen 
@@ -657,7 +657,7 @@ function AppNavigator() {
           component={RatingHomeServiceContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
         <Stack.Screen 
@@ -665,7 +665,7 @@ function AppNavigator() {
           component={RatingResultHomeServiceContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.rating')} />,
           }}
         />
 
@@ -675,7 +675,7 @@ function AppNavigator() {
           component={FastPassAffluenceContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.affluence')} />,
             title: strings('title.affluence'),
           }}
         />
@@ -684,7 +684,7 @@ function AppNavigator() {
           component={FastPassQrContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.fastPass')} />,
             title: strings('title.fastPass'),
           }}
         />
@@ -693,7 +693,7 @@ function AppNavigator() {
           component={FastPassReservationContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.fastPass')} />,
             title: strings('title.fastPass'),
           }}
         />
@@ -702,7 +702,7 @@ function AppNavigator() {
           component={FastPassShopContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.storeSearch')} />,
             title: strings('title.storeSearch'),
           }}
         />
@@ -713,7 +713,7 @@ function AppNavigator() {
           component={DinoTurnContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.dinoTurn')} />,
           }}
         />
         <Stack.Screen 
@@ -721,7 +721,7 @@ function AppNavigator() {
           component={DinoTurnFullViewContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.dinoTurn')} />,
           }}
         />
 
@@ -731,7 +731,7 @@ function AppNavigator() {
           component={DigitalTicketDetailContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.digitalTicket')} />,
           }}
         />
 
@@ -741,7 +741,7 @@ function AppNavigator() {
           component={BrochureContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.brochure')} />,
           }}
         />
         <Stack.Screen 
@@ -749,7 +749,7 @@ function AppNavigator() {
           component={BrochureDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.brochure')} />,
           }}
         />
 
@@ -759,7 +759,7 @@ function AppNavigator() {
           component={AnniversaryContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.anniversary')} />,
             title: strings('title.anniversary'),
           }}
         />
@@ -768,7 +768,7 @@ function AppNavigator() {
           component={AnniversaryTermsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.anniversary')} />,
             title: strings('title.anniversary'),
           }}
         />
@@ -808,7 +808,7 @@ function AppNavigator() {
           component={ShopCheckoutContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.ourShops')} />,
           }}
         />
         <Stack.Screen 
@@ -816,7 +816,7 @@ function AppNavigator() {
           component={ShopDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.storeInformation')} />,
           }}
         />
         <Stack.Screen 
@@ -824,7 +824,7 @@ function AppNavigator() {
           component={ShopDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.storeInformation')} />,
           }}
         />
         <Stack.Screen 
@@ -832,7 +832,7 @@ function AppNavigator() {
           component={ShopMapContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.storeSearch')} />,
           }}
         />
         <Stack.Screen 
@@ -840,7 +840,7 @@ function AppNavigator() {
           component={ShopMapContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.storeSearch')} />,
           }}
         />
         <Stack.Screen 
@@ -848,7 +848,7 @@ function AppNavigator() {
           component={ShopMapDetailsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.storeSearch')} />,
           }}
         />
         <Stack.Screen 
@@ -856,7 +856,7 @@ function AppNavigator() {
           component={SponsoredContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.sponsored')} />,
           }}
         />
 
@@ -866,7 +866,7 @@ function AppNavigator() {
           component={JobContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.job')} />,
           }}
         />
         <Stack.Screen 
@@ -874,7 +874,7 @@ function AppNavigator() {
           component={MoreInfoContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.options')} />,
           }}
         />
         <Stack.Screen 
@@ -882,7 +882,7 @@ function AppNavigator() {
           component={PostalCodeContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.introduceYourPostalCode')} />,
           }}
         />
         <Stack.Screen 
@@ -890,7 +890,7 @@ function AppNavigator() {
           component={PostalCodeContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.introduceYourPostalCode')} />,
           }}
         />
         <Stack.Screen 
@@ -898,7 +898,7 @@ function AppNavigator() {
           component={ScheduleReservationContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.scheduleReservation')} />,
           }}
         />
         <Stack.Screen 
@@ -906,7 +906,7 @@ function AppNavigator() {
           component={ScheduleReservationContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.scheduleReservation')} />,
           }}
         />
         <Stack.Screen 
@@ -914,7 +914,7 @@ function AppNavigator() {
           component={TrackingDeliveryContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('homeDelivery.title')} />,
           }}
         />
         <Stack.Screen 
@@ -961,7 +961,7 @@ function AppNavigator() {
           component={AddressesContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.addresses')} />,
             title: strings('title.addresses'),
           }}
         />
@@ -970,7 +970,7 @@ function AppNavigator() {
           component={AddressContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.shippingAddress')} />,
             title: strings('title.shippingAddress'),
           }}
         />
@@ -979,7 +979,7 @@ function AppNavigator() {
           component={AddressContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.addAddress')} />,
             title: strings('title.addAddress'),
           }}
         />
@@ -996,7 +996,7 @@ function AppNavigator() {
           component={SustainabilityConsentContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.myShopping')} />,
           }}
         />
         <Stack.Screen 
@@ -1004,7 +1004,7 @@ function AppNavigator() {
           component={RequestInvoiceContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('requestInvoice.title')} />,
           }}
         />
         <Stack.Screen 
@@ -1012,7 +1012,7 @@ function AppNavigator() {
           component={RequestInvoiceDniContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('requestInvoice.title')} />,
           }}
         />
         <Stack.Screen 
@@ -1020,7 +1020,7 @@ function AppNavigator() {
           component={RequestInvoiceResultContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('requestInvoice.title')} />,
           }}
         />
 
@@ -1029,7 +1029,7 @@ function AppNavigator() {
           component={CmsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('recipes.information')} />,
           }}
         />
         <Stack.Screen 
@@ -1037,7 +1037,7 @@ function AppNavigator() {
           component={NotificationsContainer}
           options={{
             headerShown: true,
-            header: () => <NavBarTitle />,
+            header: () => <NavBarTitle title={strings('title.notices')} />,
           }}
         />
         <Stack.Screen 

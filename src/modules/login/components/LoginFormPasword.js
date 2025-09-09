@@ -208,22 +208,29 @@ const LoginForm = props => {
 
         {securityInfoValidatedPhone ? (
           <View style={[Buttons.containerButtonAllWidth, { marginTop: Style.PADDING_LESS5 }]}>
-            <TouchableOpacity
+            <Button
+              title={!isLoadingCodeSms ? strings('button.requestSMSCode') : ''}
+              containerViewStyle={Buttons.containerButtonAllWidth}
+              buttonStyle={[
+                Buttons.buttonPrimary,
+                {
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                },
+                !isLoadingCodeSms && {
+                  backgroundColor: Color.primaryButtonDisable,
+                },
+              ]}
+              titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
+              color={Color.white}
+              disabled={!isLoadingCodeSms}
+              loadingStyle={{
+                width: '100%',
+                alignItems: 'center'
+              }}
+              loading={isLoadingCodeSms}
               onPress={!isLoadingCodeSms ? onSubmitSMSCode : null}
-              disabled={isLoading}
-              style={[
-                Buttons.buttonWhitePrimaryBorder,
-                { justifyContent: 'center', alignItems: 'center' },
-                isLoadingCodeSms && { backgroundColor: Color.primaryButtonDisable },
-              ]}>
-              <Text
-                style={[
-                  Buttons.buttonText,
-                  Texts.textColorPrimary,
-                ]}>
-                {!isLoadingCodeSms ? strings('button.requestSMSCode') : ''}
-              </Text>
-            </TouchableOpacity>
+            />
           </View>
         ) : (
           <></>
@@ -349,34 +356,44 @@ const handleTranslation = translation => {
 
 const renderLoginButton = (isLoading, onSubmit, title, passwordValue) => {
   return (
-    <View style={[Buttons.containerButtonAllWidth]}>
-      <TouchableOpacity
-        onPress={!isLoading ? onSubmit : null}
-        disabled={passwordValue?.length === 0 || isLoading}
-        style={[
-          Buttons.buttonPrimary,
-          { justifyContent: 'center', alignItems: 'center' },
-          passwordValue?.length === 0 && { backgroundColor: Color.primaryButtonDisable },
-        ]}>
-        <Text
-          style={[
-            Buttons.buttonText,
-            Texts.textColorWhite,
-          ]}>
-          {!isLoading ? strings('title.login') : ''}
-        </Text>
-      </TouchableOpacity>
-    </View>
-    // <Button
-    //   title={!isLoading ? strings('title.login') : ''}
-    //   containerViewStyle={Buttons.containerButtonAllWidth}
-    //   buttonStyle={Buttons.buttonPrimary}
-    //   textStyle={[Buttons.buttonText, Texts.textColorWhite]}
-    //   color={Color.white}
-    //   loading={isLoading}
-    //   onPress={!isLoading ? onSubmit : null}
-    //   // disabled={ !(usernameValue && passwordValue) }
-    // />
+    // <View style={[Buttons.containerButtonAllWidth]}>
+    //   <TouchableOpacity
+    //     onPress={!isLoading ? onSubmit : null}
+    //     disabled={passwordValue?.length === 0 || isLoading}
+    //     style={[
+    //       Buttons.buttonPrimary,
+    //       { justifyContent: 'center', alignItems: 'center' },
+    //       passwordValue?.length === 0 && { backgroundColor: Color.primaryButtonDisable },
+    //     ]}>
+    //     <Text
+    //       style={[
+    //         Buttons.buttonText,
+    //         Texts.textColorWhite,
+    //       ]}>
+    //       {!isLoading ? strings('title.login') : ''}
+    //     </Text>
+    //   </TouchableOpacity>
+    // </View>
+    <Button
+      title={!isLoading ? strings('title.login') : ''}
+      containerViewStyle={Buttons.containerButtonAllWidth}
+      buttonStyle={[
+        Buttons.buttonPrimary,
+        { justifyContent: 'center', alignItems: 'center' },
+        passwordValue?.length === 0 && {
+          backgroundColor: Color.primaryButtonDisable,
+        },
+      ]}
+      titleStyle={[Buttons.buttonText, Texts.textColorWhite]}
+      color={Color.white}
+      loading={isLoading}
+      loadingStyle={{
+        width: '100%',
+        alignItems: 'center'
+      }}
+      onPress={!isLoading ? onSubmit : null}
+      disabled={passwordValue?.length === 0 || isLoading}
+    />
   );
 };
 
